@@ -1,0 +1,68 @@
+import { useEffect, useState } from "react";
+import { api, fmt, type Medicine, type ModelInfo } from "../api";
+
+/** How to use the app, which medicine treats what, and what the forecasts are for. */
+export function AboutPage({ model }: { model: ModelInfo | null }) {
+  const [meds, setMeds] = useState<Medicine[]>([]);
+  useEffect(() => { api.medicines().then(setMeds, () => {}); }, []);
+
+  return (
+    <div className="narrow about">
+      <header className="page-head">
+        <div>
+          <h1>About and help</h1>
+          <p className="sub">What each page does, and how far to trust the numbers</p>
+        </div>
+      </header>
+
+      <div className="panel prose">
+        <div className="panel-title">How to use it</div>
+        <dl className="steps">
+          <dt><a href="#/forecast">Forecast</a></dt>
+          <dd>Pick a medicine to see its monthly packets and the forecast for the next 3 or 6 months. Download the table as CSV for ordering.</dd>
+          <dt><a href="#/predict">Predict</a></dt>
+          <dd>One medicine: choose a month, a season and the recent demand, and test a scenario. Several medicines: choose a month to get the packets to stock for each, split by disease.</dd>
+          <dt><a href="#/explore">Explore</a></dt>
+          <dd>Compare up to five medicines over time, by total, by how much a month varies, and wet season against dry.</dd>
+          <dt><a href="#/model">Model</a></dt>
+          <dd>How the forecasting method was chosen, and how wrong it was when tested on months it had not seen.</dd>
+          <dt><a href="#/records">Records</a></dt>
+          <dd>Signed-in staff add, edit and delete dispensing records. New records feed the next forecast. An admin also manages user accounts.</dd>
+        </dl>
+      </div>
+
+      <div className="panel table-wrap">
+        <table className="table">
+          <caption className="panel-title">Medicines and what they treat</caption>
+          <thead>
+            <tr><th>Medicine</th><th>Used for</th><th className="num">Packets recorded</th><th className="num">Records</th></tr>
+          </thead>
+          <tbody>
+            {meds.map((m) => (
+              <tr key={m.name}>
+                <td>{m.name}</td>
+                <td>{Object.entries(m.disease_packets).sort((a, b) => b[1] - a[1]).map(([d]) => d).join(", ")}</td>
+                <td className="num">{fmt(m.packets)}</td>
+                <td className="num">{fmt(m.records)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="panel prose">
+        <div className="panel-title">Good to know</div>
+        <p>
+          A forecast is a planning number for stock, not medical advice. Prescribing decisions stay with clinicians.
+        </p>
+        <p>
+          Forecasts are typically off by about {model ? `${model.mae[model.chosen]} packets a month per medicine, against a typical month of ${model.mean_monthly_packets}` : "a few packets a month"}.
+          Order a little above the forecast for medicines you cannot run out of.
+        </p>
+        <p>
+          The records cover {model?.data_range ?? "past dispensing"}. Forecasts get better as more months are recorded, so keep records up to date.
+        </p>
+      </div>
+    </div>
+  );
+}

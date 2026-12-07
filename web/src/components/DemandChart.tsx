@@ -110,7 +110,7 @@ export function DemandChart({ points, wetMonths }: Props) {
   );
 }
 
-function niceMax(v: number) {
+export function niceMax(v: number) {
   if (v <= 0) return 10;
   const mag = 10 ** Math.floor(Math.log10(v));
   return [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m >= v * 1.05) ?? 10 * mag;

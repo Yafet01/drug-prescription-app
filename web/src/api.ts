@@ -1,6 +1,6 @@
 export type Role = "admin" | "staff";
 export type User = { id: number; username: string; role: Role };
-export type Medicine = { name: string; diseases: string[]; packets: number; records: number };
+export type Medicine = { name: string; diseases: string[]; packets: number; records: number; disease_packets: Record<string, number> };
 export type Point = { month: string; packets: number; forecast: boolean; wet?: boolean };
 export type Forecast = { medicine: string; history: Point[]; forecast: Point[] };
 export type Rec = {
@@ -81,3 +81,7 @@ export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "
 export const monthLabel = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 export const shortMonth = (ym: string) => MONTHS[Number(ym.slice(5, 7)) - 1];
 export const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+
+/** Categorical series colours in fixed order (validated for colour-blind separation on adjacent lines). */
+export const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"];
+export const MAX_SERIES = SERIES.length;

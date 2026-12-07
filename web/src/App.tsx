@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, type ModelInfo, type User } from "./api";
+import { AboutPage } from "./pages/AboutPage";
+import { ExplorePage } from "./pages/ExplorePage";
 import { ForecastPage } from "./pages/ForecastPage";
 import { ModelPage } from "./pages/ModelPage";
 import { PredictPage } from "./pages/PredictPage";
@@ -7,10 +9,10 @@ import { RecordsPage } from "./pages/RecordsPage";
 import { SignInPage } from "./pages/SignInPage";
 import { UsersPage } from "./pages/UsersPage";
 
-type Route = "forecast" | "predict" | "model" | "records" | "users" | "signin";
-const ROUTES: Route[] = ["forecast", "predict", "model", "records", "users", "signin"];
+type Route = "forecast" | "predict" | "explore" | "model" | "records" | "users" | "about" | "signin";
+const ROUTES: Route[] = ["forecast", "predict", "explore", "model", "records", "users", "about", "signin"];
 const current = (): Route => {
-  const r = location.hash.replace("#/", "") as Route;
+  const r = location.hash.replace("#/", "").split("?")[0] as Route;
   return ROUTES.includes(r) ? r : "forecast";
 };
 
@@ -47,6 +49,8 @@ export function App() {
     page = user?.role === "admin" ? <UsersPage me={user} /> : <p className="error">Only an admin can manage users.</p>;
   else if (route === "model") page = <ModelPage model={model} />;
   else if (route === "predict") page = <PredictPage model={model} />;
+  else if (route === "explore") page = <ExplorePage model={model} />;
+  else if (route === "about") page = <AboutPage model={model} />;
   else page = <ForecastPage model={model} />;
 
   const link = (r: Route, label: string) => (
@@ -63,9 +67,11 @@ export function App() {
         <nav>
           {link("forecast", "Forecast")}
           {link("predict", "Predict")}
+          {link("explore", "Explore")}
           {link("model", "Model")}
           {link("records", "Records")}
           {user?.role === "admin" && link("users", "Users")}
+          {link("about", "Help")}
         </nav>
         <div className="account">
           {user ? (

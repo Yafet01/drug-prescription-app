@@ -184,3 +184,22 @@ func abs(x float64) float64 {
 }
 func round1(x float64) float64 { return float64(int64(max(0, x)*10+0.5)) / 10 }
 func itoa(n int64) string      { b, _ := json.Marshal(n); return string(b) }
+
+func TestDiseaseSplitAddsUp(t *testing.T) {
+	s, _ := OpenStore(filepath.Join(t.TempDir(), "x.db"))
+	t.Cleanup(func() { s.db.Close() })
+	s.SeedRecords("../data/prescriptions.csv")
+	meds, err := s.Medicines()
+	if err != nil || len(meds) == 0 {
+		t.Fatal(err)
+	}
+	for _, m := range meds {
+		sum := 0
+		for _, n := range m.DiseasePackets {
+			sum += n
+		}
+		if sum != m.Packets || len(m.DiseasePackets) != len(m.Diseases) {
+			t.Fatalf("%s: diseases add to %d of %d", m.Name, sum, m.Packets)
+		}
+	}
+}

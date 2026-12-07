@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, fmt, MONTHS, type Medicine, type ModelInfo, type Point } from "../api";
+import { PredictSeveral } from "./PredictSeveral";
 
 const FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 type Result = { packets: number; otherSeason: number; byMonth: number[] };
@@ -17,6 +18,7 @@ export function PredictPage({ model }: { model: ModelInfo | null }) {
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [several, setSeveral] = useState(() => location.hash.endsWith("?several"));
 
   useEffect(() => {
     api.medicines().then((m) => {
@@ -70,9 +72,18 @@ export function PredictPage({ model }: { model: ModelInfo | null }) {
       <header className="page-head">
         <div>
           <h1>Predict a month</h1>
-          <p className="sub">Choose a medicine, a month and the recent demand, then see how many packets to expect</p>
+          <p className="sub">
+            {several
+              ? "Choose medicines and a month to see how many packets to stock for each"
+              : "Choose a medicine, a month and the recent demand, then see how many packets to expect"}
+          </p>
+        </div>
+        <div className="segmented" role="group" aria-label="Predict for">
+          <button type="button" aria-pressed={!several} onClick={() => setSeveral(false)}>One medicine</button>
+          <button type="button" aria-pressed={several} onClick={() => setSeveral(true)}>Several medicines</button>
         </div>
       </header>
+      {several ? <PredictSeveral model={model} /> : <>
       {error && <p className="error" role="alert">{error}</p>}
 
       <div className="predict">
@@ -180,6 +191,7 @@ export function PredictPage({ model }: { model: ModelInfo | null }) {
         )}
       </div>
       </div>
+      </>}
     </div>
   );
 }

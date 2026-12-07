@@ -260,6 +260,8 @@ type Medicine struct {
 	Diseases []string `json:"diseases"`
 	Packets  int      `json:"packets"`
 	Records  int      `json:"records"`
+	// packets per disease, to split a medicine's forecast between the diseases it treats
+	DiseasePackets map[string]int `json:"disease_packets"`
 }
 
 func (s *Store) Medicines() ([]Medicine, error) {
@@ -276,9 +278,30 @@ func (s *Store) Medicines() ([]Medicine, error) {
 			return nil, err
 		}
 		m.Diseases = strings.Split(diseases, ",")
+		m.DiseasePackets = map[string]int{}
 		out = append(out, m)
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	split, err := s.db.Query(`SELECT medicine, disease, sum(packets) FROM records GROUP BY 1, 2`)
+	if err != nil {
+		return nil, err
+	}
+	defer split.Close()
+	index := map[string]int{}
+	for i, m := range out {
+		index[m.Name] = i
+	}
+	for split.Next() {
+		var med, disease string
+		var n int
+		if err := split.Scan(&med, &disease, &n); err != nil {
+			return nil, err
+		}
+		out[index[med]].DiseasePackets[disease] = n
+	}
+	return out, split.Err()
 }
 
 // Monthly returns packets per calendar month for one medicine, from its first
