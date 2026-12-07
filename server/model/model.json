@@ -1,0 +1,1 @@
+{"kind":"rule","lags":[2],"name":"Two months ago","medicines":["Amlodipine","Amoxicillin","Cetirizine","Ciprofloxacin","Hydroxychloroquine","Ibuprofen","Metformin","Omeprazole","Paracetamol","Simvastatin"],"wet_months":[4,5,10,11,12],"horizon":6,"inputs":[2]}

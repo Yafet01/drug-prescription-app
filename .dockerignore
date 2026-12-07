@@ -1,0 +1,9 @@
+**/node_modules
+web/dist
+server/*.db*
+.git
+.claude
+github
+resume
+website
+resume-projects.md

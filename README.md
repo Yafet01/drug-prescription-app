@@ -1,36 +1,99 @@
-# Drug Prescription App
+# Medicine demand forecast
 
-A Streamlit web application for analyzing drug prescriptions and disease datasets. Users can predict, explore, view records, add medicines, and manage users securely.
+A web app for a clinic pharmacy that forecasts how many packets of each medicine it will dispense over the coming months, so stock can be ordered ahead of demand. Staff keep dispensing records in the app, and those records feed the next forecast.
 
-## Features
-- User authentication
-- Predict disease/medicine
-- Explore dataset
-- View and add records
-- Add new medicines and users
+![Forecast page: monthly packets for one medicine, recorded and forecast, with wet-season months shaded](docs/forecast.png)
 
-## Requirements
-- Python 3.12+
-- See requirements.txt for dependencies
+## What it does
 
-## Quick Start
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Yafet01/drug-prescription-app.git
-   cd drug-prescription-app
-   ```
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. User creds
-   ```bash
-   streamlit run database.py
-   ```
-   ctrl + c to end after operation is done
-   - User = "Admin"
-   - password = "pass123"
-4. Run the app:
-   ```bash
-   streamlit run app.py
-   ```
+- **Forecast.** Pick a medicine and a horizon of 3 or 6 months. You get next month's packets, the total to stock, a chart of recorded and forecast demand with the wet seasons marked, and a CSV export. Forecasts are public and show only monthly totals, never patient data.
+- **Predict.** A what-if tool. Choose a medicine, a month, a season and the recent demand, and see the packets to expect, how much the season changes that, and the same scenario across every month of the year.
+- **Model.** Every forecasting method that was tried, how accurate each was on months it had not seen, and why the one in use won.
+- **Records.** Signed-in staff can search, add, edit and delete dispensing records.
+- **Users.** Admins add and remove staff accounts.
+
+## How it's built
+
+```
+training/ (Python)  ──►  server/model/model.json  ──►  server/ (Go)  ──►  web/ (React + TypeScript)
+pandas, scikit-learn     the chosen method as JSON     REST API, SQLite      forecast chart, what-if,
+backtests every method                                 runs the method       records, sign-in
+```
+
+- **Choosing the method (Python).** `training/train.py` rolls 2,248 prescription records into packets per medicine per month, then puts seven methods through the same test:
+  - simple rules: last month, a 3-month average, two months ago, a two-month cycle;
+  - the two-month cycle adjusted for season;
+  - a random forest and gradient boosting, given month, season, recent demand and the medicine.
+
+  At each of 10 cutoff months, a method sees only earlier months and forecasts the next six, feeding its own forecasts back in, just as the app does. The method with the lowest error ships, exported as JSON. If methods tie within 1%, the one that uses season wins.
+- **Serving (Go).** The server runs the exported method itself, so no Python runs in production and the image is a single static binary. It can run either a rule or a tree ensemble (it walks the trees). A test checks that Go and Python give the same numbers on 40 cases. Forecasts stop at six months, the furthest the testing covered.
+- **Data.** SQLite through a pure-Go driver, seeded from `data/prescriptions.csv` on first start. Forecasts read from the same table that staff edit, so new records change the next forecast.
+- **Auth.** Passwords are hashed with bcrypt. Sessions are random tokens kept server-side, sent as `HttpOnly`, `SameSite=Strict` cookies. Staff and admin roles are checked on every API route. Write endpoints only accept JSON bodies, which a cross-site form cannot send.
+- **Frontend.** React and TypeScript built with Vite. The chart is hand-drawn SVG with a hover tooltip, so there is no chart library. It works on phones.
+
+## Accuracy, and what the testing found
+
+Mean absolute error in packets per medicine-month, over 450 forecasts made from cutoffs Jul 2023 to Apr 2024. A typical month is about 22 packets.
+
+| Method | Error |
+|---|---|
+| **Two months ago (used)** | **6.45** |
+| Two-month cycle | 6.56 |
+| Two-month cycle, season-adjusted | 6.63 |
+| 3-month average | 8.13 |
+| Random forest | 8.17 |
+| Gradient boosting | 8.55 |
+| Last month | 9.46 |
+
+An earlier draft of this rewrite used a random forest. On a single six-month test window it looked 16% better than a 3-month average, but across ten cutoffs it was no better. The rolling test above replaced it. What the data showed:
+
+- **Three batches that don't match.** 2021 has 150 records a month for only half the medicines. 2022 has exactly 2.5 packets on every record. Only 2023 onward is consistent, which leaves 16 months, too few for a model to learn from.
+- **A two-month cycle.** In the consistent months, each medicine gets one record one month and two the next, so demand alternates. That is most likely how the sample data was generated. It makes "two months ago" the best guide.
+- **No real season effect.** Wet months run about 4% above dry ones. Adjusting for that made forecasts slightly worse, so season is not used.
+
+Run `train.py` on real records and the comparison repeats; a method that uses season ships if it wins. The records are sample data, so treat the forecast as a stocking guide, not clinical advice.
+
+![Model page: error of every method tried, lower is better](docs/model.png)
+
+## Run it
+
+You need Go 1.25+, Node 22+ and, to retrain, Python 3.12+.
+
+```bash
+# frontend
+cd web && npm ci && npm run build && cd ..
+
+# server: http://localhost:8080
+cd server && ADMIN_PASSWORD=choose-a-password go run .
+```
+
+The first start creates an `admin` user. If `ADMIN_PASSWORD` is not set, a random password is printed to the log. Other settings are in [.env.example](.env.example). For frontend work, run `npm run dev` in `web/`; it proxies `/api` to the Go server.
+
+With Docker:
+
+```bash
+docker build -t medicine-demand .
+docker run -p 7860:7860 -e ADMIN_PASSWORD=choose-a-password medicine-demand
+```
+
+Retrain the model, then run the tests:
+
+```bash
+pip install -r training/requirements.txt
+python training/train.py      # backtests every method, rewrites server/model/*.json
+cd server && go test ./...    # includes the Go vs Python parity check
+```
+
+## Project layout
+
+| Path | What's there |
+|---|---|
+| `training/train.py` | Monthly totals, rolling backtest of every method, export to JSON |
+| `server/forecast.go` | Runs the exported rule or trees, multi-month forecast, what-if |
+| `server/store.go` | SQLite schema, records, users, sessions |
+| `server/handlers.go` | REST API and static file serving |
+| `server/app_test.go` | Parity, API, auth and restart tests |
+| `web/src/` | React pages (forecast, predict, model, records, users) and the SVG chart |
+| `data/prescriptions.csv` | Sample dispensing records, Jan 2021 to Apr 2024 |
+
+The first version of this project was a Streamlit app. It is still in the git history.

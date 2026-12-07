@@ -1,0 +1,88 @@
+{
+  "chosen": "Two months ago",
+  "uses_season": false,
+  "cutoffs": "Jul 2023 to Apr 2024",
+  "n_cutoffs": 10,
+  "horizon": 6,
+  "forecasts_scored": 450,
+  "data_range": "Jan 2021 to Apr 2024",
+  "mean_monthly_packets": 22.5,
+  "mae": {
+    "Two months ago": 6.45,
+    "Two-month cycle": 6.56,
+    "Two-month cycle, season-adjusted": 6.63,
+    "3-month average": 8.13,
+    "Random forest": 8.17,
+    "Gradient boosting": 8.55,
+    "Last month": 9.46
+  },
+  "mae_by_horizon": {
+    "Two months ago": [
+      5.33,
+      5.06,
+      6.49,
+      6.53,
+      8.18,
+      8.92
+    ],
+    "Two-month cycle": [
+      5.64,
+      5.5,
+      6.51,
+      6.57,
+      8.16,
+      8.44
+    ],
+    "Two-month cycle, season-adjusted": [
+      5.71,
+      5.63,
+      6.6,
+      6.63,
+      8.2,
+      8.43
+    ],
+    "3-month average": [
+      9.16,
+      6.88,
+      9.54,
+      6.98,
+      7.95,
+      7.9
+    ],
+    "Random forest": [
+      7.35,
+      6.87,
+      8.74,
+      8.36,
+      9.75,
+      9.09
+    ],
+    "Gradient boosting": [
+      8.25,
+      7.07,
+      9.56,
+      8.81,
+      9.67,
+      8.46
+    ],
+    "Last month": [
+      13.79,
+      5.06,
+      11.74,
+      6.53,
+      9.67,
+      8.92
+    ]
+  },
+  "season_factors": null,
+  "inputs": [
+    2
+  ],
+  "wet_months": [
+    4,
+    5,
+    10,
+    11,
+    12
+  ]
+}
