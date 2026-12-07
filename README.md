@@ -2,6 +2,8 @@
 
 A web app for a clinic pharmacy that forecasts how many packets of each medicine it will dispense over the coming months, so stock can be ordered ahead of demand. Staff keep dispensing records in the app, and those records feed the next forecast.
 
+**Live demo:** [medicine-demand-forecast.onrender.com](https://medicine-demand-forecast.onrender.com). It runs on Render's free plan, so the first visit after a quiet spell takes about a minute to wake up.
+
 ![Forecast page: monthly packets for one medicine, recorded and forecast, with wet-season months shaded](docs/forecast.png)
 
 ## What it does
