@@ -7,7 +7,7 @@ COPY web/ ./
 RUN npm run build
 
 # 2. Build the Go server (pure Go SQLite, so no C toolchain needed)
-FROM golang:1.25-alpine AS server
+FROM golang:1.26-alpine AS server
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
