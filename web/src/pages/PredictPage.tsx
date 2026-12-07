@@ -63,9 +63,10 @@ export function PredictPage({ model }: { model: ModelInfo | null }) {
   const peak = result ? Math.max(1, ...result.byMonth) : 1;
   const seasonDiff = result ? result.packets - result.otherSeason : 0;
   const usesSeason = model?.uses_season ?? false;
+  const flat = result ? Math.max(...result.byMonth) - Math.min(...result.byMonth) < 0.05 : false;
 
   return (
-    <div className="narrow">
+    <div>
       <header className="page-head">
         <div>
           <h1>Predict a month</h1>
@@ -74,6 +75,7 @@ export function PredictPage({ model }: { model: ModelInfo | null }) {
       </header>
       {error && <p className="error" role="alert">{error}</p>}
 
+      <div className="predict">
       <form className="panel form-grid" onSubmit={run}>
         <label>
           Medicine
@@ -123,46 +125,61 @@ export function PredictPage({ model }: { model: ModelInfo | null }) {
         </div>
       </form>
 
-      {result && (
-        <>
-          <div className="stats">
-            <div className="stat">
+      <div className="result" aria-live="polite">
+        {result ? (
+          <>
+            <div className="panel result-main">
               <div className="stat-label">{medicine} · {FULL[month - 1]}, {wet ? "wet" : "dry"} season</div>
-              <div className="stat-value num">{fmt(result.packets)}</div>
-              <div className="stat-note">packets predicted by {model?.chosen.toLowerCase()}</div>
+              <div className="result-value">{fmt(result.packets)}<span>packets</span></div>
+              <div className="stat-note">predicted by {model?.chosen.toLowerCase()}</div>
             </div>
-            <div className="stat">
-              <div className="stat-label">Effect of the season</div>
-              <div className="stat-value num">{signed(seasonDiff)}</div>
-              <div className="stat-note">
-                {usesSeason
-                  ? `${fmt(result.otherSeason)} packets in the ${wet ? "dry" : "wet"} season`
-                  : "season made forecasts less accurate in testing, so it is not used"}
+            <div className="stats">
+              <div className="stat">
+                <div className="stat-label">Effect of the season</div>
+                <div className="stat-value small num">{signed(seasonDiff)}</div>
+                <div className="stat-note">
+                  {usesSeason
+                    ? `${fmt(result.otherSeason)} packets in the ${wet ? "dry" : "wet"} season`
+                    : "season made forecasts less accurate in testing, so it is not used"}
+                </div>
+              </div>
+              <div className="stat">
+                <div className="stat-label">Expected accuracy</div>
+                <div className="stat-value small num">±{model?.mae[model.chosen]}</div>
+                <div className="stat-note">average error in testing, packets</div>
               </div>
             </div>
-            <div className="stat">
-              <div className="stat-label">Expected accuracy</div>
-              <div className="stat-value num">±{model?.mae[model.chosen]}</div>
-              <div className="stat-note">average error in testing, packets</div>
+            <div className="panel">
+              <div className="panel-title">The same recent demand in each month of the year</div>
+              {flat ? (
+                <p className="muted">
+                  Every month gives {fmt(result.byMonth[0])} packets, because {model?.chosen.toLowerCase()} reads only the recent demand, not the month or season.
+                </p>
+              ) : (
+                <ul className="ranked months" aria-label="Packets by month">
+                  {result.byMonth.map((v, i) => (
+                    <li key={i} className={i + 1 === month ? "chosen" : ""}>
+                      <span className="r-name">
+                        {FULL[i]}
+                        <span className="r-kind">{wetMonths.includes(i + 1) ? "wet season" : "dry season"}</span>
+                      </span>
+                      <span className="bar" aria-hidden><span style={{ width: `${(v / peak) * 100}%` }} /></span>
+                      <span className="num">{fmt(v)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
+          </>
+        ) : (
+          <div className="panel result-main result-empty">
+            <div className="stat-label">{medicine || "Medicine"} · {FULL[month - 1]}</div>
+            <div className="result-value">–<span>packets</span></div>
+            <div className="stat-note">Check the recent demand, then press Predict</div>
           </div>
-          <div className="panel">
-            <div className="panel-title">The same recent demand in each month of the year</div>
-            <ul className="ranked months" aria-label="Packets by month">
-              {result.byMonth.map((v, i) => (
-                <li key={i} className={i + 1 === month ? "chosen" : ""}>
-                  <span className="r-name">
-                    {FULL[i]}
-                    <span className="r-kind">{wetMonths.includes(i + 1) ? "wet season" : "dry season"}</span>
-                  </span>
-                  <span className="bar" aria-hidden><span style={{ width: `${(v / peak) * 100}%` }} /></span>
-                  <span className="num">{fmt(v)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </>
-      )}
+        )}
+      </div>
+      </div>
     </div>
   );
 }
