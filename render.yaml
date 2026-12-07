@@ -1,0 +1,14 @@
+# Render Blueprint: New > Blueprint, pick this repo. Free plan sleeps when idle and resets its disk on restart,
+# so the database is reseeded from data/prescriptions.csv each start.
+services:
+  - type: web
+    name: medicine-demand-forecast
+    runtime: docker
+    plan: free
+    branch: rewrite/go-react
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "7860"
+      - key: ADMIN_PASSWORD
+        sync: false

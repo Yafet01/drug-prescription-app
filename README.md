@@ -76,6 +76,8 @@ docker build -t medicine-demand .
 docker run -p 7860:7860 -e ADMIN_PASSWORD=choose-a-password medicine-demand
 ```
 
+To host it free on [Render](https://render.com): New > Blueprint, pick this repo, and set `ADMIN_PASSWORD` when asked. [render.yaml](render.yaml) does the rest. The free plan sleeps after 15 idle minutes and resets its disk on restart, so the database is reseeded from the CSV; records added online don't survive a restart.
+
 Retrain the model, then run the tests:
 
 ```bash

@@ -21,7 +21,7 @@ COPY --from=server /out/server ./server
 COPY server/model ./model
 COPY data/prescriptions.csv ./data/prescriptions.csv
 COPY --from=web /web/dist ./web
-# Hugging Face Spaces run the container as user 1000
+# run as an unprivileged user (uid 1000)
 COPY --from=server --chown=1000:1000 /out/var ./var
 USER 1000
 ENV PORT=7860 DB_PATH=/app/var/app.db SEED_CSV=/app/data/prescriptions.csv MODEL_DIR=/app/model STATIC_DIR=/app/web SECURE_COOKIES=1
