@@ -286,31 +286,50 @@ function run(rule: Rule, q: number[], first: string, factors: number[], steps: n
   return h.slice(q.length);
 }
 
+// When even the best method misses by more than this share of a typical month, demand is too noisy to
+// trust one winner, and the best few are averaged. Found on single-clinic records; steady files are unaffected.
+const NOISY = 0.12;
+const BLEND = 5;
+export const COMBINED = "Average of the best methods";
+
+const method = (name: string) => METHODS.find((m) => m.name === name)!;
+/** Average of several forecasts, each method running on its own. */
+const together = (all: number[][]) => all[0].map((_, k) => mean(all.map((f) => f[k])));
+const forecastOf = (parts: string[], q: number[], first: string, factors: number[], steps: number) =>
+  together(parts.map((p) => run(method(p).rule, q, first, factors, steps)));
+
 /** A medicine introduced part-way through is judged from its first month, not on the empty months before. */
 const startOf = (q: number[]) => Math.max(0, Math.min(q.findIndex((v) => v > 0), q.length - MIN_MONTHS));
 
 export type Input = { lag: number; month: string; quantity: number; forecast: boolean };
 
 /**
- * One medicine's quantity `ahead` months past the first forecast month (0 to 5), by the method chosen
- * for it, with some of the months it reads replaced (`edits`, by months back). No edits = the forecast.
+ * One medicine's quantity `ahead` months past the first forecast month, by the methods chosen for it
+ * (`parts`), with some of the months they read replaced (`edits`, by months back). No edits = the forecast.
  */
-export function whatIf(method: string, months: string[], series: number[], ahead: number, edits: Record<number, number> = {}) {
-  const { rule, reads } = METHODS.find((m) => m.name === method)!;
+export function whatIf(parts: string[], months: string[], series: number[], ahead: number, edits: Record<number, number> = {}) {
+  const methods = parts.map(method);
   const start = startOf(series);
   const q = series.slice(start), dates = months.slice(start);
   const factors = monthFactors(q, dates, q.length);
-  const h = [...q, ...run(rule, q, dates[0], factors, ahead)];
+  const histories = methods.map((m) => [...q, ...run(m.rule, q, dates[0], factors, ahead)]);
+  const length = q.length + ahead;
   const first = Number(dates[0].slice(0, 4)) * 12 + Number(dates[0].slice(5, 7)) - 1;
-  const inputs: Input[] = reads
-    .filter((lag) => lag <= h.length)
-    .map((lag) => ({ lag, month: ym(first + h.length - lag), quantity: Math.round(h[h.length - lag] * 10) / 10, forecast: h.length - lag >= q.length }));
-  for (const { lag } of inputs) if (lag in edits) h[h.length - lag] = edits[lag];
-  return { value: Math.round(Math.max(0, rule(h, dates[0], factors)) * 10) / 10, inputs };
+  const inputs: Input[] = [...new Set(methods.flatMap((m) => m.reads))]
+    .sort((a, b) => a - b)
+    .filter((lag) => lag <= length)
+    .map((lag) => ({ lag, month: ym(first + length - lag), quantity: Math.round(mean(histories.map((h) => h[length - lag])) * 10) / 10, forecast: length - lag >= q.length }));
+  const values = methods.map((m, i) => {
+    const h = histories[i];
+    for (const { lag } of inputs) if (lag in edits) h[length - lag] = edits[lag];
+    return Math.max(0, m.rule(h, dates[0], factors));
+  });
+  return { value: Math.round(mean(values) * 10) / 10, inputs };
 }
 
 export type Choice = {
-  method: string;
+  method: string; // the winning method's name, or COMBINED
+  parts: string[]; // the method or methods the forecast comes from
   scores: { name: string; error: number }[]; // mean absolute error, best first
   typical: number; // average monthly quantity over the tested months, to put the error in proportion
   between: number[]; // estimates for the months between the last record and now
@@ -377,7 +396,7 @@ function tested(tests: Tests, q: number[], dates: string[], cut: number): number
 
 /**
  * Tests every method on the first `end` months of one medicine the way it is used (earlier months only,
- * up to 6 ahead), then forecasts with the one that missed least.
+ * up to 6 ahead), then forecasts with the one that missed least, or the best five where demand is noisy.
  */
 function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choice, "changed" | "between" | "later"> {
   const first = Math.max(3, end - 12); // first cutoff; every method is scored on the same ones
@@ -390,20 +409,31 @@ function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choi
     for (const i of usable) for (let k = 0; k < steps; k++) error[i] += Math.abs(made[i][k] - q[cut + k]);
   }
   const ranked = [...usable].sort((a, b) => error[a] - error[b]);
-  const best = ranked[0];
   const scores = ranked.map((i) => ({ name: METHODS[i].name, error: error[i] / count }));
+  const typical = mean(q.slice(first, end));
+  const noisy = scores[0].error > NOISY * typical;
+  const used = ranked.slice(0, noisy ? BLEND : 1);
+  const parts = used.map((i) => METHODS[i].name);
+  // test the forecast that will actually be shown, for its typical miss and its margin
   const short: number[][] = Array.from({ length: HORIZON }, () => []);
+  let missed = 0;
   for (let cut = first; cut < end; cut++) {
+    const made = tested(tests, q, dates, cut);
     let over = 0;
-    tested(tests, q, dates, cut)[best].slice(0, end - cut).forEach((p, k) => short[k].push((over += q[cut + k] - p)));
+    together(used.map((i) => made[i])).slice(0, end - cut).forEach((p, k) => {
+      missed += Math.abs(p - q[cut + k]);
+      short[k].push((over += q[cut + k] - p));
+    });
   }
+  if (noisy) scores.unshift({ name: COMBINED, error: missed / count });
   const factors = monthFactors(q, dates, end);
   return {
-    buffer: safety(short, scores[0].error),
-    method: METHODS[best].name,
+    buffer: safety(short, missed / count),
+    method: scores[0].name,
+    parts,
     scores,
-    typical: mean(q.slice(first, end)),
-    forecast: run(METHODS[best].rule, q.slice(0, end), dates[0], factors, HORIZON).map((p) => Math.round(p * 10) / 10),
+    typical,
+    forecast: forecastOf(parts, q.slice(0, end), dates[0], factors, HORIZON).map((p) => Math.round(p * 10) / 10),
     factors: end >= 12 ? factors : null,
   };
 }
@@ -438,8 +468,7 @@ export function analyse(data: Pick<Monthly, "months" | "series">, from?: string)
     const q = whole.slice(start), dates = months.slice(start);
     const tests: Tests = new Map();
     const best = fit(q, dates, q.length, tests);
-    const { rule } = METHODS.find((m) => m.name === best.method)!;
-    const all = run(rule, q, dates[0], monthFactors(q, dates, q.length), gap + REACH).map((p) => Math.round(p * 10) / 10);
+    const all = forecastOf(best.parts, q, dates[0], monthFactors(q, dates, q.length), gap + REACH).map((p) => Math.round(p * 10) / 10);
     medicines[name] = {
       ...best,
       between: all.slice(0, gap),
@@ -451,4 +480,24 @@ export function analyse(data: Pick<Monthly, "months" | "series">, from?: string)
   }
   const named = (start: number, length: number) => Array.from({ length }, (_, k) => ym(start + k));
   return { cutoffs: Math.min(12, n - 3), medicines, gap, between: named(last + 1, gap), months: named(last + 1 + gap, HORIZON) };
+}
+
+/** The month where many medicine names stop and many new ones start: a sign the file changed how it writes them. */
+export function renamed(months: string[], series: Record<string, number[]>) {
+  const stop = months.map(() => 0), start = months.map(() => 0);
+  const all = Object.values(series);
+  for (const q of all) {
+    const first = q.findIndex((v) => v > 0);
+    if (first < 0) continue;
+    start[first]++;
+    let last = q.length - 1;
+    while (q[last] <= 0) last--;
+    if (last + 1 < q.length) stop[last + 1]++;
+  }
+  let found: { month: string; stopped: number; started: number } | null = null;
+  const enough = Math.max(3, 0.2 * all.length);
+  for (let i = 1; i < months.length; i++)
+    if (Math.min(stop[i], start[i]) >= Math.max(enough, found ? Math.min(found.stopped, found.started) : 0))
+      found = { month: months[i], stopped: stop[i], started: start[i] };
+  return found;
 }

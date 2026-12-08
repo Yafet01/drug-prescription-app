@@ -20,6 +20,7 @@ export function OrderPage({ source }: { source: Source }) {
   const [rows, setRows] = useState<Forecast[] | null>(null);
   const [failed, setFailed] = useState(0);
   const [error, setError] = useState("");
+  const [find, setFind] = useState("");
 
   useEffect(() => {
     source.medicines()
@@ -61,6 +62,10 @@ export function OrderPage({ source }: { source: Source }) {
     return { name: f.medicine, text, stock, expected: Math.round(p.expected), changed: f.changed, margin: tooNew ? ("too new" as const) : Math.round(p.margin), order: stock === null ? null : p.order, runsOut, beforeDelivery };
   });
   const entered = lines.filter((l) => l.stock !== null);
+  // a clinic file can list hundreds of medicines no longer asked for; searching still finds them
+  const wanted = find.trim().toLowerCase();
+  const shown = lines.filter((l) => (wanted ? l.name.toLowerCase().includes(wanted) : l.expected > 0 || l.margin !== 0 || l.stock !== null));
+  const hidden = wanted ? 0 : lines.length - shown.length;
 
   const download = () =>
     downloadCsv("order.csv", [["medicine", "on_shelf", "expected_demand", "safety_extra", "order", "runs_out"],
@@ -81,6 +86,12 @@ export function OrderPage({ source }: { source: Source }) {
       {error && <p className="error" role="alert">{error}</p>}
 
       <div className="panel order-settings">
+        {lines.length > 12 && (
+          <label>
+            Find a medicine
+            <input className="med-find" type="search" value={find} onChange={(e) => setFind(e.target.value)} />
+          </label>
+        )}
         <label>
           Delivery takes (weeks)
           <input type="number" min={0} max={MAX_DELIVERY_WEEKS} value={typed.weeks} 
@@ -116,7 +127,7 @@ export function OrderPage({ source }: { source: Source }) {
               </tr>
             </thead>
             <tbody>
-              {lines.map((l) => (
+              {shown.map((l) => (
                 <tr key={l.name}>
                   <td>
                     {l.name}
@@ -139,6 +150,7 @@ export function OrderPage({ source }: { source: Source }) {
           </table>
         </div>
       )}
+      {hidden > 0 && <p className="muted">{fmt(hidden)} {hidden === 1 ? "medicine" : "medicines"} with no expected demand {hidden === 1 ? "is" : "are"} left out. Search by name to see {hidden === 1 ? "it" : "them"}.</p>}
       {failed > 0 && <p className="muted">{failed} {failed === 1 ? "medicine has" : "medicines have"} too little history to forecast, so {failed === 1 ? "it is" : "they are"} not listed.</p>}
       <p className="hint">
         Order = expected demand over the delivery time and the months it should last, plus safety extra, less what is on the shelf. A very new medicine gets no safety extra yet, so add your own. It is a stocking guide: check each line for expiry dates, orders already on the way and anything unusual.

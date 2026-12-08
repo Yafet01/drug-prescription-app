@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { downloadCsv, fmt, monthLabel, MONTHS } from "../api";
 import type { OwnFile } from "../source";
-import { dateOrders, decode, guessColumns, MIN_MONTHS, monthly, parseCsv, parseDate, type Columns, type DateOrder, type Result } from "../yourData";
+import { dateOrders, decode, guessColumns, MIN_MONTHS, monthly, parseCsv, parseDate, renamed, type Columns, type DateOrder, type Result } from "../yourData";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const ORDER_LABEL: Record<DateOrder, string> = { ymd: "Year-month-day", dmy: "Day/month/year", mdy: "Month/day/year" };
@@ -57,6 +57,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
   const total = (name: string) => result!.medicines[name].forecast.reduce((a, b) => a + b, 0);
   const sorted = [...names].sort((a, b) => total(b) - total(a));
 
+  const swap = shown ? renamed(own.months, own.series) : null;
   const sample = rows && cols.date >= 0 ? rows[1]?.[cols.date] ?? "" : "";
   const parsedSample = order ? parseDate(sample, order) : null;
 
@@ -180,6 +181,11 @@ export function YourDataPage({ own, result, onLoad }: Props) {
               <button className="link danger" onClick={() => { setRows(null); onLoad(null); }}>Remove</button>
             </div>
           </div>
+          {swap && (
+            <p className="error" role="alert">
+              In {monthLabel(swap.month)}, {fmt(swap.stopped)} medicine names stop and {fmt(swap.started)} new ones start. If the way names are written changed then, make them match and load the file again, or each medicine is forecast from only part of its history.
+            </p>
+          )}
           <div className="scroll">
             <table className="table">
               <thead>

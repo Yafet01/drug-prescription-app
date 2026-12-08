@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate, safety, whatIf, far, widen } from "../src/yourData.ts";
+import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate, safety, whatIf, far, widen, COMBINED, renamed } from "../src/yourData.ts";
 
 const load = (text, dropPartial = true) => {
   const rows = parseCsv(text);
@@ -128,11 +128,11 @@ test("a scenario with nothing changed is the forecast, and changing a month it r
   const { medicines } = analyse({ months, series });
   for (const [name, c] of Object.entries(medicines))
     for (let ahead = 0; ahead < 6; ahead++) {
-      const { value, inputs } = whatIf(c.method, months, series[name], ahead);
+      const { value, inputs } = whatIf(c.parts, months, series[name], ahead);
       assert.equal(value, c.forecast[ahead], `${name}, ${c.method}, ${ahead} ahead`);
       assert.ok(inputs.length > 0);
       const more = Object.fromEntries(inputs.map((i) => [i.lag, i.quantity + 50]));
-      assert.ok(whatIf(c.method, months, series[name], ahead, more).value > value, `${name} ignores its inputs`);
+      assert.ok(whatIf(c.parts, months, series[name], ahead, more).value > value, `${name} ignores its inputs`);
     }
 });
 
@@ -193,7 +193,27 @@ test("old records: the forecast starts at the current month, with more spare sto
   assert.equal(a.between.length, 35);
   assert.equal(a.later.length, 24);
   assert.deepEqual(a.later.slice(0, 6), a.forecast);
-  assert.equal(whatIf(a.method, months, data.series.A, old.gap).value, a.forecast[0]);
+  assert.equal(whatIf(a.parts, months, data.series.A, old.gap).value, a.forecast[0]);
   assert.ok(a.buffer[0] > fresh.medicines.A.buffer[0]);
   assert.deepEqual(widen([10, 20], [100, 50], 12), [22, 38]); // as TestForecastStartsThisMonth
+});
+
+test("noisy demand averages the best methods; steady demand keeps one", () => {
+  const months = Array.from({ length: 36 }, (_, i) => `${2022 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
+  const noisy = months.map((_, i) => 50 + ((i * 37) % 41)), steady = months.map(() => 100);
+  const { medicines } = analyse({ months, series: { noisy, steady } });
+  assert.equal(medicines.noisy.method, COMBINED);
+  assert.ok(medicines.noisy.parts.length > 1);
+  assert.equal(medicines.steady.parts.length, 1);
+  for (const name of ["noisy", "steady"]) {
+    const c = medicines[name], q = name === "noisy" ? noisy : steady;
+    c.forecast.forEach((v, k) => assert.equal(whatIf(c.parts, months, q, k).value, v));
+  }
+});
+
+test("notices when medicine names change partway through a file", () => {
+  const months = ["2025-01", "2025-02", "2025-03", "2025-04"];
+  const old = [5, 5, 0, 0], fresh = [0, 0, 5, 5];
+  assert.deepEqual(renamed(months, { a: old, b: old, c: old, A: fresh, B: fresh, C: fresh }), { month: "2025-03", stopped: 3, started: 3 });
+  assert.equal(renamed(months, { a: old, b: [5, 5, 5, 5], c: fresh }), null);
 });

@@ -110,7 +110,7 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
           )}
           <p className="hint">
             {result
-              ? `Each medicine uses the method that missed least when tested on your file.${diseases ? " A medicine used for more than one disease is split by its past share of each." : ""}`
+              ? `Each medicine uses what missed least when tested on your file; where demand jumps around, the best few methods are averaged.${diseases ? " A medicine used for more than one disease is split by its past share of each." : ""}`
               : <>
                   Forecast by {model?.chosen.toLowerCase() ?? "the chosen method"}, which tested within about ±{model?.mae[model.chosen] ?? "–"} packets per medicine just after the records.
                   A medicine used for more than one disease is split by its past share of each.

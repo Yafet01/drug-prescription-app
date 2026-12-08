@@ -11,7 +11,7 @@ A web app for a clinic pharmacy that forecasts how many packets of each medicine
 - **Forecast.** Pick a medicine and a horizon of 3 or 6 months. You get the packets for the coming month, the total to stock, how much to stock to be safe, a chart of recorded and forecast demand with the wet seasons marked, and a CSV export. Forecasts are public and show only monthly totals, never patient data.
 - **Order.** Type what is on the shelf and how long delivery takes, and get how much of each medicine to order and when it would run out, with a CSV export.
 - **Predict.** Pick up to five medicines, a year and a month (up to two years ahead) to get the packets for each, split by disease, as a table and a download, with charts of their records underneath. Or test a what-if for one medicine: choose a medicine, a month, a season and the recent demand, and see the packets to expect, how much the season changes that, and the same scenario across every month of the year.
-- **Your data.** Anyone can forecast from their own CSV, from any country: dated records laid out one row per medicine or one column per medicine, whatever the columns are called. It reads day/month and month/day dates (and asks when a file could be either), learns the busy months from the records instead of assuming wet and dry seasons, tests nine forecasting rules on each medicine and uses the one that missed least for it, and says how far off it was. The file never leaves the browser, and Forecast, Order, Predict and Explore then show it too; only its totals (per month, and per disease if the file names one) are kept there, until removed. Model and Records keep using the Ugandan sample.
+- **Your data.** Anyone can forecast from their own CSV, from any country: dated records laid out one row per medicine or one column per medicine, whatever the columns are called. It reads day/month and month/day dates (and asks when a file could be either), learns the busy months from the records instead of assuming wet and dry seasons, tests nine forecasting rules on each medicine and uses the one that missed least for it (where even that one misses by more than 12%, it averages the best five), and says how far off it was. The file never leaves the browser, and Forecast, Order, Predict and Explore then show it too; only its totals (per month, and per disease if the file names one) are kept there, until removed. Model and Records keep using the Ugandan sample.
 - **Model.** Every forecasting method that was tried, how accurate each was on months it had not seen, and why the one in use won.
 - **Records.** Signed-in staff can search, add, edit and delete dispensing records.
 - **Users.** Admins add and remove staff accounts.
@@ -65,16 +65,23 @@ Each time, six months were hidden, forecast from the months before and compared 
 
 | Data | Your data page | Repeat last month | 3-month average |
 |---|---|---|---|
-| England, NHS items, 10 medicines | 3.7% | 7.5% | 11.9% |
-| England, 10 other medicines | 2.6% | 6.5% | 5.6% |
-| England, 57 further medicines | 2.5% | 3.8% | 3.9% |
-| Connecticut, controlled prescriptions by schedule | 3.6% | 3.8% | 4.1% |
-| Connecticut, Schedule II by drug class | 18.0% | 20.6% | 32.5% |
-| A pharmacy in Serbia, 8 drug groups | 21.9% | 25.4% | 32.8% |
+| England, NHS items, 10 medicines | 3.5% | 7.4% | 9.0% |
+| England, 10 other medicines | 2.6% | 5.0% | 4.8% |
+| England, 57 further medicines | 2.5% | 3.8% | 3.7% |
+| Connecticut, controlled prescriptions by schedule | 3.1% | 3.8% | 3.9% |
+| Connecticut, Schedule II by drug class | 21.3% | 20.6% | 28.9% |
+| A pharmacy in Serbia, 8 drug groups | 17.7% | 24.0% | 29.1% |
+| Six English doctors' practices, 874 regularly used medicines | 22.0% | 25.1% | 22.1% |
 
-The page's rules were improved using the first row and the last three, so the second and third rows, medicines they were not tuned on, are the fairer check. National totals are much steadier than one pharmacy's sales, so expect a single clinic to be nearer the bottom of the table. No open monthly records from an African facility were found to test on.
+National totals are much steadier than one clinic's records, so expect a single clinic to be nearer the last row. No open monthly records from an African facility were found to test on.
 
-Sources: [NHSBSA Prescription Cost Analysis](https://opendata.nhsbsa.net/dataset/prescription-cost-analysis-pca-monthly-data) (Open Government Licence 3.0), [data.ct.gov](https://data.ct.gov/d/9bmy-iafh) (public domain), and a [copy of the Pharma sales data set](https://github.com/ashita03/Pharma-Sales-Forecasting). The files are not part of this repository.
+### Single clinics
+
+Monthly prescribing up to September 2026 for twelve English doctors' practices (the first and second by code in each region) showed what one clinic is like: 650 to 800 medicines each, only about 130 to 190 of them prescribed in most months, and demand that jumps around. Averaging the best five rules for noisy medicines was chosen on the first six practices. On the other six, which played no part, the average miss on regularly used medicines over the next six months fell from 26.7% to 25.5%. It is a small gain, and not a gain everywhere: just after a sharp drop in demand, the average can lean on rules that still remember the old level.
+
+These files also led to a search box on Forecast and Order, Order leaving out medicines nobody is expected to ask for, and a warning when medicine names change partway through a file.
+
+Sources: [NHSBSA Prescription Cost Analysis](https://opendata.nhsbsa.net/dataset/prescription-cost-analysis-pca-monthly-data) and [English Prescribing Data](https://opendata.nhsbsa.net/dataset/english-prescribing-dataset-epd-with-snomed-code) (Open Government Licence 3.0), [data.ct.gov](https://data.ct.gov/d/9bmy-iafh) (public domain), and a [copy of the Pharma sales data set](https://github.com/ashita03/Pharma-Sales-Forecasting). The files are not part of this repository.
 
 ## Other models tried
 
@@ -82,15 +89,15 @@ Holt-Winters, Theta, fitted exponential smoothing, and ridge, gradient boosting 
 
 ## Forecasting from today
 
-Forecasts start at the current month. When the records stop earlier, the method chosen for each medicine is run forward across the months between, which the charts show dashed. Run that way on the real files above, the 57 further English medicines missed by about 6.5% a year past the records and 11.6% two years past, against 4% to 5% close to them; the Serbian pharmacy missed by about a third. The sample records here end in April 2024 and are too short to test that far, so treat its current figures as a continuation of its old pattern. Spare stock grows by 1% of the forecast for each month the records are behind (up to 36), which kept it enough about 9 times in 10 on the English files.
+Forecasts start at the current month. When the records stop earlier, the method chosen for each medicine is run forward across the months between, which the charts show dashed. Run that way on the real files above, the 57 further English medicines missed by about 6.4% a year past the records and 11.1% two years past, against 4% to 5% close to them; the Serbian pharmacy missed by about a quarter. The sample records here end in April 2024 and are too short to test that far, so treat its current figures as a continuation of its old pattern. Spare stock grows by 1% of the forecast for each month the records are behind (up to 36), which kept it enough about 9 times in 10 on the English files.
 
 ## When demand changes suddenly
 
-No method here sees a sudden change coming. If two months running land far from what had been forecast for them (by more than the safety margin and by more than 30%), Forecast, Order and the Predict page for your own file say so, and keep saying so for two more months. It caught an inhaler medicine in England that fell to a third of its level, during the four months its forecast was too high. Measured month by month, the note shows for 0.2% of medicine-months on the 57 further English medicines (which played no part in setting it), 0% to 5% on the other national files, 7.5% for the Serbian pharmacy and 14% on the sample records read as a file, where demand jumps around and many notes are noise.
+No method here sees a sudden change coming. If two months running land far from what had been forecast for them (by more than the safety margin and by more than 30%), Forecast, Order and the Predict page for your own file say so, and keep saying so for two more months. It caught an inhaler medicine in England that fell to a third of its level, during the four months its forecast was too high. Measured month by month, the note shows for 0.2% of medicine-months on the 57 further English medicines (which played no part in setting it), 0% to 4% on the other national files, 5.5% for the Serbian pharmacy and 6% on the sample records read as a file, where demand jumps around and many notes are noise.
 
 ## The safety margin
 
-"Stock this much to be safe" is the forecast plus spare stock. For each medicine, the method forecasts the last 12 months from earlier months only; the margin covers the shortfall in 9 of 10 of those tests and is never less than twice the typical miss. On hidden months of the files above, the Your data page's margin was enough 92% to 97% of the time on the England and Connecticut files, 87% for the Serbian pharmacy and 77% on the sample records read as a file. Its size was chosen using those same files; on the 57 further English medicines, which played no part, it was enough 94% of the time. The margin the server computes for the sample's Forecast and Order pages uses the same formula but was not measured this way.
+"Stock this much to be safe" is the forecast plus spare stock. For each medicine, the method forecasts the last 12 months from earlier months only; the margin covers the shortfall in 9 of 10 of those tests and is never less than twice the typical miss. On hidden months of the files above, the Your data page's margin was enough 91% to 96% of the time on the England and Connecticut files, 89% for the Serbian pharmacy and 84% on the sample records read as a file. Its size was chosen using those same files; on the 57 further English medicines, which played no part, it was enough 94% of the time. The margin the server computes for the sample's Forecast and Order pages uses the same formula but was not measured this way.
 
 ## Run it
 

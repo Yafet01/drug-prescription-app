@@ -12,6 +12,7 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
   const [months, setMonths] = useState(6);
   const [data, setData] = useState<Forecast | null>(null);
   const [error, setError] = useState("");
+  const [find, setFind] = useState("");
 
   useEffect(() => {
     source.medicines().then((m) => {
@@ -57,8 +58,9 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
     <div className="split">
       <aside className="panel med-list" aria-label="Medicines">
         <div className="panel-title">Medicines</div>
+        {meds.length > 12 && <input className="med-find" type="search" aria-label="Search medicines" placeholder={`Search ${meds.length} medicines`} value={find} onChange={(e) => setFind(e.target.value)} />}
         <ul>
-          {meds.map((m) => (
+          {meds.filter((m) => m.name.toLowerCase().includes(find.trim().toLowerCase())).map((m) => (
             <li key={m.name}>
               <button className={m.name === selected ? "med active" : "med"} onClick={() => setSelected(m.name)}>
                 <span className="med-name">{m.name}</span>
@@ -179,6 +181,7 @@ function HowTested({ name, choice, cutoffs }: { name: string; choice: Choice; cu
             ))}
           </tbody>
         </table>
+        {choice.parts.length > 1 && <p className="hint">Demand here jumps around, so no single method can be trusted. The forecast averages these: {choice.parts.join("; ").toLowerCase()}.</p>}
         <p className="hint">Tested on your last {cutoffs} months, each time using only the months before.</p>
       </details>
     </div>
