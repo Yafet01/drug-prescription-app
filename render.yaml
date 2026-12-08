@@ -5,7 +5,7 @@ services:
     name: medicine-demand-forecast
     runtime: docker
     plan: free
-    branch: rewrite/go-react
+    branch: main
     healthCheckPath: /api/health
     envVars:
       - key: PORT
