@@ -158,7 +158,8 @@ func (a *App) forecast(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 422, err.Error())
 		return
 	}
-	writeJSON(w, 200, map[string]any{"medicine": medicine, "history": history, "forecast": future, "buffer": a.model.Buffer(medicine, values, last)})
+	writeJSON(w, 200, map[string]any{"medicine": medicine, "history": history, "forecast": future, "buffer": a.model.Buffer(medicine, values, last),
+		"changed": a.model.Changed(medicine, values, last)})
 }
 
 // predict answers a what-if: packets for one medicine given the month, season and recent demand.

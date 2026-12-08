@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate, safety, whatIf } from "../src/yourData.ts";
+import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate, safety, whatIf, far } from "../src/yourData.ts";
 
 const load = (text, dropPartial = true) => {
   const rows = parseCsv(text);
@@ -134,6 +134,17 @@ test("a scenario with nothing changed is the forecast, and changing a month it r
       const more = Object.fromEntries(inputs.map((i) => [i.lag, i.quantity + 50]));
       assert.ok(whatIf(c.method, months, series[name], ahead, more).value > value, `${name} ignores its inputs`);
     }
+});
+
+test("warns when two months running land far from what was expected", () => {
+  const months = Array.from({ length: 26 }, (_, i) => `${2022 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
+  const steady = months.slice(0, 24).map((_, i) => 100 + ((i * 7) % 5));
+  const run = (...end) => analyse({ months: months.slice(0, 24 + end.length), series: { x: [...steady, ...end] } }).medicines.x.changed;
+  assert.equal(run(), "");
+  assert.equal(run(30), "");
+  assert.equal(run(30, 32), "down");
+  assert.equal(run(250, 260), "up");
+  assert.deepEqual([far([1, 1], [4, 4], 0), far([50, 150], [100, 100], 10)], ["", ""]);
 });
 
 test("the sample records load", () => {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fmt, monthLabel, MONTHS, type Forecast, type Medicine, type ModelInfo } from "../api";
+import { changeWarning, fmt, monthLabel, MONTHS, type Forecast, type Medicine, type ModelInfo } from "../api";
 import { DemandChart } from "../components/DemandChart";
 import type { Source } from "../source";
 import type { Choice, Result } from "../yourData";
@@ -98,6 +98,7 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
 
         {data && next && (
           <>
+            {data.changed && <p className="error" role="alert">{changeWarning(data.changed)}</p>}
             <div className="stats">
               <Stat label={`Next month · ${monthLabel(next.month)}`} value={fmt(next.packets)} note={vsAverage(next.packets, avg12)} safe={safe(next.packets, data.buffer[0])} />
               <Stat label={`Next ${data.forecast.length} months`} value={fmt(Math.round(horizonTotal))} note={`${unit} expected`} safe={safe(horizonTotal, data.buffer[data.forecast.length - 1])} />

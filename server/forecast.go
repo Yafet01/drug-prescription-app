@@ -206,6 +206,38 @@ func (m *Model) Buffer(medicine string, history []float64, last time.Time) []flo
 	return out
 }
 
+// Changed is "up" or "down" when two months running landed far from what had been forecast for them,
+// looked for at each of the last 3 months so the warning stays up while the forecast catches up.
+// Must match changed() in web/src/yourData.ts.
+func (m *Model) Changed(medicine string, history []float64, last time.Time) string {
+	n := len(history)
+	for end := n; end > n-3 && end-2 >= m.MinHistory(); end-- {
+		past, at := history[:end-2], last.AddDate(0, end-2-n, 0)
+		margin := m.Buffer(medicine, past, at)
+		then, err := m.Forecast(medicine, past, at, 2)
+		if err != nil || len(margin) == 0 {
+			continue
+		}
+		side := ""
+		for k, p := range then {
+			gap := history[end-2+k] - p.Packets
+			s := "down"
+			if gap > 0 {
+				s = "up"
+			}
+			if math.Abs(gap) <= max(margin[0], 5) || math.Abs(gap) <= 0.3*p.Packets || (side != "" && s != side) {
+				side = ""
+				break
+			}
+			side = s
+		}
+		if side != "" {
+			return side
+		}
+	}
+	return ""
+}
+
 func monthBack(m time.Month, back int) time.Month { return time.Month((int(m)-1-back+120)%12 + 1) }
 
 func mean(v []float64) float64 {

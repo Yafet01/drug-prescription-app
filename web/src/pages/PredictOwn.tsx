@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fmt, monthLabel, type Forecast, type Medicine } from "../api";
+import { changeWarning, fmt, monthLabel, type Forecast, type Medicine } from "../api";
 import type { Source } from "../source";
 import { whatIf, type Result } from "../yourData";
 
@@ -59,6 +59,7 @@ export function PredictOwn({ source, result }: { source: Source; result: Result 
       </form>
 
       <div className="result" aria-live="polite">
+        {data.changed && <p className="error">{changeWarning(data.changed)}</p>}
         <div className="panel result-main">
           <div className="stat-label">{medicine} · {monthLabel(result.months[ahead])}</div>
           <div className="result-value">{fmt(value)}<span>{source.unit}</span></div>

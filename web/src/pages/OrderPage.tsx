@@ -60,7 +60,7 @@ export function OrderPage({ source }: { source: Source }) {
       }
     }
     const beforeDelivery = stock !== null && p.runsOut !== null && p.runsOut < weeks / (52 / 12);
-    return { name: f.medicine, text, stock, expected: Math.round(p.expected), margin: tooNew ? ("too new" as const) : Math.round(p.margin), order: stock === null ? null : p.order, runsOut, beforeDelivery };
+    return { name: f.medicine, text, stock, expected: Math.round(p.expected), changed: f.changed, margin: tooNew ? ("too new" as const) : Math.round(p.margin), order: stock === null ? null : p.order, runsOut, beforeDelivery };
   });
   const entered = lines.filter((l) => l.stock !== null);
 
@@ -125,7 +125,10 @@ export function OrderPage({ source }: { source: Source }) {
             <tbody>
               {lines.map((l) => (
                 <tr key={l.name}>
-                  <td>{l.name}</td>
+                  <td>
+                    {l.name}
+                    {l.changed && <div className="changed">Demand {l.changed === "up" ? "jumped" : "dropped"} lately: check</div>}
+                  </td>
                   <td className="num">
                     <input type="number" min={0} aria-label={`${l.name} on the shelf`} value={l.text}
                       onChange={(e) => change({ ...typed, stock: { ...typed.stock, [l.name]: e.target.value } })} />

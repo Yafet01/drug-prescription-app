@@ -44,7 +44,7 @@ button, input, select { font: inherit; color: inherit; }
 .page { max-width: 1440px; margin: 0 auto; padding: 32px; }
 .narrow { max-width: 880px; }
 .split { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
-.main { display: grid; gap: 16px; min-width: 0; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; } /* so a wide chart can shrink when a phone is turned */
 
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
 .sub { color: var(--text-2); margin-top: 4px; }
@@ -131,6 +131,7 @@ td.rough { color: var(--danger); }
 .order-settings { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; }
 .order-settings input { width: 96px; }
 .table td input { width: 104px; height: 32px; text-align: right; }
+.changed { color: var(--danger); font-size: 12px; }
 .table td.order-qty { font-weight: 500; font-size: 16px; }
 
 /* chart */

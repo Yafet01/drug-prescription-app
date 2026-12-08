@@ -2,7 +2,7 @@ export type Role = "admin" | "staff";
 export type User = { id: number; username: string; role: Role };
 export type Medicine = { name: string; diseases: string[]; packets: number; records: number; disease_packets: Record<string, number> };
 export type Point = { month: string; packets: number; forecast: boolean; wet?: boolean };
-export type Forecast = { medicine: string; history: Point[]; forecast: Point[]; buffer: number[] }; // buffer: safety margin for the first 1 to 6 months, empty when the medicine is too new
+export type Forecast = { medicine: string; history: Point[]; forecast: Point[]; buffer: number[]; changed: "up" | "down" | "" }; // buffer: safety margin for the first 1 to 6 months, empty when the medicine is too new
 export type Rec = {
   id: number;
   patient: string;
@@ -91,6 +91,9 @@ export function downloadCsv(filename: string, rows: (string | number)[][]) {
   Object.assign(document.createElement("a"), { href: url, download: filename }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000); // revoking at once can cancel the download in some browsers
 }
+
+export const changeWarning = (changed: "up" | "down") =>
+  `Demand has been much ${changed === "up" ? "higher" : "lower"} than expected lately. The forecast may not have caught up, so check it before ordering.`;
 
 /** Categorical series colours in fixed order (validated for colour-blind separation on adjacent lines). */
 export const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"];

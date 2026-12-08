@@ -51,6 +51,7 @@ export function ownSource(own: OwnFile, result: Result): Source {
     forecast: async (medicine, months) => ({
       medicine,
       buffer: result.medicines[medicine].buffer,
+      changed: result.medicines[medicine].changed,
       history: own.months.map((month, i) => ({ month, packets: own.series[medicine][i], forecast: false })),
       forecast: result.months.slice(0, months).map((month, i) => ({ month, packets: result.medicines[medicine].forecast[i], forecast: true })),
     }),

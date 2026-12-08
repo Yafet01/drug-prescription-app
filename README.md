@@ -67,17 +67,26 @@ Each time, six months were hidden, forecast from the months before and compared 
 |---|---|---|---|
 | England, NHS items, 10 medicines | 3.7% | 7.5% | 11.9% |
 | England, 10 other medicines | 2.6% | 6.5% | 5.6% |
+| England, 57 further medicines | 2.5% | 3.8% | 3.9% |
 | Connecticut, controlled prescriptions by schedule | 3.6% | 3.8% | 4.1% |
 | Connecticut, Schedule II by drug class | 18.0% | 20.6% | 32.5% |
 | A pharmacy in Serbia, 8 drug groups | 21.9% | 25.4% | 32.8% |
 
-The page's rules were improved using the first row and the last three, so the second row, ten medicines it was not tuned on, is the fairer check. National totals are much steadier than one pharmacy's sales, so expect a single clinic to be nearer the bottom of the table. No open monthly records from an African facility were found to test on.
+The page's rules were improved using the first row and the last three, so the second and third rows, medicines they were not tuned on, are the fairer check. National totals are much steadier than one pharmacy's sales, so expect a single clinic to be nearer the bottom of the table. No open monthly records from an African facility were found to test on.
 
 Sources: [NHSBSA Prescription Cost Analysis](https://opendata.nhsbsa.net/dataset/prescription-cost-analysis-pca-monthly-data) (Open Government Licence 3.0), [data.ct.gov](https://data.ct.gov/d/9bmy-iafh) (public domain), and a [copy of the Pharma sales data set](https://github.com/ashita03/Pharma-Sales-Forecasting). The files are not part of this repository.
 
+## Other models tried
+
+Holt-Winters, Theta, fitted exponential smoothing, and ridge, gradient boosting and random forest models learned across all medicines in a file were compared with the page's approach, alone, averaged with it and competing inside its per-medicine test. None was clearly better across the files. The most promising change (average a medicine's two best rules when that average also tested better) helped the Serbian pharmacy by about 2 points, but on 28 English medicines held back for one final check it was no better (2.66% against 2.57%), so it was not adopted. On the sample records, "two months ago" also stays ahead of all of these.
+
+## When demand changes suddenly
+
+No method here sees a sudden change coming. If two months running land far from what had been forecast for them (by more than the safety margin and by more than 30%), Forecast, Order and the Predict page for your own file say so, and keep saying so for two more months. It caught an inhaler medicine in England that fell to a third of its level, during the four months its forecast was too high. Measured month by month, the note shows for 0.2% of medicine-months on the 57 further English medicines (which played no part in setting it), 0% to 5% on the other national files, 7.5% for the Serbian pharmacy and 14% on the sample records read as a file, where demand jumps around and many notes are noise.
+
 ## The safety margin
 
-"Stock this much to be safe" is the forecast plus spare stock. For each medicine, the method forecasts the last 12 months from earlier months only; the margin covers the shortfall in 9 of 10 of those tests and is never less than twice the typical miss. On hidden months of the files above, the Your data page's margin was enough 92% to 97% of the time on the England and Connecticut files, 87% for the Serbian pharmacy and 77% on the sample records read as a file. Its size was chosen using those same files, so expect somewhat less on new data. The margin the server computes for the sample's Forecast and Order pages uses the same formula but was not measured this way.
+"Stock this much to be safe" is the forecast plus spare stock. For each medicine, the method forecasts the last 12 months from earlier months only; the margin covers the shortfall in 9 of 10 of those tests and is never less than twice the typical miss. On hidden months of the files above, the Your data page's margin was enough 92% to 97% of the time on the England and Connecticut files, 87% for the Serbian pharmacy and 77% on the sample records read as a file. Its size was chosen using those same files; on the 57 further English medicines, which played no part, it was enough 94% of the time. The margin the server computes for the sample's Forecast and Order pages uses the same formula but was not measured this way.
 
 ## Run it
 

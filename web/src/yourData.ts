@@ -289,6 +289,7 @@ export type Choice = {
   forecast: number[];
   buffer: number[]; // safety margin to add to the forecast total of the first 1 to 6 months
   factors: number[] | null; // per calendar month, when there is at least a year of data
+  changed: Change; // demand lately far from what was expected
 };
 
 export type Result = {
@@ -313,10 +314,74 @@ export function safety(short: number[][], miss: number): number[] {
   });
 }
 
+export type Change = "up" | "down" | "";
+
+/** Did two months running land far from what had been forecast for them, on the same side? */
+export function far(actual: number[], expected: number[], margin: number): Change {
+  const gap = actual.map((v, k) => v - expected[k]);
+  const big = gap.every((g, k) => Math.abs(g) > Math.max(margin, 5) && Math.abs(g) > 0.3 * expected[k]);
+  return !big || Math.sign(gap[0]) !== Math.sign(gap[1]) ? "" : gap[0] > 0 ? "up" : "down";
+}
+
+/** Every method's forecasts as made at month `cut`, kept because the warning check asks for them again. */
+type Tests = Map<number, number[][]>;
+function tested(tests: Tests, q: number[], dates: string[], cut: number): number[][] {
+  let made = tests.get(cut);
+  if (!made) {
+    const past = q.slice(0, cut), factors = monthFactors(q, dates, cut);
+    made = METHODS.map((m) => (m.need <= cut ? run(m.rule, past, dates[0], factors, HORIZON) : []));
+    tests.set(cut, made);
+  }
+  return made;
+}
+
 /**
- * For each medicine on its own: tests every method the way it is used (earlier months only,
+ * Tests every method on the first `end` months of one medicine the way it is used (earlier months only,
  * up to 6 ahead), then forecasts with the one that missed least.
  */
+function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choice, "changed"> {
+  const first = Math.max(3, end - 12); // first cutoff; every method is scored on the same ones
+  const usable = METHODS.map((_, i) => i).filter((i) => METHODS[i].need <= first);
+  const error = METHODS.map(() => 0);
+  let count = 0;
+  for (let cut = first; cut < end; cut++) {
+    const made = tested(tests, q, dates, cut), steps = Math.min(HORIZON, end - cut);
+    count += steps;
+    for (const i of usable) for (let k = 0; k < steps; k++) error[i] += Math.abs(made[i][k] - q[cut + k]);
+  }
+  const ranked = [...usable].sort((a, b) => error[a] - error[b]);
+  const best = ranked[0];
+  const scores = ranked.map((i) => ({ name: METHODS[i].name, error: error[i] / count }));
+  const short: number[][] = Array.from({ length: HORIZON }, () => []);
+  for (let cut = first; cut < end; cut++) {
+    let over = 0;
+    tested(tests, q, dates, cut)[best].slice(0, end - cut).forEach((p, k) => short[k].push((over += q[cut + k] - p)));
+  }
+  const factors = monthFactors(q, dates, end);
+  return {
+    buffer: safety(short, scores[0].error),
+    method: METHODS[best].name,
+    scores,
+    typical: mean(q.slice(first, end)),
+    forecast: run(METHODS[best].rule, q.slice(0, end), dates[0], factors, HORIZON).map((p) => Math.round(p * 10) / 10),
+    factors: end >= 12 ? factors : null,
+  };
+}
+
+/**
+ * Looked for at each of the last 3 months, so the warning stays up while the forecast catches up.
+ * Must match Model.Changed in server/forecast.go.
+ */
+function changed(q: number[], dates: string[], tests: Tests): Change {
+  for (let end = q.length; end > q.length - 3 && end - 2 >= MIN_MONTHS; end--) {
+    const then = fit(q, dates, end - 2, tests);
+    const side = far(q.slice(end - 2, end), then.forecast, then.buffer[0]);
+    if (side) return side;
+  }
+  return "";
+}
+
+/** Every medicine on its own. */
 export function analyse(data: Pick<Monthly, "months" | "series">): Result | null {
   const { months, series } = data;
   const n = months.length;
@@ -325,35 +390,8 @@ export function analyse(data: Pick<Monthly, "months" | "series">): Result | null
   for (const [name, whole] of Object.entries(series)) {
     const start = startOf(whole);
     const q = whole.slice(start), dates = months.slice(start);
-    const first = Math.max(3, q.length - 12); // first cutoff; every method is scored on the same ones
-    const usable = METHODS.filter((m) => m.need <= first);
-    const error = usable.map(() => 0);
-    let count = 0;
-    for (let cut = first; cut < q.length; cut++) {
-      const factors = monthFactors(q, dates, cut);
-      const steps = Math.min(HORIZON, q.length - cut);
-      count += steps;
-      usable.forEach((m, i) => {
-        run(m.rule, q.slice(0, cut), dates[0], factors, steps).forEach((p, k) => (error[i] += Math.abs(p - q[cut + k])));
-      });
-    }
-    const scores = usable.map((m, i) => ({ name: m.name, error: error[i] / count })).sort((a, b) => a.error - b.error);
-    const best = usable.find((m) => m.name === scores[0].name)!;
-    const short: number[][] = Array.from({ length: HORIZON }, () => []);
-    for (let cut = first; cut < q.length; cut++) {
-      let over = 0;
-      run(best.rule, q.slice(0, cut), dates[0], monthFactors(q, dates, cut), Math.min(HORIZON, q.length - cut))
-        .forEach((p, k) => short[k].push((over += q[cut + k] - p)));
-    }
-    const factors = monthFactors(q, dates, q.length);
-    medicines[name] = {
-      buffer: safety(short, scores[0].error),
-      method: best.name,
-      scores,
-      typical: mean(q.slice(first)),
-      forecast: run(best.rule, q, dates[0], factors, HORIZON).map((p) => Math.round(p * 10) / 10),
-      factors: q.length >= 12 ? factors : null,
-    };
+    const tests: Tests = new Map();
+    medicines[name] = { ...fit(q, dates, q.length, tests), changed: changed(q, dates, tests) };
   }
   const last = Number(months[n - 1].slice(0, 4)) * 12 + Number(months[n - 1].slice(5, 7)) - 1;
   return { cutoffs: Math.min(12, n - 3), medicines, months: Array.from({ length: HORIZON }, (_, k) => ym(last + 1 + k)) };

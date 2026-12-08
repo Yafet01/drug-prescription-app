@@ -210,6 +210,24 @@ func TestDiseaseSplitAddsUp(t *testing.T) {
 
 // Repeating two months ago on demand that climbs by 1 a month misses by 2, 2, then 4. The typical miss is
 // 86/33, and twice that, growing with the period, is more than any shortfall seen (2, 4, 8).
+func TestChangedAfterSuddenDrop(t *testing.T) {
+	m, _ := LoadModel("model/model.json")
+	last := time.Date(2024, 4, 1, 0, 0, 0, 0, time.UTC)
+	steady := []float64{100, 102, 98, 101, 99, 100, 102, 98, 101, 99, 100, 102, 98, 101}
+	if got := m.Changed("x", steady, last); got != "" {
+		t.Errorf("steady demand: %q", got)
+	}
+	if got := m.Changed("x", append(slices.Clone(steady), 30), last); got != "" {
+		t.Errorf("one odd month is not a change: %q", got)
+	}
+	if got := m.Changed("x", append(slices.Clone(steady), 30, 32), last); got != "down" {
+		t.Errorf("two low months: %q", got)
+	}
+	if got := m.Changed("x", append(slices.Clone(steady), 250, 260), last); got != "up" {
+		t.Errorf("two high months: %q", got)
+	}
+}
+
 func TestBufferEmptyForNewMedicine(t *testing.T) {
 	m, _ := LoadModel("model/model.json")
 	last := time.Date(2024, 4, 1, 0, 0, 0, 0, time.UTC)

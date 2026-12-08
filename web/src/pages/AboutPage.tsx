@@ -61,7 +61,7 @@ export function AboutPage({ model }: { model: ModelInfo | null }) {
         </p>
         <p>
           Forecasts are typically off by about {model ? `${model.mae[model.chosen]} packets a month per medicine, against a typical month of ${model.mean_monthly_packets}` : "a few packets a month"}.
-          The "to be safe" figures add spare stock for that; keep extra for medicines you cannot run out of.
+          The "to be safe" figures add spare stock for that; keep extra for medicines you cannot run out of. A red note appears when demand has lately been far from what was expected.
         </p>
         <p>
           The records cover {model?.data_range ?? "past dispensing"}. Forecasts get better as more months are recorded, so keep records up to date.
