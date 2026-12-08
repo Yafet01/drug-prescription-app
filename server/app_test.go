@@ -116,7 +116,7 @@ func login(t *testing.T, h http.Handler, user, pw string) *http.Cookie {
 func TestAPI(t *testing.T) {
 	_, h := newTestApp(t)
 
-	if w := do(h, "GET", "/api/forecast?medicine=Paracetamol&months=4", "", nil); w.Code != 200 || strings.Count(w.Body.String(), `"forecast":true`) != 4 || strings.Contains(do(h, "GET", "/api/forecast?medicine=Paracetamol&months=12", "", nil).Body.String(), `"2024-11"`) {
+	if w := do(h, "GET", "/api/forecast?medicine=Paracetamol&months=4", "", nil); w.Code != 200 || strings.Count(w.Body.String(), `"forecast":true`) != 4 || !strings.Contains(do(h, "GET", "/api/forecast?medicine=Paracetamol&months=24", "", nil).Body.String(), `"2026-04"`) || strings.Contains(do(h, "GET", "/api/forecast?medicine=Paracetamol&months=25", "", nil).Body.String(), `"2024-11"`) {
 		t.Fatalf("public forecast: %d %s", w.Code, w.Body)
 	}
 	if w := do(h, "POST", "/api/predict", `{"medicine":"Paracetamol","month":11,"wet":true,"recent":{"1":10,"2":12,"3":9,"4":8,"12":11}}`, nil); w.Code != 200 || !strings.Contains(w.Body.String(), `"packets":`) {

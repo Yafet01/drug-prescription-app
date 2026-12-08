@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
-import { downloadCsv, fmt, monthLabel, SERIES, type Forecast, type Medicine, type ModelInfo } from "../api";
+import { downloadCsv, fmt, MONTHS, SERIES, type Forecast, type Medicine, type ModelInfo } from "../api";
 import { LinesChart } from "../components/LinesChart";
 import { MedicinePicker, type Picked } from "../components/MedicinePicker";
 import type { Source } from "../source";
-import type { Result } from "../yourData";
+import { REACH, type Result } from "../yourData";
 import { ExplorePage } from "./ExplorePage";
 
 /** Plan stock for several medicines at once: the forecast for one month, split by disease, and the months around it. */
 export function PredictSeveral({ model, source, result }: { model: ModelInfo | null; source: Source; result: Result | null }) {
-  const horizon = model?.horizon ?? 6;
+  const horizon = model?.horizon ?? 6; // months shown unless a later date is chosen
   const [meds, setMeds] = useState<Medicine[]>([]);
   const [picked, setPicked] = useState<Picked>([]);
   const [forecasts, setForecasts] = useState<Record<string, Forecast>>({});
@@ -23,8 +23,8 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
   }, [source]);
   useEffect(() => {
     for (const { name } of picked)
-      if (!forecasts[name]) source.forecast(name, horizon).then((f) => setForecasts((h) => ({ ...h, [name]: f })), (e) => setError(e.message));
-  }, [picked, horizon, source]);
+      if (!forecasts[name]) source.forecast(name, REACH).then((f) => setForecasts((h) => ({ ...h, [name]: f })), (e) => setError(e.message));
+  }, [picked, source]);
 
   const ready = picked.filter((p) => forecasts[p.name]);
   // months every selected medicine has a forecast for
@@ -32,6 +32,14 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
     ? ready.map((p) => forecasts[p.name].forecast.map((f) => f.month)).reduce((a, b) => a.filter((m) => b.includes(m)))
     : [];
   const chosen = months.includes(month) ? month : months[0] ?? "";
+  const shown = Math.max(horizon, months.indexOf(chosen) + 1); // chart and download run up to the chosen date
+  const years = [...new Set(months.map((m) => m.slice(0, 4)))];
+  const inYear = months.filter((m) => m.startsWith(chosen.slice(0, 4)));
+  // keep the same month when the year changes, or the nearest one that year offers
+  const pickYear = (y: string) => {
+    const offered = months.filter((m) => m.startsWith(y));
+    setMonth(offered.find((m) => m.slice(5) >= chosen.slice(5)) ?? offered[offered.length - 1]);
+  };
 
   const rowsFor = (month: string) => ready.flatMap(({ name, slot }) => {
     const packets = forecasts[name].forecast.find((f) => f.month === month)?.packets ?? 0;
@@ -48,7 +56,7 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
 
   const download = () =>
     downloadCsv("predictions.csv", [["month", "medicine", "disease", source.unit],
-      ...months.flatMap((m) => rowsFor(m).map((r) => [m, r.name, r.disease, Math.round(r.packets * 10) / 10]))]);
+      ...months.slice(0, shown).flatMap((m) => rowsFor(m).map((r) => [m, r.name, r.disease, Math.round(r.packets * 10) / 10]))]);
 
   return (
     <>
@@ -60,9 +68,15 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
           <div className="plan-head">
             <div className="panel-title">{result ? "Expected demand" : "Packets to stock"}</div>
             <label className="inline-label">
+              Year
+              <select value={chosen.slice(0, 4)} onChange={(e) => pickYear(e.target.value)} disabled={!months.length}>
+                {years.map((y) => <option key={y}>{y}</option>)}
+              </select>
+            </label>
+            <label className="inline-label">
               Month
               <select value={chosen} onChange={(e) => setMonth(e.target.value)} disabled={!months.length}>
-                {months.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
+                {inYear.map((m) => <option key={m} value={m}>{MONTHS[Number(m.slice(5)) - 1]}</option>)}
               </select>
             </label>
             <button type="button" className="btn" onClick={download} disabled={!rows.length}>Download CSV</button>
@@ -105,13 +119,13 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
         </div>
 
         <div className="panel chart-panel">
-          <div className="panel-title">The last 12 months and the next {horizon}</div>
+          <div className="panel-title">The last 12 recorded months and the next {shown}</div>
           <LinesChart
             label={`Recorded and forecast ${source.unit} for the selected medicines`}
             series={ready.map((p) => ({
               name: p.name,
               color: SERIES[p.slot],
-              points: [...forecasts[p.name].history.slice(-12), ...forecasts[p.name].between, ...forecasts[p.name].forecast],
+              points: [...forecasts[p.name].history.slice(-12), ...forecasts[p.name].between, ...forecasts[p.name].forecast.slice(0, shown)],
             }))}
           />
           <div className="legend">

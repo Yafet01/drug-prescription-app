@@ -191,6 +191,8 @@ test("old records: the forecast starts at the current month, with more spare sto
   assert.equal(old.between.length, 35);
   const a = old.medicines.A;
   assert.equal(a.between.length, 35);
+  assert.equal(a.later.length, 24);
+  assert.deepEqual(a.later.slice(0, 6), a.forecast);
   assert.equal(whatIf(a.method, months, data.series.A, old.gap).value, a.forecast[0]);
   assert.ok(a.buffer[0] > fresh.medicines.A.buffer[0]);
   assert.deepEqual(widen([10, 20], [100, 50], 12), [22, 38]); // as TestForecastStartsThisMonth

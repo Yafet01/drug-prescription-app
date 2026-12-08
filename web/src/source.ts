@@ -1,6 +1,6 @@
 // Where the Forecast and Explore pages get their figures: the clinic's records on the server,
 // or a visitor's own file, which never leaves the browser.
-import { api, type Forecast, type Medicine } from "./api";
+import { addMonths, api, type Forecast, type Medicine } from "./api";
 import type { Result } from "./yourData";
 
 export type Source = {
@@ -54,7 +54,7 @@ export function ownSource(own: OwnFile, result: Result): Source {
       changed: result.medicines[medicine].changed,
       history: own.months.map((month, i) => ({ month, packets: own.series[medicine][i], forecast: false })),
       between: result.between.map((month, i) => ({ month, packets: result.medicines[medicine].between[i], forecast: true, between: true })),
-      forecast: result.months.slice(0, months).map((month, i) => ({ month, packets: result.medicines[medicine].forecast[i], forecast: true })),
+      forecast: result.medicines[medicine].later.slice(0, months).map((packets, i) => ({ month: addMonths(result.months[0], i), packets, forecast: true })),
     }),
   };
 }

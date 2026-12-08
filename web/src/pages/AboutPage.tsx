@@ -23,7 +23,7 @@ export function AboutPage({ model }: { model: ModelInfo | null }) {
           <dt><a href="#/order">Order</a></dt>
           <dd>Type what is on the shelf and how long delivery takes, to see how much of each medicine to order and when it would run out. Check each line before ordering: it knows nothing about expiry dates, orders already on the way, or sudden outbreaks.</dd>
           <dt><a href="#/predict">Predict</a></dt>
-          <dd>Several medicines: choose up to five and a month to get the packets to stock for each, split by disease, download them, and explore their records below. One medicine: choose a month and the recent demand, and test a scenario.</dd>
+          <dd>Several medicines: choose up to five, a year and a month (up to two years ahead) to get the packets to stock for each, split by disease, download them, and explore their records below. One medicine: choose a month and the recent demand, and test a scenario.</dd>
           <dt><a href="#/explore">Explore</a></dt>
           <dd>Compare up to five medicines over time, by time of year, by total, by how much a month varies, and wet season against dry.</dd>
           <dt><a href="#/yourdata">Your data</a></dt>

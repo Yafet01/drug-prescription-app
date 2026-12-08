@@ -230,6 +230,7 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
 
 const SHRINK = 2; // pulls a month's factor toward 1, so one odd year does not decide it
 export const HORIZON = 6;
+export const REACH = 24; // months ahead a date can be chosen; must match reach in server/handlers.go
 export const MIN_MONTHS = 6;
 
 const sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
@@ -313,6 +314,7 @@ export type Choice = {
   scores: { name: string; error: number }[]; // mean absolute error, best first
   typical: number; // average monthly quantity over the tested months, to put the error in proportion
   between: number[]; // estimates for the months between the last record and now
+  later: number[]; // REACH months from the first forecast month, for choosing a date; starts with `forecast`
   forecast: number[];
   buffer: number[]; // safety margin to add to the forecast total of the first 1 to 6 months
   factors: number[] | null; // per calendar month, when there is at least a year of data
@@ -377,7 +379,7 @@ function tested(tests: Tests, q: number[], dates: string[], cut: number): number
  * Tests every method on the first `end` months of one medicine the way it is used (earlier months only,
  * up to 6 ahead), then forecasts with the one that missed least.
  */
-function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choice, "changed" | "between"> {
+function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choice, "changed" | "between" | "later"> {
   const first = Math.max(3, end - 12); // first cutoff; every method is scored on the same ones
   const usable = METHODS.map((_, i) => i).filter((i) => METHODS[i].need <= first);
   const error = METHODS.map(() => 0);
@@ -437,11 +439,12 @@ export function analyse(data: Pick<Monthly, "months" | "series">, from?: string)
     const tests: Tests = new Map();
     const best = fit(q, dates, q.length, tests);
     const { rule } = METHODS.find((m) => m.name === best.method)!;
-    const all = gap ? run(rule, q, dates[0], monthFactors(q, dates, q.length), gap + HORIZON).map((p) => Math.round(p * 10) / 10) : best.forecast;
+    const all = run(rule, q, dates[0], monthFactors(q, dates, q.length), gap + REACH).map((p) => Math.round(p * 10) / 10);
     medicines[name] = {
       ...best,
       between: all.slice(0, gap),
-      forecast: all.slice(gap),
+      forecast: all.slice(gap, gap + HORIZON),
+      later: all.slice(gap),
       buffer: widen(best.buffer, all.slice(gap), gap),
       changed: gap <= 3 ? changed(q, dates, tests) : "", // older than that and it is no longer "lately"
     };

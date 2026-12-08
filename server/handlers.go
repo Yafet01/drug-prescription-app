@@ -24,6 +24,9 @@ type App struct {
 
 type ctxKey struct{}
 
+// reach is how many months ahead a date can be chosen on the Predict page. Must match REACH in web/src/yourData.ts.
+const reach = 24
+
 func (a *App) Routes(staticDir string) http.Handler {
 	mux := http.NewServeMux()
 	// public: aggregated figures only, no patient data
@@ -137,8 +140,8 @@ func (a *App) medicines(w http.ResponseWriter, r *http.Request) {
 func (a *App) forecast(w http.ResponseWriter, r *http.Request) {
 	medicine := r.URL.Query().Get("medicine")
 	months, _ := strconv.Atoi(r.URL.Query().Get("months"))
-	if months < 1 || months > a.model.Horizon {
-		months = a.model.Horizon // the backtest only validated this far ahead
+	if months < 1 || months > reach {
+		months = a.model.Horizon
 	}
 	history, err := a.store.Monthly(medicine)
 	if err != nil {
@@ -160,7 +163,7 @@ func (a *App) forecast(w http.ResponseWriter, r *http.Request) {
 		now = time.Now().UTC()
 	}
 	gap := max(0, (now.Year()-last.Year())*12+int(now.Month()-last.Month())-1)
-	all, err := a.model.Forecast(medicine, values, last, gap+a.model.Horizon)
+	all, err := a.model.Forecast(medicine, values, last, gap+reach)
 	if err != nil {
 		writeErr(w, 422, err.Error())
 		return

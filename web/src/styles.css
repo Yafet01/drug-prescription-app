@@ -252,7 +252,7 @@ td.rough { color: var(--danger); }
 /* predict: several medicines */
 .several { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .several .panel { margin-top: 0; }
-.plan-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px; }
+.plan-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px; }
 .plan-head .panel-title { margin: 0; }
 .inline-label { display: flex; align-items: center; gap: 8px; }
 

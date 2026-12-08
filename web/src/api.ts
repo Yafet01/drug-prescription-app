@@ -81,6 +81,10 @@ export const api = {
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** The current month as YYYY-MM. */
 export const thisMonth = () => new Date().toLocaleDateString("en-CA").slice(0, 7);
+export const addMonths = (ym: string, n: number) => {
+  const at = Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1 + n;
+  return `${Math.floor(at / 12)}-${String((at % 12) + 1).padStart(2, "0")}`;
+};
 /** "2024-05" -> "May 2024" */
 export const monthLabel = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 export const shortMonth = (ym: string) => MONTHS[Number(ym.slice(5, 7)) - 1];
