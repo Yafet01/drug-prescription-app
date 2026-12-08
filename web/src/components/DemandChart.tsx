@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { fmt, monthLabel, shortMonth, type Point } from "../api";
+import { axisLabel, fmt, monthLabel, shortMonth, type Point } from "../api";
 
-type Props = { points: Point[]; wetMonths: number[] };
+type Props = { points: Point[]; wetMonths: number[]; unit?: string };
 
 const H = 300;
 const PAD = { top: 16, right: 16, bottom: 32, left: 40 };
 
 /** Recorded packets as a solid line, the forecast dashed, wet-season months shaded. */
-export function DemandChart({ points, wetMonths }: Props) {
+export function DemandChart({ points, wetMonths, unit = "packets" }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
@@ -50,7 +50,7 @@ export function DemandChart({ points, wetMonths }: Props) {
 
   return (
     <div className="chart" ref={box}>
-      <svg width={width} height={H} role="img" aria-label="Monthly packets, recorded and forecast">
+      <svg width={width} height={H} role="img" aria-label={`Monthly ${unit}, recorded and forecast`}>
         {points.map((p, i) =>
           wet(p) ? (
             <rect key={p.month} className="wet" x={x(i) - step / 2} y={PAD.top} width={step} height={innerH} />
@@ -60,7 +60,7 @@ export function DemandChart({ points, wetMonths }: Props) {
           <g key={t}>
             <line className="grid" x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} />
             <text className="axis" x={PAD.left - 8} y={y(t) + 4} textAnchor="end">
-              {fmt(t)}
+              {axisLabel(t)}
             </text>
           </g>
         ))}
@@ -99,10 +99,10 @@ export function DemandChart({ points, wetMonths }: Props) {
         <div className="tooltip" style={{ left: Math.min(x(hover) + 12, width - 168), top: Math.max(8, y(h.packets) - 56) }}>
           <div className="tt-month">{monthLabel(h.month)}</div>
           <div className="tt-value">
-            {fmt(h.packets)} <span>packets</span>
+            {fmt(h.packets)} <span>{unit}</span>
           </div>
           <div className="tt-meta">
-            {h.forecast ? "Forecast" : "Recorded"} · {wet(h) ? "wet season" : "dry season"}
+            {h.forecast ? "Forecast" : "Recorded"}{wetMonths.length > 0 && ` · ${wet(h) ? "wet" : "dry"} season`}
           </div>
         </div>
       )}

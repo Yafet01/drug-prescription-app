@@ -24,6 +24,8 @@ export function AboutPage({ model }: { model: ModelInfo | null }) {
           <dd>One medicine: choose a month, a season and the recent demand, and test a scenario. Several medicines: choose a month to get the packets to stock for each, split by disease.</dd>
           <dt><a href="#/explore">Explore</a></dt>
           <dd>Compare up to five medicines over time, by total, by how much a month varies, and wet season against dry.</dd>
+          <dt><a href="#/yourdata">Your data</a></dt>
+          <dd>Drop in your own CSV, from any country. Forecast and Explore then show your medicines. Only monthly totals are kept, in your browser, until you remove them.</dd>
           <dt><a href="#/model">Model</a></dt>
           <dd>How the forecasting method was chosen, and how wrong it was when tested on months it had not seen.</dd>
           <dt><a href="#/records">Records</a></dt>

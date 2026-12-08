@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { api, fmt, monthLabel, SERIES, type Medicine, type ModelInfo, type Point } from "../api";
+import { fmt, monthLabel, SERIES, type Medicine, type ModelInfo, type Point } from "../api";
 import { LinesChart } from "../components/LinesChart";
 import { MedicinePicker, type Picked } from "../components/MedicinePicker";
+import type { Source } from "../source";
 
 type View = "time" | "totals" | "spread" | "season";
 const VIEWS: [View, string][] = [["time", "Over time"], ["totals", "Totals"], ["spread", "Monthly spread"], ["season", "Wet vs dry"]];
@@ -9,8 +10,10 @@ const VIEWS: [View, string][] = [["time", "Over time"], ["totals", "Totals"], ["
 type Stats = { name: string; color: string; total: number; records: number; months: number[]; wet: number; dry: number; q: number[] };
 
 /** Compare recorded demand for several medicines: the Streamlit app's Explore page. */
-export function ExplorePage({ model }: { model: ModelInfo | null }) {
-  const wetMonths = model?.wet_months ?? [];
+export function ExplorePage({ model, source }: { model: ModelInfo | null; source: Source }) {
+  const wetMonths = source.own ? [] : model?.wet_months ?? [];
+  const seasons = wetMonths.length > 0;
+  const unit = source.unit;
   const [meds, setMeds] = useState<Medicine[]>([]);
   const [picked, setPicked] = useState<Picked>([]);
   const [history, setHistory] = useState<Record<string, Point[]>>({});
@@ -18,16 +21,16 @@ export function ExplorePage({ model }: { model: ModelInfo | null }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.medicines().then((m) => {
+    source.medicines().then((m) => {
       setMeds(m);
       // start with the three most dispensed
       setPicked([...m].sort((a, b) => b.packets - a.packets).slice(0, 3).map((x, slot) => ({ name: x.name, slot })));
     }, (e) => setError(e.message));
-  }, []);
+  }, [source]);
   useEffect(() => {
     for (const { name } of picked)
-      if (!history[name]) api.forecast(name, 1).then((f) => setHistory((h) => ({ ...h, [name]: f.history })), (e) => setError(e.message));
-  }, [picked]);
+      if (!history[name]) source.forecast(name, 1).then((f) => setHistory((h) => ({ ...h, [name]: f.history })), (e) => setError(e.message));
+  }, [picked, source]);
 
   const ready = picked.filter((p) => history[p.name]);
   const stats: Stats[] = ready.map(({ name, slot }) => {
@@ -49,33 +52,33 @@ export function ExplorePage({ model }: { model: ModelInfo | null }) {
       <header className="page-head">
         <div>
           <h1>Explore</h1>
-          <p className="sub">Compare recorded demand for up to five medicines{range && `, ${range}`}</p>
+          <p className="sub">Compare recorded demand for up to five medicines{range && `, ${range}`}{meds.length > 30 && ". The 30 largest are listed"}</p>
         </div>
         <div className="segmented" role="group" aria-label="View">
-          {VIEWS.map(([v, label]) => (
+          {VIEWS.filter(([v]) => seasons || v !== "season").map(([v, label]) => (
             <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{label}</button>
           ))}
         </div>
       </header>
       {error && <p className="error" role="alert">{error}</p>}
-      <MedicinePicker medicines={meds} picked={picked} onChange={setPicked} />
+      <MedicinePicker medicines={meds.slice(0, 30)} picked={picked} onChange={setPicked} />
 
       <div className="panel chart-panel explore-chart">
         {!stats.length ? (
           <p className="muted">Choose at least one medicine</p>
         ) : view === "time" ? (
           <>
-            <div className="panel-title">Packets dispensed each month</div>
-            <LinesChart label="Monthly packets for the selected medicines" series={ready.map((p) => ({ name: p.name, color: SERIES[p.slot], points: history[p.name] }))} />
+            <div className="panel-title">{unit[0].toUpperCase() + unit.slice(1)} each month</div>
+            <LinesChart label={`Monthly ${unit} for the selected medicines`} series={ready.map((p) => ({ name: p.name, color: SERIES[p.slot], points: history[p.name] }))} />
           </>
         ) : view === "totals" ? (
           <>
-            <div className="panel-title">Total packets dispensed</div>
+            <div className="panel-title">Total {unit}</div>
             <Bars rows={[...stats].sort((a, b) => b.total - a.total).map((s) => ({ s, values: [s.total] }))} />
           </>
         ) : view === "spread" ? (
           <>
-            <div className="panel-title">Packets in a month: middle half of months in the box, the line marks the median</div>
+            <div className="panel-title">In a typical month: the middle half of months is in the box, the line marks the median</div>
             <Boxes stats={stats} />
           </>
         ) : (
@@ -97,11 +100,11 @@ export function ExplorePage({ model }: { model: ModelInfo | null }) {
             <thead>
               <tr>
                 <th>Medicine</th>
-                <th className="num">Total packets</th>
-                <th className="num">Records</th>
+                <th className="num">Total {unit}</th>
+                {!source.own && <th className="num">Records</th>}
                 <th className="num">Median a month</th>
-                <th className="num">Wet season avg</th>
-                <th className="num">Dry season avg</th>
+                {seasons && <th className="num">Wet season avg</th>}
+                {seasons && <th className="num">Dry season avg</th>}
               </tr>
             </thead>
             <tbody>
@@ -109,10 +112,10 @@ export function ExplorePage({ model }: { model: ModelInfo | null }) {
                 <tr key={s.name}>
                   <td><span className="dot-label"><i style={{ background: s.color }} />{s.name}</span></td>
                   <td className="num">{fmt(s.total)}</td>
-                  <td className="num">{fmt(s.records)}</td>
+                  {!source.own && <td className="num">{fmt(s.records)}</td>}
                   <td className="num">{fmt(s.q[2])}</td>
-                  <td className="num">{fmt(Math.round(s.wet * 10) / 10)}</td>
-                  <td className="num">{fmt(Math.round(s.dry * 10) / 10)}</td>
+                  {seasons && <td className="num">{fmt(Math.round(s.wet * 10) / 10)}</td>}
+                  {seasons && <td className="num">{fmt(Math.round(s.dry * 10) / 10)}</td>}
                 </tr>
               ))}
             </tbody>

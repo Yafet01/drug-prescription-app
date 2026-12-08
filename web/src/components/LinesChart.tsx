@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { fmt, monthLabel, shortMonth } from "../api";
+import { axisLabel, fmt, monthLabel, shortMonth } from "../api";
 import { niceMax } from "./DemandChart";
 
 export type Series = { name: string; color: string; points: { month: string; packets: number; forecast?: boolean }[] };
@@ -67,7 +67,7 @@ export function LinesChart({ series, label }: { series: Series[]; label: string 
         {ticks.map((t) => (
           <g key={t}>
             <line className="grid" x1={PAD.left} x2={PAD.left + innerW} y1={y(t)} y2={y(t)} />
-            <text className="axis" x={PAD.left - 8} y={y(t) + 4} textAnchor="end">{fmt(t)}</text>
+            <text className="axis" x={PAD.left - 8} y={y(t) + 4} textAnchor="end">{axisLabel(t)}</text>
           </g>
         ))}
         {months.map((m, i) =>
@@ -89,7 +89,7 @@ export function LinesChart({ series, label }: { series: Series[]; label: string 
         {ends.map(({ s, last, y: ly }) => (
           <g key={s.name}>
             <circle cx={x(last.month)} cy={y(last.packets)} r={4} fill={s.color} className="series-end" />
-            <text className="end-label" x={x(last.month) + 10} y={ly + 4}>{s.name}</text>
+            <text className="end-label" x={x(last.month) + 10} y={ly + 4}>{s.name.length > 15 ? `${s.name.slice(0, 14)}…` : s.name}</text>
           </g>
         ))}
         {hm && (

@@ -1,0 +1,122 @@
+// node --test web/test/   (Node 22.18+ reads the .ts file directly). All data here is made up.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate } from "../src/yourData.ts";
+
+const load = (text, dropPartial = true) => {
+  const rows = parseCsv(text);
+  const cols = guessColumns(rows);
+  const orders = dateOrders(rows.slice(1).map((r) => r[cols.date]));
+  return { rows, cols, orders, data: monthly(rows, cols, orders[0], dropPartial) };
+};
+
+/** Three years of monthly figures with a peak in the given months (1-12). */
+const seasonal = (peak, line) => {
+  const out = [];
+  for (let y = 2021; y <= 2023; y++)
+    for (let m = 1; m <= 12; m++)
+      for (const [name, base] of [["Oseltamivir", 40], ["Coartem", 90], ["ORS", 60]])
+        out.push(line(y, m, name, Math.round(base * (peak.includes(m) ? 2 : 1) + ((y + m) % 3))));
+  return out.join("\n");
+};
+
+test("US file: month/day/year, other column names, no season column", () => {
+  const csv = "Drug Name,Qty,Dispense Date\n" + seasonal([12, 1, 2], (y, m, n, q) => `${n},${q},${m}/28/${y}`);
+  const { orders, data } = load(csv);
+  assert.deepEqual(orders, ["mdy"]);
+  assert.equal(data.months.length, 36);
+  const r = analyse(data);
+  assert.match(r.medicines.Coartem.method, /time of year|last year/);
+  assert.deepEqual(r.medicines.Coartem.factors.map((f, i) => (f >= 1.1 ? i + 1 : 0)).filter(Boolean), [1, 2, 12]);
+  assert.deepEqual(r.months.slice(0, 2), ["2024-01", "2024-02"]);
+  assert.ok(r.medicines.Coartem.forecast[0] > r.medicines.Coartem.forecast[4], "January is forecast busier than May");
+});
+
+test("Kenya file: day/month/year, semicolons, long rains", () => {
+  const csv = "﻿Date;Medicine;Quantity\r\n" + seasonal([4, 5], (y, m, n, q) => `27/${m}/${y};${n};${q}\r`);
+  const { orders, data } = load(csv);
+  assert.deepEqual(orders, ["dmy"]);
+  assert.equal(data.skipped.length, 0);
+  assert.deepEqual(analyse(data).medicines.ORS.factors.map((f, i) => (f >= 1.1 ? i + 1 : 0)).filter(Boolean), [4, 5]);
+});
+
+test("dates that could be either way round are left to the visitor", () => {
+  assert.deepEqual(dateOrders(["1/8/2021", "2/9/2021"]), ["dmy", "mdy"]);
+  assert.deepEqual(parseDate("1/8/2021", "dmy"), [2021, 8, 1]);
+  assert.deepEqual(parseDate("1/8/2021", "mdy"), [2021, 1, 8]);
+  assert.deepEqual(dateOrders(["2024-03-01", "2024-04"]), ["ymd"]);
+  assert.deepEqual(parseDate("8-Jan-24", "dmy"), [2024, 1, 8]);
+  assert.deepEqual(parseDate("2024-01-08 14:30", "ymd"), [2024, 1, 8]);
+  assert.equal(parseDate("31/2/2024", "dmy"), null);
+  for (const v of ["Mar 2024", "March 2024", "Mar-24", "03/2024", "2024-03"]) assert.deepEqual(parseDate(v, "dmy"), [2024, 3, 1], v);
+  for (const v of ["03/24", "13/2024", "Total 2024"]) assert.equal(parseDate(v, "dmy"), null, v);
+  assert.deepEqual(dateOrders(["8-Jan-2024", "Mar 2024"]), ["dmy"]);
+  assert.deepEqual(dateOrders(["Coartem", "ORS"]), []);
+});
+
+test("quoted fields, thousands, bad rows, gaps, unfinished month", () => {
+  const csv = 'date,medicine,quantity\n2024-01-03,"Amox, 250mg","1,200"\n2024-01-20,"amox, 250mg",5\n2024-03-28,ORS,4\n2024-03-29,ORS,-1\nsoon,ORS,2\n2024-04-02,ORS,9\n';
+  const { data } = load(csv);
+  assert.deepEqual(data.months, ["2024-01", "2024-02", "2024-03"]);
+  assert.deepEqual(data.series["Amox, 250mg"], [1205, 0, 0]);
+  assert.deepEqual(data.skipped, [5, 6]);
+  assert.equal(data.partial, "2024-04");
+  assert.equal(load(csv, false).data.months.length, 4);
+  assert.equal(analyse(data), null, "three months are too few");
+});
+
+test("columns are matched by name, each one once", () => {
+  const guess = (...rows) => guessColumns(rows.map((r) => r.split("|")));
+  assert.deepEqual(guess("Product Name|Dispensed Date|Units Dispensed", "ORS|1/28/2024|4"), { date: 1, medicine: 0, quantity: 2, wide: [] });
+  assert.deepEqual(guess("Date Dispensed|Item|Amount Dispensed", "2024-01-03|ORS|4"), { date: 0, medicine: 1, quantity: 2, wide: [] });
+  assert.deepEqual(guess("month|medicine|items", "2024-01|ORS|4"), { date: 0, medicine: 1, quantity: 2, wide: [] });
+});
+
+// header shapes copied from real public exports (a Serbian pharmacy and Connecticut's prescription monitor)
+test("one column per medicine, unfamiliar headings", () => {
+  const serbia = load("datum,M01AB,N05B,Year,Month,Weekday Name\n1/13/2014,8,16,2014,1,Friday\n2/14/2014,2,,2014,2,Friday\n");
+  assert.deepEqual(serbia.cols, { date: 0, medicine: -1, quantity: -1, wide: [1, 2] });
+  assert.deepEqual(serbia.data.series, { M01AB: [8, 2], N05B: [16, 0] });
+  assert.equal(serbia.data.skipped.length, 0);
+  const ct = load('"year","month","amphetamines","gi_drugs"\n"2023","2023-01-01T00:00:00.000","57,313","0"\n');
+  assert.deepEqual(ct.cols.wide, [2, 3]);
+  assert.deepEqual(ct.data.series.amphetamines, [57313]);
+});
+
+test("messy exports", () => {
+  const body = (line) => Array.from({ length: 24 }, (_, i) => line(2022 + Math.floor(i / 12), (i % 12) + 1)).join("\n");
+  const good = "date,medicine,quantity\n" + body((y, m) => `${y}-${m}-28,ORS,10`);
+  const typo = load(good + "\n2033-01-05,ORS,3\n2002-01-05,Zinc,3").data;
+  assert.equal(typo.months.length, 24);
+  assert.deepEqual(typo.stray, { rows: 2, months: ["2002-01", "2033-01"] });
+  assert.deepEqual(Object.keys(typo.series), ["ORS"]);
+  assert.deepEqual(load("Datum;Medicine;Quantity\n28.1.2024;ORS;2,5").data.series.ORS, [2.5]);
+  assert.equal(load("Kisumu Clinic export\nPrinted 1 Dec\n" + good).data.months.length, 24);
+  assert.equal(load("year,month,medicine,quantity\n" + body((y, m) => `${y},${m},ORS,10`)).data.months.length, 24);
+  assert.equal(load(good.replaceAll("\n", "\r")).data.months.length, 24);
+  assert.equal(decode(new Uint8Array([0xff, 0xfe, 0x41, 0])), "A");
+  assert.equal(decode(new Uint8Array([0x63, 0x61, 0x66, 0xe9])), "café");
+  assert.throws(() => decode(new Uint8Array([0x50, 0x4b, 3, 4])), /Excel workbook/);
+  const added = analyse(load(good + "\n2023-10-28,New,50\n2023-11-28,New,52\n2023-12-28,New,51").data).medicines.New;
+  assert.ok(added.forecast[0] > 20, "a medicine added three months ago is not forecast near zero");
+});
+
+test("the sample records load", () => {
+  const { orders, data } = load(readFileSync(new URL("../../data/prescriptions.csv", import.meta.url), "utf8"));
+  assert.deepEqual(orders, ["mdy"]);
+  assert.equal(data.skipped.length, 0);
+  const r = analyse(data);
+  assert.equal(Object.keys(r.medicines).length, 10);
+});
+
+test("medicines with opposite seasons keep their own", () => {
+  const out = ["date,medicine,quantity"];
+  for (let y = 2021; y <= 2023; y++)
+    for (let m = 1; m <= 12; m++)
+      out.push(`${y}-${m},Antihistamine,${[6, 7].includes(m) ? 200 : 100}`, `${y}-${m},Antibiotic,${[12, 1].includes(m) ? 200 : 100}`);
+  const { medicines } = analyse(load(out.join("\n")).data);
+  const busy = (n) => medicines[n].factors.map((f, i) => (f >= 1.1 ? i + 1 : 0)).filter(Boolean);
+  assert.deepEqual(busy("Antihistamine"), [6, 7]);
+  assert.deepEqual(busy("Antibiotic"), [1, 12]);
+});

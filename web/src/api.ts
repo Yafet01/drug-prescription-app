@@ -80,7 +80,9 @@ export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "
 /** "2024-05" -> "May 2024" */
 export const monthLabel = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 export const shortMonth = (ym: string) => MONTHS[Number(ym.slice(5, 7)) - 1];
-export const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+/** Short axis ticks: 2,000,000 becomes 2M, so big figures fit beside the chart. */
+export const axisLabel = (n: number) => n.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 1 });
+export const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: Math.abs(n) >= 1000 ? 0 : 1 });
 
 /** Categorical series colours in fixed order (validated for colour-blind separation on adjacent lines). */
 export const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"];

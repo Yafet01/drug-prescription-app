@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { api, fmt, monthLabel, type Forecast, type Medicine, type ModelInfo } from "../api";
+import { fmt, monthLabel, MONTHS, type Forecast, type Medicine, type ModelInfo } from "../api";
 import { DemandChart } from "../components/DemandChart";
+import type { Source } from "../source";
+import type { Choice, Result } from "../yourData";
 
 const HISTORY_SHOWN = 24;
 
-export function ForecastPage({ model }: { model: ModelInfo | null }) {
+export function ForecastPage({ model, source, result }: { model: ModelInfo | null; source: Source; result: Result | null }) {
   const [meds, setMeds] = useState<Medicine[]>([]);
   const [selected, setSelected] = useState("");
   const [months, setMonths] = useState(6);
@@ -12,20 +14,21 @@ export function ForecastPage({ model }: { model: ModelInfo | null }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.medicines().then((m) => {
+    source.medicines().then((m) => {
       setMeds(m);
-      setSelected((s) => s || m[0]?.name || "");
+      const asked = new URLSearchParams(location.hash.split("?")[1]).get("medicine");
+      setSelected((s) => s || m.find((x) => x.name === asked)?.name || m[0]?.name || "");
     }, (e) => setError(e.message));
-  }, []);
+  }, [source]);
 
   useEffect(() => {
     if (!selected) return;
     setError("");
-    api.forecast(selected, months).then(setData, (e) => {
+    source.forecast(selected, months).then(setData, (e) => {
       setData(null);
       setError(e.message);
     });
-  }, [selected, months]);
+  }, [selected, months, source]);
 
   const most = Math.max(1, ...meds.map((m) => m.packets));
   const med = meds.find((m) => m.name === selected);
@@ -34,11 +37,16 @@ export function ForecastPage({ model }: { model: ModelInfo | null }) {
   const next = data?.forecast[0];
   const horizonTotal = data?.forecast.reduce((s, p) => s + p.packets, 0) ?? 0;
 
+  const unit = source.unit;
+  const wetMonths = source.own ? [] : model?.wet_months ?? [];
+  const seasons = wetMonths.length > 0;
+  const choice = result?.medicines[selected];
+
   const download = () => {
     if (!data) return;
-    const rows = [["month", "season", "forecast_packets"], ...data.forecast.map((p) => [p.month, p.wet ? "Wet" : "Dry", String(p.packets)])];
+    const rows = [["month", ...(seasons ? ["season"] : []), `forecast_${unit}`], ...data.forecast.map((p) => [p.month, ...(seasons ? [p.wet ? "Wet" : "Dry"] : []), String(p.packets)])];
     const url = URL.createObjectURL(new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: `${data.medicine.toLowerCase()}-forecast.csv` });
+    const a = Object.assign(document.createElement("a"), { href: url, download: `${data.medicine.toLowerCase().replace(/[^\w-]+/g, "-")}-forecast.csv` });
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000); // revoking at once can cancel the download in some browsers
   };
@@ -52,7 +60,7 @@ export function ForecastPage({ model }: { model: ModelInfo | null }) {
             <li key={m.name}>
               <button className={m.name === selected ? "med active" : "med"} onClick={() => setSelected(m.name)}>
                 <span className="med-name">{m.name}</span>
-                <span className="med-meta">{m.diseases.join(", ")}</span>
+                {m.diseases.length > 0 && <span className="med-meta">{m.diseases.join(", ")}</span>}
                 <span className="bar" aria-hidden>
                   <span style={{ width: `${(m.packets / most) * 100}%` }} />
                 </span>
@@ -61,7 +69,7 @@ export function ForecastPage({ model }: { model: ModelInfo | null }) {
             </li>
           ))}
         </ul>
-        <p className="hint">Bars show packets dispensed since {model?.data_range.split(" to ")[0] ?? "the first record"}</p>
+        <p className="hint">Bars show {source.own ? "totals in your file" : `packets dispensed since ${model?.data_range.split(" to ")[0] ?? "the first record"}`}</p>
       </aside>
 
       <section className="main">
@@ -69,7 +77,7 @@ export function ForecastPage({ model }: { model: ModelInfo | null }) {
           <div>
             <h1>{selected || "Forecast"}</h1>
             <p className="sub">
-              {med ? `${med.diseases.join(", ")} · ` : ""}monthly packets, recorded and forecast
+              {med?.diseases.length ? `${med.diseases.join(", ")} · ` : ""}monthly {unit}, recorded and forecast
             </p>
           </div>
           <div className="actions">
@@ -92,19 +100,20 @@ export function ForecastPage({ model }: { model: ModelInfo | null }) {
           <>
             <div className="stats">
               <Stat label={`Next month · ${monthLabel(next.month)}`} value={fmt(next.packets)} note={vsAverage(next.packets, avg12)} />
-              <Stat label={`Next ${months} months`} value={fmt(Math.round(horizonTotal))} note="packets to stock" />
-              <Stat label="12-month average" value={fmt(avg12)} note="packets per month, recorded" />
+              <Stat label={`Next ${months} months`} value={fmt(Math.round(horizonTotal))} note={`${unit} to stock`} />
+              <Stat label="12-month average" value={fmt(avg12)} note={`${unit} per month, recorded`} />
             </div>
 
             <div className="panel chart-panel">
               <DemandChart
                 points={[...data.history.slice(-HISTORY_SHOWN), ...data.forecast]}
-                wetMonths={model?.wet_months ?? []}
+                wetMonths={wetMonths}
+                unit={unit}
               />
               <div className="legend">
                 <span><i className="key solid" /> Recorded</span>
                 <span><i className="key dashed" /> Forecast</span>
-                <span><i className="key wet" /> Wet season</span>
+                {seasons && <span><i className="key wet" /> Wet season</span>}
               </div>
             </div>
 
@@ -114,24 +123,57 @@ export function ForecastPage({ model }: { model: ModelInfo | null }) {
                 <thead>
                   <tr>
                     <th>Month</th>
-                    <th>Season</th>
-                    <th className="num">Packets</th>
+                    {seasons && <th>Season</th>}
+                    <th className="num">{unit[0].toUpperCase() + unit.slice(1)}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.forecast.map((p) => (
                     <tr key={p.month}>
                       <td>{monthLabel(p.month)}</td>
-                      <td className="muted">{p.wet ? "Wet" : "Dry"}</td>
+                      {seasons && <td className="muted">{p.wet ? "Wet" : "Dry"}</td>}
                       <td className="num">{fmt(p.packets)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+
+            {choice && <HowTested name={selected} choice={choice} cutoffs={result!.cutoffs} />}
           </>
         )}
       </section>
+    </div>
+  );
+}
+
+/** For a visitor's file: how far off to expect the forecast to be, busy months, and the methods compared. */
+function HowTested({ name, choice, cutoffs }: { name: string; choice: Choice; cutoffs: number }) {
+  const miss = choice.typical > 0 ? Math.round((100 * choice.scores[0].error) / choice.typical) : null;
+  const busy = choice.factors?.map((f, i) => (f >= 1.1 ? MONTHS[i] : "")).filter(Boolean);
+  return (
+    <div className="panel">
+      <div className="panel-title">How far to trust it</div>
+      {miss !== null && (
+        <p className={miss > 30 ? "error" : undefined}>
+          When tested, this forecast was off by about {miss}% of a typical month.{miss > 30 ? " Treat it as a rough guide and keep spare stock." : ""}
+        </p>
+      )}
+      <p className="muted">
+        {!busy ? "With a year or more of records, busy months can be picked out too." : busy.length ? `Usually at least 10% busier in ${busy.join(", ")}.` : "No month stands out as clearly busier."}
+      </p>
+      <details>
+        <summary>Methods compared for {name}</summary>
+        <table className="table">
+          <thead><tr><th>Method</th><th className="num">Average miss</th></tr></thead>
+          <tbody>
+            {choice.scores.map((s) => (
+              <tr key={s.name}><td>{s.name}{s.name === choice.method ? " (used)" : ""}</td><td className="num">{fmt(s.error)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="hint">Tested on your last {cutoffs} months, each time using only the months before.</p>
+      </details>
     </div>
   );
 }

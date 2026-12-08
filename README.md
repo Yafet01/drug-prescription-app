@@ -10,6 +10,7 @@ A web app for a clinic pharmacy that forecasts how many packets of each medicine
 
 - **Forecast.** Pick a medicine and a horizon of 3 or 6 months. You get next month's packets, the total to stock, a chart of recorded and forecast demand with the wet seasons marked, and a CSV export. Forecasts are public and show only monthly totals, never patient data.
 - **Predict.** A what-if tool. Choose a medicine, a month, a season and the recent demand, and see the packets to expect, how much the season changes that, and the same scenario across every month of the year.
+- **Your data.** Anyone can forecast from their own CSV, from any country: dated records laid out one row per medicine or one column per medicine, whatever the columns are called. It reads day/month and month/day dates (and asks when a file could be either), learns the busy months from the records instead of assuming wet and dry seasons, tests nine forecasting rules on each medicine and uses the one that missed least for it, and says how far off it was. The file never leaves the browser, and Forecast and Explore then show it too; only its monthly totals are kept there, until removed. Predict, Model and Records keep using the Ugandan sample.
 - **Model.** Every forecasting method that was tried, how accurate each was on months it had not seen, and why the one in use won.
 - **Records.** Signed-in staff can search, add, edit and delete dispensing records.
 - **Users.** Admins add and remove staff accounts.
@@ -57,9 +58,25 @@ Run `train.py` on real records and the comparison repeats; a method that uses se
 
 ![Model page: error of every method tried, lower is better](docs/model.png)
 
+## "Your data" on real records from other places
+
+Each time, six months were hidden, forecast from the months before and compared with what happened, over four such blocks. The figure is the error of the middle medicine as a share of its demand.
+
+| Data | Your data page | Repeat last month | 3-month average |
+|---|---|---|---|
+| England, NHS items, 10 medicines | 3.7% | 7.5% | 11.9% |
+| England, 10 other medicines | 2.6% | 6.5% | 5.6% |
+| Connecticut, controlled prescriptions by schedule | 3.6% | 3.8% | 4.1% |
+| Connecticut, Schedule II by drug class | 18.0% | 20.6% | 32.5% |
+| A pharmacy in Serbia, 8 drug groups | 21.9% | 25.4% | 32.8% |
+
+The page's rules were improved using the first row and the last three, so the second row, ten medicines it was not tuned on, is the fairer check. National totals are much steadier than one pharmacy's sales, so expect a single clinic to be nearer the bottom of the table. No open monthly records from an African facility were found to test on.
+
+Sources: [NHSBSA Prescription Cost Analysis](https://opendata.nhsbsa.net/dataset/prescription-cost-analysis-pca-monthly-data) (Open Government Licence 3.0), [data.ct.gov](https://data.ct.gov/d/9bmy-iafh) (public domain), and a [copy of the Pharma sales data set](https://github.com/ashita03/Pharma-Sales-Forecasting). The files are not part of this repository.
+
 ## Run it
 
-You need Go 1.25+, Node 22+ and, to retrain, Python 3.12+.
+You need Go 1.25+, Node 22.18+ and, to retrain, Python 3.12+.
 
 ```bash
 # frontend
@@ -86,6 +103,7 @@ Retrain the model, then run the tests:
 pip install -r training/requirements.txt
 python training/train.py      # backtests every method, rewrites server/model/*.json
 cd server && go test ./...    # includes the Go vs Python parity check
+cd .. && node --test web/test/yourData.test.mjs   # the "Your data" CSV reader and method test
 ```
 
 ## Project layout
@@ -97,6 +115,8 @@ cd server && go test ./...    # includes the Go vs Python parity check
 | `server/store.go` | SQLite schema, records, users, sessions |
 | `server/handlers.go` | REST API and static file serving |
 | `server/app_test.go` | Parity, API, auth and restart tests |
+| `web/src/source.ts` | Points Forecast and Explore at the sample records or the visitor's file |
+| `web/src/yourData.ts` | Reads a visitor's CSV and forecasts it, all in the browser |
 | `web/src/` | React pages (forecast, predict, model, records, users) and the SVG chart |
 | `data/prescriptions.csv` | Sample dispensing records, Jan 2021 to Apr 2024 |
 

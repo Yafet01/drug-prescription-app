@@ -1,0 +1,54 @@
+// Where the Forecast and Explore pages get their figures: the clinic's records on the server,
+// or a visitor's own file, which never leaves the browser.
+import { api, type Forecast, type Medicine } from "./api";
+import type { Result } from "./yourData";
+
+export type Source = {
+  own: boolean;
+  unit: string;
+  medicines: () => Promise<Medicine[]>;
+  forecast: (medicine: string, months: number) => Promise<Forecast>;
+};
+
+export const sampleSource: Source = { own: false, unit: "packets", medicines: api.medicines, forecast: api.forecast };
+
+/** Monthly totals only: no rows, patient names or other columns are kept. */
+export type OwnFile = { file: string; months: string[]; series: Record<string, number[]> };
+
+const KEY = "medicine-demand:own-file";
+
+export function loadOwn(): OwnFile | null {
+  try {
+    const own = JSON.parse(localStorage.getItem(KEY) ?? "null") as OwnFile | null;
+    const fits = own && Array.isArray(own.months) && Object.values(own.series).every((q) => q.length === own.months.length);
+    return fits ? own : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveOwn(own: OwnFile | null) {
+  try {
+    if (own) localStorage.setItem(KEY, JSON.stringify(own));
+    else localStorage.removeItem(KEY);
+  } catch {
+    // storage full or blocked: the file still works until the page is closed
+  }
+}
+
+export function ownSource(own: OwnFile, result: Result): Source {
+  const total = (q: number[]) => q.reduce((a, b) => a + b, 0);
+  const medicines = Object.entries(own.series)
+    .map(([name, q]) => ({ name, diseases: [], packets: Math.round(total(q)), records: 0, disease_packets: {} }))
+    .sort((a, b) => b.packets - a.packets);
+  return {
+    own: true,
+    unit: "units",
+    medicines: async () => medicines,
+    forecast: async (medicine, months) => ({
+      medicine,
+      history: own.months.map((month, i) => ({ month, packets: own.series[medicine][i], forecast: false })),
+      forecast: result.months.slice(0, months).map((month, i) => ({ month, packets: result.medicines[medicine].forecast[i], forecast: true })),
+    }),
+  };
+}
