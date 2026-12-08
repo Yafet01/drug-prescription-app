@@ -19,17 +19,19 @@ export function AboutPage({ model }: { model: ModelInfo | null }) {
         <div className="panel-title">How to use it</div>
         <dl className="steps">
           <dt><a href="#/forecast">Forecast</a></dt>
-          <dd>Pick a medicine to see its monthly packets and the forecast for the next 3 or 6 months. Download the table as CSV for ordering.</dd>
+          <dd>Pick a medicine to see its monthly packets and the forecast for the next 3 or 6 months. Each total also says how much to stock to be safe.</dd>
+          <dt><a href="#/order">Order</a></dt>
+          <dd>Type what is on the shelf and how long delivery takes, to see how much of each medicine to order and when it would run out. Check each line before ordering: it knows nothing about expiry dates, orders already on the way, or sudden outbreaks.</dd>
           <dt><a href="#/predict">Predict</a></dt>
           <dd>One medicine: choose a month, a season and the recent demand, and test a scenario. Several medicines: choose a month to get the packets to stock for each, split by disease.</dd>
           <dt><a href="#/explore">Explore</a></dt>
           <dd>Compare up to five medicines over time, by total, by how much a month varies, and wet season against dry.</dd>
           <dt><a href="#/yourdata">Your data</a></dt>
-          <dd>Drop in your own CSV, from any country. Forecast and Explore then show your medicines. Only monthly totals are kept, in your browser, until you remove them.</dd>
+          <dd>Drop in your own CSV, from any country. Forecast, Order, Predict and Explore then show your medicines. Only monthly totals are kept, in your browser, until you remove them.</dd>
           <dt><a href="#/model">Model</a></dt>
           <dd>How the forecasting method was chosen, and how wrong it was when tested on months it had not seen.</dd>
           <dt><a href="#/records">Records</a></dt>
-          <dd>Signed-in staff add, edit and delete dispensing records. New records feed the next forecast. An admin also manages user accounts.</dd>
+          <dd>Signed-in staff add, edit and delete dispensing records. New records feed the next forecast, and a new medicine is forecast once its records span three months. An admin also manages user accounts.</dd>
         </dl>
       </div>
 
@@ -59,7 +61,7 @@ export function AboutPage({ model }: { model: ModelInfo | null }) {
         </p>
         <p>
           Forecasts are typically off by about {model ? `${model.mae[model.chosen]} packets a month per medicine, against a typical month of ${model.mean_monthly_packets}` : "a few packets a month"}.
-          Order a little above the forecast for medicines you cannot run out of.
+          The "to be safe" figures add spare stock for that; keep extra for medicines you cannot run out of.
         </p>
         <p>
           The records cover {model?.data_range ?? "past dispensing"}. Forecasts get better as more months are recorded, so keep records up to date.

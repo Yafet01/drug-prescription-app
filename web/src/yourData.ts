@@ -238,17 +238,19 @@ const lastYearScaled: Rule = (h) => {
   return h[t - 12] * (then > 0 ? Math.min(2, Math.max(0.5, sum(h.slice(t - 3)) / then)) : 1);
 };
 
-type Method = { name: string; need: number; rule: Rule };
+// reads: the months back a scenario on the Predict page lets you change
+type Method = { name: string; need: number; rule: Rule; reads: number[] };
+const back = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 const METHODS: Method[] = [
-  { name: "Last month", need: 1, rule: (h) => h[h.length - 1] },
-  { name: "Two months ago", need: 2, rule: (h) => h[h.length - 2] },
-  { name: "3-month average", need: 3, rule: average(3) },
-  { name: "Weighted average, newest months counting most", need: 3, rule: (h) => h.reduce((s, v) => s + 0.3 * (v - s), h[0]) },
-  { name: "12-month average", need: 12, rule: average(12) },
-  { name: "Same month last year", need: 12, rule: (h) => h[h.length - 12] },
-  { name: "3-month average, adjusted for time of year", need: 12, rule: forTimeOfYear(3) },
-  { name: "12-month average, adjusted for time of year", need: 12, rule: forTimeOfYear(12) },
-  { name: "Same month last year, adjusted for recent level", need: 15, rule: lastYearScaled },
+  { name: "Last month", need: 1, reads: [1], rule: (h) => h[h.length - 1] },
+  { name: "Two months ago", need: 2, reads: [2], rule: (h) => h[h.length - 2] },
+  { name: "3-month average", need: 3, reads: back(3), rule: average(3) },
+  { name: "Weighted average, newest months counting most", need: 3, reads: back(6), rule: (h) => h.reduce((s, v) => s + 0.3 * (v - s), h[0]) },
+  { name: "12-month average", need: 12, reads: back(12), rule: average(12) },
+  { name: "Same month last year", need: 12, reads: [12], rule: (h) => h[h.length - 12] },
+  { name: "3-month average, adjusted for time of year", need: 12, reads: back(3), rule: forTimeOfYear(3) },
+  { name: "12-month average, adjusted for time of year", need: 12, reads: back(12), rule: forTimeOfYear(12) },
+  { name: "Same month last year, adjusted for recent level", need: 15, reads: [1, 2, 3, 12, 13, 14, 15], rule: lastYearScaled },
 ];
 
 function run(rule: Rule, q: number[], first: string, factors: number[], steps: number): number[] {
@@ -257,11 +259,35 @@ function run(rule: Rule, q: number[], first: string, factors: number[], steps: n
   return h.slice(q.length);
 }
 
+/** A medicine introduced part-way through is judged from its first month, not on the empty months before. */
+const startOf = (q: number[]) => Math.max(0, Math.min(q.findIndex((v) => v > 0), q.length - MIN_MONTHS));
+
+export type Input = { lag: number; month: string; quantity: number; forecast: boolean };
+
+/**
+ * One medicine's quantity `ahead` months past the first forecast month (0 to 5), by the method chosen
+ * for it, with some of the months it reads replaced (`edits`, by months back). No edits = the forecast.
+ */
+export function whatIf(method: string, months: string[], series: number[], ahead: number, edits: Record<number, number> = {}) {
+  const { rule, reads } = METHODS.find((m) => m.name === method)!;
+  const start = startOf(series);
+  const q = series.slice(start), dates = months.slice(start);
+  const factors = monthFactors(q, dates, q.length);
+  const h = [...q, ...run(rule, q, dates[0], factors, ahead)];
+  const first = Number(dates[0].slice(0, 4)) * 12 + Number(dates[0].slice(5, 7)) - 1;
+  const inputs: Input[] = reads
+    .filter((lag) => lag <= h.length)
+    .map((lag) => ({ lag, month: ym(first + h.length - lag), quantity: Math.round(h[h.length - lag] * 10) / 10, forecast: h.length - lag >= q.length }));
+  for (const { lag } of inputs) if (lag in edits) h[h.length - lag] = edits[lag];
+  return { value: Math.round(Math.max(0, rule(h, dates[0], factors)) * 10) / 10, inputs };
+}
+
 export type Choice = {
   method: string;
   scores: { name: string; error: number }[]; // mean absolute error, best first
   typical: number; // average monthly quantity over the tested months, to put the error in proportion
   forecast: number[];
+  buffer: number[]; // safety margin to add to the forecast total of the first 1 to 6 months
   factors: number[] | null; // per calendar month, when there is at least a year of data
 };
 
@@ -270,6 +296,22 @@ export type Result = {
   months: string[]; // the HORIZON months being forecast
   medicines: Record<string, Choice>;
 };
+
+/**
+ * `short[k]` holds, for each past test, how far total demand over k+1 months ran above the forecast.
+ * The margin covers 9 in 10 of those, and is never under twice the typical miss: a dozen tests alone
+ * were too few, covering only 3 in 4 hidden periods of real pharmacy sales.
+ * Must match Model.Buffer in server/forecast.go.
+ */
+export function safety(short: number[][], miss: number): number[] {
+  let extra = 0;
+  return short.map((v, k) => {
+    const sorted = [...v].sort((a, b) => a - b);
+    // a longer period never needs less than a shorter one
+    if (sorted.length) extra = Math.max(extra, 2 * miss * (k + 1) ** 0.75, sorted[Math.ceil(0.9 * sorted.length) - 1]);
+    return Math.round(extra * 10) / 10;
+  });
+}
 
 /**
  * For each medicine on its own: tests every method the way it is used (earlier months only,
@@ -281,8 +323,7 @@ export function analyse(data: Pick<Monthly, "months" | "series">): Result | null
   if (n < MIN_MONTHS || !Object.keys(series).length) return null;
   const medicines: Record<string, Choice> = {};
   for (const [name, whole] of Object.entries(series)) {
-    // a medicine introduced part-way through is judged from its first month, not on the empty months before
-    const start = Math.max(0, Math.min(whole.findIndex((v) => v > 0), n - MIN_MONTHS));
+    const start = startOf(whole);
     const q = whole.slice(start), dates = months.slice(start);
     const first = Math.max(3, q.length - 12); // first cutoff; every method is scored on the same ones
     const usable = METHODS.filter((m) => m.need <= first);
@@ -298,8 +339,15 @@ export function analyse(data: Pick<Monthly, "months" | "series">): Result | null
     }
     const scores = usable.map((m, i) => ({ name: m.name, error: error[i] / count })).sort((a, b) => a.error - b.error);
     const best = usable.find((m) => m.name === scores[0].name)!;
+    const short: number[][] = Array.from({ length: HORIZON }, () => []);
+    for (let cut = first; cut < q.length; cut++) {
+      let over = 0;
+      run(best.rule, q.slice(0, cut), dates[0], monthFactors(q, dates, cut), Math.min(HORIZON, q.length - cut))
+        .forEach((p, k) => short[k].push((over += q[cut + k] - p)));
+    }
     const factors = monthFactors(q, dates, q.length);
     medicines[name] = {
+      buffer: safety(short, scores[0].error),
       method: best.name,
       scores,
       typical: mean(q.slice(first)),

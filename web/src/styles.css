@@ -124,6 +124,14 @@ td.rough { color: var(--danger); }
 .stat-value.small { font-size: 20px; line-height: 1.4; margin: 8px 0 4px; }
 .stat-value { text-align: left; font-size: 32px; font-weight: 500; line-height: 1.2; margin: 4px 0 2px; letter-spacing: -0.01em; }
 .stat-note { color: var(--text-3); font-size: 12px; }
+.stat-safe { color: var(--accent); font-weight: 500; margin-top: 8px; }
+.main > .hint { margin-top: -8px; }
+
+/* order list */
+.order-settings { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; }
+.order-settings input { width: 96px; }
+.table td input { width: 104px; height: 32px; text-align: right; }
+.table td.order-qty { font-weight: 500; font-size: 16px; }
 
 /* chart */
 .chart-panel { padding: 16px 16px 12px; }
@@ -278,4 +286,7 @@ td.rough { color: var(--danger); }
 }
 @media (max-width: 600px) {
   .topbar nav a { padding: 6px 8px; }
+  .order .wide-only { display: none; }
+  .order .table th, .order .table td { padding: 8px 4px; }
+  .order .table td input { width: 72px; }
 }

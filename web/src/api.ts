@@ -2,7 +2,7 @@ export type Role = "admin" | "staff";
 export type User = { id: number; username: string; role: Role };
 export type Medicine = { name: string; diseases: string[]; packets: number; records: number; disease_packets: Record<string, number> };
 export type Point = { month: string; packets: number; forecast: boolean; wet?: boolean };
-export type Forecast = { medicine: string; history: Point[]; forecast: Point[] };
+export type Forecast = { medicine: string; history: Point[]; forecast: Point[]; buffer: number[] }; // buffer: safety margin for the first 1 to 6 months, empty when the medicine is too new
 export type Rec = {
   id: number;
   patient: string;
@@ -83,6 +83,14 @@ export const shortMonth = (ym: string) => MONTHS[Number(ym.slice(5, 7)) - 1];
 /** Short axis ticks: 2,000,000 becomes 2M, so big figures fit beside the chart. */
 export const axisLabel = (n: number) => n.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 1 });
 export const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: Math.abs(n) >= 1000 ? 0 : 1 });
+
+/** Text is quoted, and a leading = is defused because spreadsheets run it. */
+export function downloadCsv(filename: string, rows: (string | number)[][]) {
+  const cell = (v: string | number) => (typeof v === "number" ? v : `"${v.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`);
+  const url = URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(",")).join("\n")], { type: "text/csv" }));
+  Object.assign(document.createElement("a"), { href: url, download: filename }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000); // revoking at once can cancel the download in some browsers
+}
 
 /** Categorical series colours in fixed order (validated for colour-blind separation on adjacent lines). */
 export const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"];

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate } from "../src/yourData.ts";
+import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate, safety, whatIf } from "../src/yourData.ts";
 
 const load = (text, dropPartial = true) => {
   const rows = parseCsv(text);
@@ -100,6 +100,40 @@ test("messy exports", () => {
   assert.throws(() => decode(new Uint8Array([0x50, 0x4b, 3, 4])), /Excel workbook/);
   const added = analyse(load(good + "\n2023-10-28,New,50\n2023-11-28,New,52\n2023-12-28,New,51").data).medicines.New;
   assert.ok(added.forecast[0] > 20, "a medicine added three months ago is not forecast near zero");
+});
+
+test("safety margin grows with the period and is zero only when past tests never missed", () => {
+  const rows = ["date,medicine,quantity"];
+  for (let i = 0; i < 24; i++) rows.push(`${2022 + Math.floor(i / 12)}-${(i % 12) + 1},Flat,50`, `${2022 + Math.floor(i / 12)}-${(i % 12) + 1},Jumpy,${i % 5 === 0 ? 90 : 40}`);
+  const { medicines } = analyse(load(rows.join("\n")).data);
+  assert.deepEqual(medicines.Flat.buffer, [0, 0, 0, 0, 0, 0]);
+  const b = medicines.Jumpy.buffer;
+  assert.ok(b[0] > 0 && b.every((v, i) => i === 0 || v >= b[i - 1]), String(b));
+});
+
+test("safety margin matches the server's (TestBufferCoversPastShortfalls)", () => {
+  const short = [Array(12).fill(2), Array(11).fill(4), Array(10).fill(8)];
+  assert.deepEqual(safety(short, 86 / 33), [5.2, 8.8, 11.9]);
+  assert.deepEqual(safety([[2], []], 1), [2, 2]);
+});
+
+test("a scenario with nothing changed is the forecast, and changing a month it reads moves it", () => {
+  const months = Array.from({ length: 36 }, (_, i) => `${2022 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
+  const series = {
+    Seasonal: months.map((_, i) => 100 + (i % 12 === 0 ? 60 : 0) + ((i * 7) % 13)),
+    Growing: months.map((_, i) => 10 + 3 * i),
+    Late: months.map((_, i) => (i < 20 ? 0 : 40 + ((i * 11) % 9))),
+    Jumpy: months.map((_, i) => (i % 5 === 0 ? 90 : 40)),
+  };
+  const { medicines } = analyse({ months, series });
+  for (const [name, c] of Object.entries(medicines))
+    for (let ahead = 0; ahead < 6; ahead++) {
+      const { value, inputs } = whatIf(c.method, months, series[name], ahead);
+      assert.equal(value, c.forecast[ahead], `${name}, ${c.method}, ${ahead} ahead`);
+      assert.ok(inputs.length > 0);
+      const more = Object.fromEntries(inputs.map((i) => [i.lag, i.quantity + 50]));
+      assert.ok(whatIf(c.method, months, series[name], ahead, more).value > value, `${name} ignores its inputs`);
+    }
 });
 
 test("the sample records load", () => {

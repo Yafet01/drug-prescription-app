@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { api, fmt, MONTHS, type Medicine, type ModelInfo, type Point } from "../api";
+import type { Source } from "../source";
+import type { Result as Analysis } from "../yourData";
+import { PredictOwn } from "./PredictOwn";
 import { PredictSeveral } from "./PredictSeveral";
 
 const FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 type Result = { packets: number; otherSeason: number; byMonth: number[] };
 
 /** What-if: packets for one medicine given a month, a season and the recent demand the method reads. */
-export function PredictPage({ model }: { model: ModelInfo | null }) {
+export function PredictPage({ model, source, result: analysis }: { model: ModelInfo | null; source: Source; result: Analysis | null }) {
   const wetMonths = model?.wet_months ?? [];
   const inputs = model?.inputs ?? [];
   const [meds, setMeds] = useState<Medicine[]>([]);
@@ -21,6 +24,7 @@ export function PredictPage({ model }: { model: ModelInfo | null }) {
   const [several, setSeveral] = useState(() => location.hash.endsWith("?several"));
 
   useEffect(() => {
+    if (source.own) return; // a visitor's file is predicted by PredictOwn, in the browser
     api.medicines().then((m) => {
       setMeds(m);
       setMedicine((s) => s || m[0]?.name || "");
@@ -31,7 +35,7 @@ export function PredictPage({ model }: { model: ModelInfo | null }) {
   }, [medicine]);
   // prefill from the latest recorded year of the chosen month
   useEffect(() => {
-    if (history.length && inputs.length) setRecent(recorded(history, month, inputs));
+    setRecent(history.length && inputs.length ? recorded(history, month, inputs) : {}); // never keep another medicine's figures
     setResult(null);
   }, [history, month, inputs.join()]);
 
@@ -74,8 +78,8 @@ export function PredictPage({ model }: { model: ModelInfo | null }) {
           <h1>Predict a month</h1>
           <p className="sub">
             {several
-              ? "Choose medicines and a month to see how many packets to stock for each"
-              : "Choose a medicine, a month and the recent demand, then see how many packets to expect"}
+              ? `Choose medicines and a month to see how many ${source.unit} to expect for each`
+              : `Choose a medicine, a month and the recent demand, then see how many ${source.unit} to expect`}
           </p>
         </div>
         <div className="segmented" role="group" aria-label="Predict for">
@@ -83,7 +87,7 @@ export function PredictPage({ model }: { model: ModelInfo | null }) {
           <button type="button" aria-pressed={several} onClick={() => setSeveral(true)}>Several medicines</button>
         </div>
       </header>
-      {several ? <PredictSeveral model={model} /> : <>
+      {several ? <PredictSeveral model={model} source={source} result={analysis} /> : analysis ? <PredictOwn source={source} result={analysis} /> : <>
       {error && <p className="error" role="alert">{error}</p>}
 
       <div className="predict">

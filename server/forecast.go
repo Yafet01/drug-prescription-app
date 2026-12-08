@@ -115,11 +115,21 @@ func (m *Model) predictTrees(x []float64) float64 {
 	return m.Base + m.Scale*total
 }
 
+// index finds the medicine a tree model was trained on. A rule only reads past demand, so it also
+// works for medicines added after training.
+func (m *Model) index(medicine string) (int, error) {
+	i := slices.Index(m.Medicines, medicine)
+	if i < 0 && m.Kind != "rule" {
+		return 0, fmt.Errorf("the model was not trained on %q, run training/train.py again", medicine)
+	}
+	return i, nil
+}
+
 // WhatIf predicts one month from the recent demand given per months-back, e.g. {2: 18}.
 func (m *Model) WhatIf(medicine string, month time.Month, wet bool, recent map[int]float64) (float64, error) {
-	med := slices.Index(m.Medicines, medicine)
-	if med < 0 {
-		return 0, fmt.Errorf("the model was not trained on %q", medicine)
+	med, err := m.index(medicine)
+	if err != nil {
+		return 0, err
 	}
 	h := make([]float64, 12)
 	for _, lag := range m.Inputs {
@@ -141,9 +151,9 @@ type Point struct {
 
 // Forecast predicts the next n months after last, feeding each prediction back in as history.
 func (m *Model) Forecast(medicine string, history []float64, last time.Time, n int) ([]Point, error) {
-	med := slices.Index(m.Medicines, medicine)
-	if med < 0 {
-		return nil, fmt.Errorf("the model was not trained on %q", medicine)
+	med, err := m.index(medicine)
+	if err != nil {
+		return nil, err
 	}
 	if len(history) < m.MinHistory() {
 		return nil, fmt.Errorf("%q needs at least %d months of history", medicine, m.MinHistory())
@@ -157,6 +167,43 @@ func (m *Model) Forecast(medicine string, history []float64, last time.Time, n i
 		out = append(out, Point{Month: month.Format("2006-01"), Packets: math.Round(p*10) / 10, Forecast: true, Wet: m.Wet(month.Month())})
 	}
 	return out, nil
+}
+
+// Buffer is the safety margin to add to the forecast total of the first 1 to Horizon months. At each
+// of the last 12 months the method forecasts from earlier months only; the margin covers the shortfall
+// in 9 of 10 of those tests, and is never under twice the typical miss.
+// It is empty when fewer than 3 months could be tested: too new to say, which is not the same as zero.
+// Must match safety() in web/src/yourData.ts.
+func (m *Model) Buffer(medicine string, history []float64, last time.Time) []float64 {
+	n := len(history)
+	short := make([][]float64, m.Horizon)
+	miss, count := 0.0, 0
+	for cut := max(m.MinHistory(), n-12); cut < n; cut++ {
+		future, err := m.Forecast(medicine, history[:cut], last.AddDate(0, cut-n, 0), min(m.Horizon, n-cut))
+		if err != nil {
+			continue
+		}
+		over := 0.0
+		for k, p := range future {
+			over += history[cut+k] - p.Packets
+			miss += math.Abs(history[cut+k] - p.Packets)
+			count++
+			short[k] = append(short[k], over)
+		}
+	}
+	if len(short[0]) < 3 {
+		return []float64{}
+	}
+	out := make([]float64, m.Horizon)
+	extra := 0.0
+	for k, v := range short {
+		slices.Sort(v)
+		if len(v) > 0 { // a longer period never needs less than a shorter one
+			extra = max(extra, v[int(math.Ceil(0.9*float64(len(v))))-1], 2*miss/float64(count)*math.Pow(float64(k+1), 0.75))
+		}
+		out[k] = math.Round(extra*10) / 10
+	}
+	return out
 }
 
 func monthBack(m time.Month, back int) time.Month { return time.Month((int(m)-1-back+120)%12 + 1) }

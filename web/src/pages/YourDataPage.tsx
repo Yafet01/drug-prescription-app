@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { fmt, monthLabel, MONTHS } from "../api";
+import { downloadCsv, fmt, monthLabel, MONTHS } from "../api";
 import type { OwnFile } from "../source";
 import { dateOrders, decode, guessColumns, MIN_MONTHS, monthly, parseCsv, parseDate, type Columns, type DateOrder, type Result } from "../yourData";
 
@@ -60,14 +60,9 @@ export function YourDataPage({ own, result, onLoad }: Props) {
   const sample = rows && cols.date >= 0 ? rows[1]?.[cols.date] ?? "" : "";
   const parsedSample = order ? parseDate(sample, order) : null;
 
-  const download = () => {
-    const quote = (v: string) => `"${v.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`; // spreadsheets run a leading =
-    const lines = ["medicine,month,forecast_quantity",
-      ...sorted.flatMap((n) => result!.months.map((m, i) => `${quote(n)},${m},${result!.medicines[n].forecast[i]}`))];
-    const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
-    Object.assign(document.createElement("a"), { href: url, download: "forecast.csv" }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
+  const download = () =>
+    downloadCsv("forecast.csv", [["medicine", "month", "forecast_quantity"],
+      ...sorted.flatMap((n) => result!.months.map((m, i) => [n, m, result!.medicines[n].forecast[i]]))]);
 
   const columnSelect = (key: "date" | "medicine" | "quantity", label: string) => (
     <label>
@@ -179,6 +174,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
             </div>
             <div className="actions">
               <a className="btn primary" href="#/forecast">Open forecast</a>
+              <a className="btn" href="#/order">Plan an order</a>
               <a className="btn" href="#/explore">Compare medicines</a>
               <button className="btn" onClick={download}>Download</button>
               <button className="link danger" onClick={() => { setRows(null); onLoad(null); }}>Remove</button>

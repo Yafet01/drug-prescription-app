@@ -99,10 +99,14 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
         {data && next && (
           <>
             <div className="stats">
-              <Stat label={`Next month · ${monthLabel(next.month)}`} value={fmt(next.packets)} note={vsAverage(next.packets, avg12)} />
-              <Stat label={`Next ${months} months`} value={fmt(Math.round(horizonTotal))} note={`${unit} to stock`} />
+              <Stat label={`Next month · ${monthLabel(next.month)}`} value={fmt(next.packets)} note={vsAverage(next.packets, avg12)} safe={safe(next.packets, data.buffer[0])} />
+              <Stat label={`Next ${data.forecast.length} months`} value={fmt(Math.round(horizonTotal))} note={`${unit} expected`} safe={safe(horizonTotal, data.buffer[data.forecast.length - 1])} />
               <Stat label="12-month average" value={fmt(avg12)} note={`${unit} per month, recorded`} />
             </div>
+
+            <p className="hint">
+              "To be safe" adds spare stock based on how far off past tests were. It will not cover every jump in demand. <a href="#/order">Plan an order</a>
+            </p>
 
             <div className="panel chart-panel">
               <DemandChart
@@ -178,12 +182,16 @@ function HowTested({ name, choice, cutoffs }: { name: string; choice: Choice; cu
   );
 }
 
-function Stat({ label, value, note }: { label: string; value: string; note: string }) {
+const safe = (expected: number, margin: number | undefined) =>
+  margin === undefined ? "Too new to suggest spare stock" : `Stock ${fmt(Math.ceil(expected + margin - 1e-9))} to be safe`;
+
+function Stat({ label, value, note, safe }: { label: string; value: string; note: string; safe?: string }) {
   return (
     <div className="stat">
       <div className="stat-label">{label}</div>
       <div className="stat-value num">{value}</div>
       <div className="stat-note">{note}</div>
+      {safe && <div className="stat-safe num-text">{safe}</div>}
     </div>
   );
 }

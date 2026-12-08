@@ -8,9 +8,10 @@ A web app for a clinic pharmacy that forecasts how many packets of each medicine
 
 ## What it does
 
-- **Forecast.** Pick a medicine and a horizon of 3 or 6 months. You get next month's packets, the total to stock, a chart of recorded and forecast demand with the wet seasons marked, and a CSV export. Forecasts are public and show only monthly totals, never patient data.
+- **Forecast.** Pick a medicine and a horizon of 3 or 6 months. You get next month's packets, the total to stock, how much to stock to be safe, a chart of recorded and forecast demand with the wet seasons marked, and a CSV export. Forecasts are public and show only monthly totals, never patient data.
+- **Order.** Type what is on the shelf and how long delivery takes, and get how much of each medicine to order and when it would run out, with a CSV export.
 - **Predict.** A what-if tool. Choose a medicine, a month, a season and the recent demand, and see the packets to expect, how much the season changes that, and the same scenario across every month of the year.
-- **Your data.** Anyone can forecast from their own CSV, from any country: dated records laid out one row per medicine or one column per medicine, whatever the columns are called. It reads day/month and month/day dates (and asks when a file could be either), learns the busy months from the records instead of assuming wet and dry seasons, tests nine forecasting rules on each medicine and uses the one that missed least for it, and says how far off it was. The file never leaves the browser, and Forecast and Explore then show it too; only its monthly totals are kept there, until removed. Predict, Model and Records keep using the Ugandan sample.
+- **Your data.** Anyone can forecast from their own CSV, from any country: dated records laid out one row per medicine or one column per medicine, whatever the columns are called. It reads day/month and month/day dates (and asks when a file could be either), learns the busy months from the records instead of assuming wet and dry seasons, tests nine forecasting rules on each medicine and uses the one that missed least for it, and says how far off it was. The file never leaves the browser, and Forecast, Order, Predict and Explore then show it too; only its monthly totals are kept there, until removed. Model and Records keep using the Ugandan sample.
 - **Model.** Every forecasting method that was tried, how accurate each was on months it had not seen, and why the one in use won.
 - **Records.** Signed-in staff can search, add, edit and delete dispensing records.
 - **Users.** Admins add and remove staff accounts.
@@ -30,7 +31,7 @@ backtests every method                                 runs the method       rec
 
   At each of 10 cutoff months, a method sees only earlier months and forecasts the next six, feeding its own forecasts back in, just as the app does. The method with the lowest error ships, exported as JSON. If methods tie within 1%, the one that uses season wins.
 - **Serving (Go).** The server runs the exported method itself, so no Python runs in production and the image is a single static binary. It can run either a rule or a tree ensemble (it walks the trees). A test checks that Go and Python give the same numbers on 40 cases. Forecasts stop at six months, the furthest the testing covered.
-- **Data.** SQLite through a pure-Go driver, seeded from `data/prescriptions.csv` on first start. Forecasts read from the same table that staff edit, so new records change the next forecast.
+- **Data.** SQLite through a pure-Go driver, seeded from `data/prescriptions.csv` on first start. Forecasts read from the same table that staff edit, so new records change the next forecast. A medicine added after training is forecast too once its records span three months, because the shipped method is a rule that only reads past demand; if a tree model ever ships, new medicines need `train.py` run again.
 - **Auth.** Passwords are hashed with bcrypt. Sessions are random tokens kept server-side, sent as `HttpOnly`, `SameSite=Strict` cookies. Staff and admin roles are checked on every API route. Write endpoints only accept JSON bodies, which a cross-site form cannot send.
 - **Frontend.** React and TypeScript built with Vite. The chart is hand-drawn SVG with a hover tooltip, so there is no chart library. It works on phones.
 
@@ -74,6 +75,10 @@ The page's rules were improved using the first row and the last three, so the se
 
 Sources: [NHSBSA Prescription Cost Analysis](https://opendata.nhsbsa.net/dataset/prescription-cost-analysis-pca-monthly-data) (Open Government Licence 3.0), [data.ct.gov](https://data.ct.gov/d/9bmy-iafh) (public domain), and a [copy of the Pharma sales data set](https://github.com/ashita03/Pharma-Sales-Forecasting). The files are not part of this repository.
 
+## The safety margin
+
+"Stock this much to be safe" is the forecast plus spare stock. For each medicine, the method forecasts the last 12 months from earlier months only; the margin covers the shortfall in 9 of 10 of those tests and is never less than twice the typical miss. On hidden months of the files above, the Your data page's margin was enough 92% to 97% of the time on the England and Connecticut files, 87% for the Serbian pharmacy and 77% on the sample records read as a file. Its size was chosen using those same files, so expect somewhat less on new data. The margin the server computes for the sample's Forecast and Order pages uses the same formula but was not measured this way.
+
 ## Run it
 
 You need Go 1.25+, Node 22.18+ and, to retrain, Python 3.12+.
@@ -103,7 +108,7 @@ Retrain the model, then run the tests:
 pip install -r training/requirements.txt
 python training/train.py      # backtests every method, rewrites server/model/*.json
 cd server && go test ./...    # includes the Go vs Python parity check
-cd .. && node --test web/test/yourData.test.mjs   # the "Your data" CSV reader and method test
+cd .. && node --test web/test/*.test.mjs          # the "Your data" CSV reader and the order sums
 ```
 
 ## Project layout
@@ -116,6 +121,7 @@ cd .. && node --test web/test/yourData.test.mjs   # the "Your data" CSV reader a
 | `server/handlers.go` | REST API and static file serving |
 | `server/app_test.go` | Parity, API, auth and restart tests |
 | `web/src/source.ts` | Points Forecast and Explore at the sample records or the visitor's file |
+| `web/src/order.ts` | How much to order, from a forecast and its safety margin |
 | `web/src/yourData.ts` | Reads a visitor's CSV and forecasts it, all in the browser |
 | `web/src/` | React pages (forecast, predict, model, records, users) and the SVG chart |
 | `data/prescriptions.csv` | Sample dispensing records, Jan 2021 to Apr 2024 |

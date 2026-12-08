@@ -57,8 +57,12 @@ func TestForecastFeedsPredictionsBack(t *testing.T) {
 	if want := round1(m.Next(h, time.June, 0, m.Wet(time.June))); pts[1].Packets != want {
 		t.Errorf("second month %v, want %v", pts[1].Packets, want)
 	}
-	if _, err := m.Forecast("Unknown", hist, last, 3); err == nil {
-		t.Error("expected an error for a medicine the model never saw")
+	// a medicine added after training: a rule can still forecast it, trees cannot
+	if got, err := m.Forecast("Added later", hist, last, 3); err != nil || got[0] != pts[0] {
+		t.Errorf("new medicine: %v %v", got, err)
+	}
+	if _, err := (&Model{Kind: "trees", Inputs: []int{1}}).Forecast("Added later", hist, last, 3); err == nil {
+		t.Error("expected an error for a medicine the trees never saw")
 	}
 }
 
@@ -201,5 +205,30 @@ func TestDiseaseSplitAddsUp(t *testing.T) {
 		if sum != m.Packets || len(m.DiseasePackets) != len(m.Diseases) {
 			t.Fatalf("%s: diseases add to %d of %d", m.Name, sum, m.Packets)
 		}
+	}
+}
+
+// Repeating two months ago on demand that climbs by 1 a month misses by 2, 2, then 4. The typical miss is
+// 86/33, and twice that, growing with the period, is more than any shortfall seen (2, 4, 8).
+func TestBufferEmptyForNewMedicine(t *testing.T) {
+	m, _ := LoadModel("model/model.json")
+	last := time.Date(2024, 4, 1, 0, 0, 0, 0, time.UTC)
+	if got := m.Buffer("Added later", []float64{5, 9, 4, 8, 6}, last); got == nil || len(got) != 0 {
+		t.Errorf("5 months should give an empty margin, got %v", got)
+	}
+	if got := m.Buffer("Added later", []float64{5, 9, 4, 8, 6, 7}, last); len(got) != m.Horizon {
+		t.Errorf("6 months should give a margin, got %v", got)
+	}
+}
+
+func TestBufferCoversPastShortfalls(t *testing.T) {
+	m := &Model{Kind: "rule", Lags: []int{2}, Inputs: []int{2}, Medicines: []string{"A"}, Horizon: 3}
+	history := []float64{}
+	for i := range 24 {
+		history = append(history, float64(10+i))
+	}
+	got := m.Buffer("A", history, time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC))
+	if !slices.Equal(got, []float64{5.2, 8.8, 11.9}) {
+		t.Fatalf("buffer = %v", got)
 	}
 }

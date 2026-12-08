@@ -4,6 +4,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { ExplorePage } from "./pages/ExplorePage";
 import { ForecastPage } from "./pages/ForecastPage";
 import { ModelPage } from "./pages/ModelPage";
+import { OrderPage } from "./pages/OrderPage";
 import { PredictPage } from "./pages/PredictPage";
 import { RecordsPage } from "./pages/RecordsPage";
 import { SignInPage } from "./pages/SignInPage";
@@ -12,10 +13,10 @@ import { YourDataPage } from "./pages/YourDataPage";
 import { loadOwn, ownSource, sampleSource, saveOwn, type OwnFile } from "./source";
 import { analyse } from "./yourData";
 
-type Route = "forecast" | "predict" | "explore" | "yourdata" | "model" | "records" | "users" | "about" | "signin";
-const ROUTES: Route[] = ["forecast", "predict", "explore", "yourdata", "model", "records", "users", "about", "signin"];
+type Route = "forecast" | "order" | "predict" | "explore" | "yourdata" | "model" | "records" | "users" | "about" | "signin";
+const ROUTES: Route[] = ["forecast", "order", "predict", "explore", "yourdata", "model", "records", "users", "about", "signin"];
 const TITLES: Record<Route, string> = {
-  forecast: "Forecast", predict: "Predict", explore: "Explore", yourdata: "Your data", model: "Model",
+  forecast: "Forecast", order: "Order", predict: "Predict", explore: "Explore", yourdata: "Your data", model: "Model",
   records: "Records", users: "Users", about: "Help", signin: "Sign in",
 };
 const current = (): Route => {
@@ -66,7 +67,8 @@ export function App() {
   else if (route === "users")
     page = user?.role === "admin" ? <UsersPage me={user} /> : <p className="error">Only an admin can manage users.</p>;
   else if (route === "model") page = <ModelPage model={model} />;
-  else if (route === "predict") page = <PredictPage model={model} />;
+  else if (route === "predict") page = <PredictPage key={own?.file ?? ""} model={model} source={source} result={source.own ? result : null} />;
+  else if (route === "order") page = <OrderPage key={own?.file ?? ""} source={source} />;
   else if (route === "explore") page = <ExplorePage key={own?.file ?? ""} model={model} source={source} />;
   else if (route === "yourdata") page = <YourDataPage own={own} result={result} onLoad={loadFile} />;
   else if (route === "about") page = <AboutPage model={model} />;
@@ -85,6 +87,7 @@ export function App() {
         </a>
         <nav>
           {link("forecast", "Forecast")}
+          {link("order", "Order")}
           {link("predict", "Predict")}
           {link("explore", "Explore")}
           {link("yourdata", "Your data")}
@@ -105,13 +108,13 @@ export function App() {
         </div>
       </header>
       <main className="page">
-        {source.own && ["forecast", "explore"].includes(route) && (
+        {source.own && ["forecast", "order", "predict", "explore"].includes(route) && (
           <p className="notice banner">
             <span>Showing your file <b>{own!.file}</b></span>
             <span><a href="#/yourdata">Change</a> · <button className="link" onClick={() => loadFile(null)}>Back to the sample</button></span>
           </p>
         )}
-        {source.own && ["predict", "model", "records"].includes(route) && (
+        {source.own && ["model", "records"].includes(route) && (
           <p className="notice banner"><span>This page still uses the clinic sample, not your file.</span></p>
         )}
         {page}

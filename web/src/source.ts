@@ -16,6 +16,8 @@ export const sampleSource: Source = { own: false, unit: "packets", medicines: ap
 export type OwnFile = { file: string; months: string[]; series: Record<string, number[]> };
 
 const KEY = "medicine-demand:own-file";
+/** Where the Order page keeps what was typed: one entry for the sample, one for the visitor's file. */
+export const orderKey = (own: boolean) => `medicine-demand:order:${own ? "own" : "sample"}`;
 
 export function loadOwn(): OwnFile | null {
   try {
@@ -29,6 +31,7 @@ export function loadOwn(): OwnFile | null {
 
 export function saveOwn(own: OwnFile | null) {
   try {
+    if (!own || own.file !== loadOwn()?.file) localStorage.removeItem(orderKey(true)); // stock typed for another file
     if (own) localStorage.setItem(KEY, JSON.stringify(own));
     else localStorage.removeItem(KEY);
   } catch {
@@ -47,6 +50,7 @@ export function ownSource(own: OwnFile, result: Result): Source {
     medicines: async () => medicines,
     forecast: async (medicine, months) => ({
       medicine,
+      buffer: result.medicines[medicine].buffer,
       history: own.months.map((month, i) => ({ month, packets: own.series[medicine][i], forecast: false })),
       forecast: result.months.slice(0, months).map((month, i) => ({ month, packets: result.medicines[medicine].forecast[i], forecast: true })),
     }),
