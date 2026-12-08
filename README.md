@@ -66,7 +66,7 @@ CSV (comma, semicolon, tab or `|` separated), a zipped CSV, or Excel `.xlsx` (th
 - **Layout:** one row per record, one column per medicine, or months across the top.
 - **Dates:** daily, weekly (`2024W5`, "Week commencing", "Week ending") or monthly; `202401`, `20240105` and Excel day numbers; month names in English, French, Spanish, Portuguese, German, Italian and Swahili. It asks when a date could be day/month or month/day.
 - **Quantities:** in a stock report it reads what was issued, not what was received or left. A log with no quantity column counts each row as one.
-- **Missing months:** in a file of monthly totals that writes 0 when nothing was given out, a month with no figure was not reported, and is filled with the usual amount instead of counted as 0 (you can turn this off).
+- **Missing months:** in a file of monthly totals that writes 0 when nothing was given out, a month with no figure was not reported, and is filled with the usual amount instead of counted as 0 (you can turn this off). Filled months are shown on charts but never used to judge a method or size the spare stock.
 - **Facilities:** where a file names several, you can forecast them together or one at a time.
 
 It does not read old `.xls` files or quarterly or yearly figures, and it needs at least six months. When more than 1 row in 20 cannot be read, it asks before forecasting.
@@ -97,7 +97,7 @@ Even a forecast that knew each medicine's true level for the next six months in 
 
 457,225 monthly records of 36 medicines and supplies at 1,091 facilities, taken from DHIS2 ([data](https://datadryad.org/dataset/doi:10.5061/dryad.h9w0vt4tw), CC0). The page reads the zipped file directly. Many months were never reported: at 122 facilities taken one at a time, counting those as zero made the typical forecast 32% too low, and filling them made it 5% too low.
 
-These records are far harder to forecast than the others. Even with the gaps filled, the typical item at one facility was off by 64% of its demand, and forecast plus spare stock covered the next month only about 8 times in 10. Using the file's stock-out flags made no measurable difference. Treat forecasts for a single small facility as a rough guide.
+These records are far harder to forecast than the others. Even with the gaps filled, the typical item at one facility was off by about 65% of its demand (the page itself says about 57%), and forecast plus spare stock covered the next month about 87 times in 100. Using the file's stock-out flags did not help. Treat forecasts for a single small facility as a rough guide.
 
 ### Working days
 

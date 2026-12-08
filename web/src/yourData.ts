@@ -276,6 +276,7 @@ export type Monthly = {
   stray: { rows: number; months: string[] }; // dates more than a year away from the rest, almost always typos
   diseases: Record<string, Record<string, number>>; // medicine -> disease -> total quantity, when the file names diseases
   gaps: number; // monthly figures never reported, in a file that writes 0 when nothing was given out
+  filled: Record<string, number[]>; // medicine -> the months (by position) filled in for those
 };
 
 const ym = (n: number) => `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart(2, "0")}`;
@@ -362,6 +363,7 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
   // monthly totals with zeros written out (1 figure in 100 or more): a stock report rather than a log
   const report = !cols.wide.length && days.size <= 3 && zeros >= Math.max(1, 0.01 * figures);
   let gaps = 0;
+  const filled: Record<string, number[]> = {};
   for (const [key, per] of [...totals].sort(([a], [b]) => a.localeCompare(b))) {
     if (![...per.keys()].some((at) => at >= first && at <= last)) continue; // only in stray rows
     const q = Array.from({ length }, (_, i) => per.get(first + i) ?? 0);
@@ -374,6 +376,7 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
         if (!known.length || (++quiet > 6 && ![...per.keys()].some((at) => at > first + i))) continue;
         gaps++;
         if (!fill) continue;
+        (filled[names.get(key)!] ??= []).push(i);
         const usual = known.slice(-6).sort((a, b) => a - b);
         q[i] = (usual[(usual.length - 1) >> 1] + usual[usual.length >> 1]) / 2;
       }
@@ -387,7 +390,7 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
     const per = (diseases[name] ??= {});
     per[disease] = (per[disease] ?? 0) + qty;
   }
-  return { months: Array.from({ length }, (_, i) => ym(first + i)), series, skipped, partial, stray: { rows: size(strays), months: strays.map(ym) }, diseases, gaps };
+  return { months: Array.from({ length }, (_, i) => ym(first + i)), series, skipped, partial, stray: { rows: size(strays), months: strays.map(ym) }, diseases, gaps, filled };
 }
 
 const SHRINK = 2; // pulls a month's factor toward 1, so one odd year does not decide it
@@ -612,19 +615,25 @@ function tested(tests: Tests, q: number[], dates: string[], cut: number): number
  * Tests every method on the first `end` months of one medicine the way it is used (earlier months only,
  * up to 6 ahead), then forecasts with the one that missed least, or the best five where demand is noisy.
  */
-function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choice, "changed" | "between" | "later"> {
+function fit(q: number[], dates: string[], end: number, tests: Tests, filled: Set<number>): Omit<Choice, "changed" | "between" | "later"> {
   const first = Math.max(3, end - 12); // first cutoff; every method is scored on the same ones
   const usable = METHODS.map((_, i) => i).filter((i) => METHODS[i].need <= first);
   const error = METHODS.map(() => 0);
+  // months filled in for missing reports are not evidence, so no method is judged on them
+  const judged = Array.from({ length: end }, (_, t) => !filled.has(t));
+  if (!judged.slice(first).some(Boolean)) judged.fill(true);
   let count = 0;
   for (let cut = first; cut < end; cut++) {
     const made = tested(tests, q, dates, cut), steps = Math.min(HORIZON, end - cut);
-    count += steps;
-    for (const i of usable) for (let k = 0; k < steps; k++) error[i] += Math.abs(made[i][k] - q[cut + k]);
+    for (let k = 0; k < steps; k++) {
+      if (!judged[cut + k]) continue;
+      count++;
+      for (const i of usable) error[i] += Math.abs(made[i][k] - q[cut + k]);
+    }
   }
   const ranked = [...usable].sort((a, b) => error[a] - error[b]);
   const scores = ranked.map((i) => ({ name: METHODS[i].name, error: error[i] / count }));
-  const typical = mean(q.slice(first, end));
+  const typical = mean(q.slice(first, end).filter((_, i) => judged[first + i]));
   const noisy = end >= 24 && scores[0].error > NOISY * typical; // under two years, the tests are too few to say
   const used = ranked.slice(0, noisy ? BLEND : 1);
   const parts = used.map((i) => METHODS[i].name);
@@ -633,16 +642,19 @@ function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choi
   let missed = 0;
   for (let cut = first; cut < end; cut++) {
     const made = tested(tests, q, dates, cut);
-    let over = 0;
+    let over = 0, whole = true;
     together(used.map((i) => made[i])).slice(0, end - cut).forEach((p, k) => {
+      if (!judged[cut + k]) return void (whole = false); // a total over a missing month is unknown
       missed += Math.abs(p - q[cut + k]);
-      short[k].push((over += q[cut + k] - p));
+      over += q[cut + k] - p;
+      if (whole) short[k].push(over);
     });
   }
   if (noisy) scores.unshift({ name: COMBINED, error: missed / count });
   const factors = monthFactors(q, dates, end);
   return {
-    buffer: safety(short, missed / count),
+    // with gaps, a period may never have been reported in full: it still gets the least margin
+    buffer: safety(filled.size ? short.map((v) => (v.length ? v : [0])) : short, missed / count),
     method: scores[0].name,
     parts,
     scores,
@@ -656,9 +668,10 @@ function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choi
  * Looked for at each of the last 3 months, so the warning stays up while the forecast catches up.
  * Must match Model.Changed in server/forecast.go.
  */
-function changed(q: number[], dates: string[], tests: Tests): Change {
+function changed(q: number[], dates: string[], tests: Tests, filled: Set<number>): Change {
   for (let end = q.length; end > q.length - 3 && end - 2 >= MIN_MONTHS; end--) {
-    const then = fit(q, dates, end - 2, tests);
+    if (filled.has(end - 1) || filled.has(end - 2)) continue;
+    const then = fit(q, dates, end - 2, tests, filled);
     const side = far(q.slice(end - 2, end), then.forecast, then.buffer[0]);
     if (side) return side;
   }
@@ -669,7 +682,7 @@ function changed(q: number[], dates: string[], tests: Tests): Change {
  * Each medicine is fitted on its own; only the calendar is chosen from the file as a whole. `from` (YYYY-MM, the current month) is where the forecast starts when the
  * records stop before it: the same method is run forward across the months between.
  */
-export function analyse(data: Pick<Monthly, "months" | "series">, from?: string): Result | null {
+export function analyse(data: Pick<Monthly, "months" | "series"> & Partial<Pick<Monthly, "filled">>, from?: string): Result | null {
   const { months, series } = data;
   const n = months.length;
   if (n < MIN_MONTHS || !Object.keys(series).length) return null;
@@ -685,7 +698,8 @@ export function analyse(data: Pick<Monthly, "months" | "series">, from?: string)
     // everything is judged per open day, and turned back into month totals at the end
     const q = whole.slice(start).map((v, i) => v / open[start + i]);
     const tests: Tests = new Map();
-    const best = fit(q, dates, q.length, tests);
+    const filled = new Set((data.filled?.[name] ?? []).map((t) => t - start));
+    const best = fit(q, dates, q.length, tests, filled);
     const all = forecastOf(best.parts, q, dates[0], monthFactors(q, dates, q.length), gap + REACH).map((p, k) => Math.round(p * open[n + k] * 10) / 10);
     medicines[name] = {
       ...best,
@@ -694,7 +708,7 @@ export function analyse(data: Pick<Monthly, "months" | "series">, from?: string)
       forecast: all.slice(gap, gap + HORIZON),
       later: all.slice(gap),
       buffer: widen(best.buffer, all.slice(gap), gap),
-      changed: gap <= 3 ? changed(q, dates, tests) : "", // older than that and it is no longer "lately"
+      changed: gap <= 3 ? changed(q, dates, tests, filled) : "", // older than that and it is no longer "lately"
     };
   }
   const named = (start: number, length: number) => Array.from({ length }, (_, k) => ym(start + k));

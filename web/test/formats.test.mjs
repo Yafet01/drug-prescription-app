@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { deflateRawSync } from "node:zlib";
 import { csvInside, readXlsx } from "../src/xlsx.ts";
-import { COUNT_ROWS, dateOrders, facilities, guessColumns, monthly, parseCsv, parseDate, tidy } from "../src/yourData.ts";
+import { analyse, COUNT_ROWS, dateOrders, facilities, guessColumns, monthly, parseCsv, parseDate, tidy } from "../src/yourData.ts";
 
 const months = Array.from({ length: 14 }, (_, i) => [2024 + Math.floor(i / 12), (i % 12) + 1]);
 const p = (n) => String(n).padStart(2, "0");
@@ -187,4 +187,15 @@ test("a report that writes its zeros: a missing month was not reported", () => {
 test("a CSV sent as a zip", async () => {
   assert.equal(await csvInside(zip({ "__MACOSX/._a.csv": "junk", "a.csv": "x,y" })), "x,y");
   assert.equal(await csvInside(zip({ "xl/workbook.xml": "<workbook/>" })), null);
+});
+
+test("filled months are not used to judge the forecast", () => {
+  const many = Array.from({ length: 36 }, (_, i) => `${2023 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
+  // reported every other month, jumping about; the rest filled with a flat 50
+  const q = many.map((_, i) => (i % 2 ? 50 : (i * 37) % 101));
+  const filled = many.map((_, i) => i).filter((i) => i % 2);
+  const judged = analyse({ months: many, series: { a: q }, filled: { a: filled } }).medicines.a;
+  const fooled = analyse({ months: many, series: { a: q } }).medicines.a;
+  assert.ok(judged.scores[0].error > fooled.scores[0].error, "the filled months made the miss look smaller");
+  assert.ok(judged.buffer.every((b) => b > 0));
 });

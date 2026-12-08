@@ -21,6 +21,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
   const [facility, setFacility] = useState("");
   const [anyway, setAnyway] = useState(false);
   const [fill, setFill] = useState(true);
+  const [busy, setBusy] = useState(false);
 
   const read = (parsed: string[][], name: string) => {
     if (parsed.length < 2) return setError("No rows found. The file needs a header line and at least one record.");
@@ -39,6 +40,8 @@ export function YourDataPage({ own, result, onLoad }: Props) {
     setRows(null);
     setError("");
     if (file.size > MAX_BYTES) return setError("That file is over 100 MB. Export a shorter date range.");
+    setBusy(true);
+    await new Promise((done) => setTimeout(done, 30)); // let the message appear before the page is busy
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const zipped = bytes[0] === 0x50 && bytes[1] === 0x4b; // a workbook, or a CSV sent as .zip
@@ -46,6 +49,8 @@ export function YourDataPage({ own, result, onLoad }: Props) {
       read(text === null ? tidy(await readXlsx(bytes)) : parseCsv(text), file.name);
     } catch (e) {
       setError((e as Error).message);
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -61,7 +66,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
   const usable = !!data && data.months.length >= MIN_MONTHS && Object.keys(data.series).length > 0 && (!holes || anyway);
 
   useEffect(() => {
-    if (usable) onLoad({ file: facility ? `${fileName} · ${facility}` : fileName, months: data!.months, series: data!.series, diseases: data!.diseases });
+    if (usable) onLoad({ file: facility ? `${fileName} · ${facility}` : fileName, months: data!.months, series: data!.series, diseases: data!.diseases, filled: data!.filled });
   }, [data, usable]);
 
   const shown = own && result && (!rows || usable);
@@ -114,6 +119,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
           No file to hand? <button className="link" onClick={() => { setError(""); read(parseCsv(exampleCsv()), "Made-up example"); }}>Try a made-up example</button>
         </p>
       )}
+      {busy && <p className="muted" role="status">Reading the file…</p>}
       {error && <p className="error" role="alert">{error}</p>}
 
       {rows && (
@@ -157,7 +163,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
           {!!data?.gaps && (
             <label className="check">
               <input type="checkbox" checked={fill} onChange={(e) => setFill(e.target.checked)} />
-              {fmt(data.gaps)} monthly {data.gaps === 1 ? "figure was" : "figures were"} not reported. Fill with the usual amount instead of counting as 0
+              {fmt(data.gaps)} monthly {data.gaps === 1 ? "figure was" : "figures were"} not reported. Fill with the usual amount instead of counting as 0 (charts show the filled amounts too)
             </label>
           )}
           {data?.partial && (

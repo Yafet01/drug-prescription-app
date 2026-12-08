@@ -13,7 +13,7 @@ export type Source = {
 export const sampleSource: Source = { own: false, unit: "packets", medicines: api.medicines, forecast: api.forecast };
 
 /** Totals only (per month, and per disease): no rows, patient names or other columns are kept. */
-export type OwnFile = { file: string; months: string[]; series: Record<string, number[]>; diseases?: Record<string, Record<string, number>> };
+export type OwnFile = { file: string; months: string[]; series: Record<string, number[]>; diseases?: Record<string, Record<string, number>>; filled?: Record<string, number[]> };
 
 const KEY = "medicine-demand:own-file";
 /** Where the Order page keeps what was typed: one entry for the sample, one for the visitor's file. */
