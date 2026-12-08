@@ -103,7 +103,7 @@ These records are far harder to forecast than the others. Even with the gaps fil
 
 ### Working days
 
-Months do not have the same number of working days, and in several of these files the totals follow them. The page checks whether dividing by the days in each month (Monday to Friday, with or without Saturday, or all week) makes the file's total clearly steadier, and if so forecasts per day. Public holidays are not allowed for. On the 57 further English medicines, one of the files used to choose this, the mean miss fell from 3.2% to 2.1% (with the two "middle value" rules added at the same time).
+Months do not have the same number of working days, and in several of these files the totals follow them. The page checks whether dividing by the days in each month (Monday to Friday, with or without Saturday, or all week) makes the file's total clearly steadier, and if so forecasts per day. Public holidays are not allowed for: taking New Year, Easter and Christmas out of the count was tried on the GP practices and made forecasts very slightly worse wherever the page picked it (26.55% to 26.63% mean miss in one group, 25.17% to 25.20% in another). On the 57 further English medicines, one of the files used to choose this, the mean miss fell from 3.2% to 2.1% (with the two "middle value" rules added at the same time).
 
 These files also led to a search box on Forecast and Order, Order leaving out medicines nobody is expected to ask for, and a warning when medicine names change partway through a file.
 
