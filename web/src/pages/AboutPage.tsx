@@ -27,7 +27,7 @@ export function AboutPage({ model }: { model: ModelInfo | null }) {
           <dt><a href="#/explore">Explore</a></dt>
           <dd>Compare up to five medicines over time, by time of year, by total, by how much a month varies, and wet season against dry.</dd>
           <dt><a href="#/yourdata">Your data</a></dt>
-          <dd>Drop in your own CSV, from any country. Forecast, Order, Predict and Explore then show your medicines. Only totals (per month, and per disease) are kept, in your browser, until you remove them.</dd>
+          <dd>Drop in your own CSV or Excel file, from any country. Forecast, Order, Predict and Explore then show your medicines. Only totals (per month, and per disease) are kept, in your browser, until you remove them.</dd>
           <dt><a href="#/model">Model</a></dt>
           <dd>How the forecasting method was chosen, and how wrong it was when tested on months it had not seen.</dd>
           <dt><a href="#/records">Records</a></dt>

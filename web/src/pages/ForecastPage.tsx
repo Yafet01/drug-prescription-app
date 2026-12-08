@@ -148,7 +148,7 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
               </table>
             </div>
 
-            {choice && <HowTested name={selected} choice={choice} cutoffs={result!.cutoffs} />}
+            {choice && <HowTested name={selected} choice={choice} result={result!} />}
           </>
         )}
       </section>
@@ -157,7 +157,7 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
 }
 
 /** For a visitor's file: how far off to expect the forecast to be, busy months, and the methods compared. */
-function HowTested({ name, choice, cutoffs }: { name: string; choice: Choice; cutoffs: number }) {
+function HowTested({ name, choice, result }: { name: string; choice: Choice; result: Result }) {
   const miss = choice.typical > 0 ? Math.round((100 * choice.scores[0].error) / choice.typical) : null;
   const busy = choice.factors?.map((f, i) => (f >= 1.1 ? MONTHS[i] : "")).filter(Boolean);
   return (
@@ -171,6 +171,7 @@ function HowTested({ name, choice, cutoffs }: { name: string; choice: Choice; cu
       <p className="muted">
         {!busy ? "With a year or more of records, busy months can be picked out too." : busy.length ? `Usually at least 10% busier in ${busy.join(", ")}.` : "No month stands out as clearly busier."}
       </p>
+      {result.calendar && <p className="muted">Your file's totals rise and fall with the number of days in a month (counting {result.calendar.name}), so the forecast allows for that.</p>}
       <details>
         <summary>Methods compared for {name}</summary>
         <table className="table">
@@ -182,7 +183,7 @@ function HowTested({ name, choice, cutoffs }: { name: string; choice: Choice; cu
           </tbody>
         </table>
         {choice.parts.length > 1 && <p className="hint">Demand here jumps around, so no single method can be trusted. The forecast averages these: {choice.parts.join("; ").toLowerCase()}.</p>}
-        <p className="hint">Tested on your last {cutoffs} months, each time using only the months before.</p>
+        <p className="hint">Tested on your last {result.cutoffs} months, each time using only the months before.</p>
       </details>
     </div>
   );

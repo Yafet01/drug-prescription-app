@@ -1,0 +1,121 @@
+// The kinds of file a clinic or pharmacy might have. All data here is made up.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { deflateRawSync } from "node:zlib";
+import { readXlsx } from "../src/xlsx.ts";
+import { COUNT_ROWS, dateOrders, facilities, guessColumns, monthly, parseCsv, parseDate, tidy } from "../src/yourData.ts";
+
+const months = Array.from({ length: 14 }, (_, i) => [2024 + Math.floor(i / 12), (i % 12) + 1]);
+const p = (n) => String(n).padStart(2, "0");
+const keys = months.map(([y, m]) => `${y}-${p(m)}`);
+const long = (heading, row) => [heading, ...months.flatMap(([y, m], i) => ["Amox", "Zinc"].map((n) => row(y, m, n, n === "Amox" ? 10 + i : 100 + i).join(",")))].join("\n");
+const dated = (date, heading = "Date,Medicine,Quantity") => long(heading, (y, m, n, q) => [date(y, m), n, q]);
+const read = (rows) => {
+  const cols = guessColumns(rows);
+  const orders = dateOrders(rows.slice(1).map((r) => r[cols.date]));
+  return { cols, data: monthly(rows, cols, orders[0], true) };
+};
+/** Every month's total for both medicines, nothing skipped. */
+const exact = (rows, what) => {
+  const { data } = read(rows);
+  assert.deepEqual(data.months, keys, what);
+  assert.deepEqual(data.series.Amox, months.map((_, i) => 10 + i), what);
+  assert.deepEqual(data.series.Zinc, months.map((_, i) => 100 + i), what);
+  assert.equal(data.skipped.length, 0, what);
+};
+
+test("compact dates, Excel day numbers, | separators", () => {
+  exact(parseCsv(dated((y, m) => `${y}${p(m)}`, "Period,Medicine,Quantity")), "202401");
+  exact(parseCsv(dated((y, m) => `${y}${p(m)}05`)), "20240105");
+  exact(parseCsv(dated((y, m) => (Date.UTC(y, m - 1, 5) - Date.UTC(1899, 11, 30)) / 864e5)), "Excel day number");
+  exact(parseCsv(dated((y, m) => `${y}-${p(m)}-05`).replaceAll(",", "|")), "pipe");
+});
+
+test("month names and headings in other languages", () => {
+  for (const locale of ["en", "fr", "es", "pt", "de", "it", "sw"]) {
+    const name = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
+    exact(parseCsv(dated((y, m) => `5 ${name.format(Date.UTC(y, m - 1, 5))} ${y}`)), locale);
+  }
+  exact(parseCsv(dated((y, m) => `${y}-${p(m)}-05`, "Date,Médicament,Quantité")), "French headings");
+  exact(parseCsv(dated((y, m) => `${y}-${p(m)}-05`, "Fecha,Medicamento,Cantidad")), "Spanish headings");
+  assert.deepEqual(parseDate("5 de enero de 2024", "dmy"), [2024, 1, 5]);
+  assert.deepEqual(parseDate("1er mars 2024", "dmy"), [2024, 3, 1]);
+  assert.equal(parseDate("5 junk 2024", "dmy"), null);
+});
+
+test("months across the top, with a total row and a total column", () => {
+  const rows = ["Medicine,Total," + months.map(([y, m]) => `${y}${p(m)}`).join(","),
+    "Amox,9," + months.map((_, i) => 10 + i).join(","), "Zinc,9," + months.map((_, i) => 100 + i).join(","),
+    "Total,18," + months.map((_, i) => 110 + 2 * i).join(",")].join("\n");
+  const table = parseCsv(rows);
+  exact(table, "periods across the top");
+  assert.deepEqual(Object.keys(read(table).data.series), ["Amox", "Zinc"]);
+  const named = ["Drug name," + months.map(([y, m]) => `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]}-${y}`).join(",")];
+  exact(parseCsv(named.concat("Amox," + months.map((_, i) => 10 + i).join(","), "Zinc," + months.map((_, i) => 100 + i).join(",")).join("\n")), "Jan-2024");
+});
+
+test("weeks are shared between months by days, and nothing is lost", () => {
+  // 7 a day: a week crossing a month end must not all land in one month
+  const start = Date.UTC(2024, 0, 1);
+  const rows = ["Week commencing,Medicine,Quantity", ...Array.from({ length: 52 }, (_, w) => `${new Date(start + w * 7 * 864e5).toISOString().slice(0, 10)},Amox,49`)];
+  const { data } = read(parseCsv(rows.join("\n")));
+  assert.equal(data.months[0], "2024-01");
+  assert.ok(Math.abs(data.series.Amox[0] - 31 * 7) < 1e-6);
+  assert.ok(Math.abs(data.series.Amox[1] - 29 * 7) < 1e-6);
+  const coded = read(parseCsv(["Period,Medicine,Quantity", ...Array.from({ length: 52 }, (_, w) => `2024W${w + 1},Amox,49`)].join("\n"))).data;
+  assert.deepEqual(coded.series.Amox.map(Math.round), data.series.Amox.map(Math.round));
+  const ending = read(parseCsv(["Week ending,Medicine,Quantity", ...Array.from({ length: 52 }, (_, w) => `${new Date(start + (w * 7 + 6) * 864e5).toISOString().slice(0, 10)},Amox,49`)].join("\n"))).data;
+  assert.deepEqual(ending.series.Amox.map(Math.round), data.series.Amox.map(Math.round));
+});
+
+test("a log with no quantity column counts rows, and ID numbers are not quantities", () => {
+  const log = ["Date,Patient ID,Medicine", ...months.flatMap(([y, m]) => ["Amox", "Amox", "Zinc"].map((n) => `${y}-${p(m)}-05,9001,${n}`))].join("\n");
+  const { cols, data } = read(parseCsv(log));
+  assert.equal(cols.quantity, COUNT_ROWS);
+  assert.deepEqual(data.series.Amox, months.map(() => 2));
+});
+
+test("a stock report reads what was issued, not what was received or left", () => {
+  const stock = long("Month,Item name,Opening balance,Quantity received,Quantity issued,Closing balance", (y, m, n, q) => [`${y}-${p(m)}`, n, 500, 900, q, 700]);
+  exact(parseCsv(stock), "stock report");
+});
+
+test("several facilities can be told apart", () => {
+  const rows = parseCsv("Date,Organisation unit,Medicine,Quantity\n2024-01-05,North HC,Amox,1\n2024-01-05,South HC,Amox,2");
+  assert.deepEqual(facilities(rows, guessColumns(rows)), { column: 1, names: ["North HC", "South HC"] });
+});
+
+/** A zip with each entry compressed, as Excel writes one. */
+function zip(files) {
+  const parts = [], directory = [];
+  let offset = 0;
+  for (const [name, text] of Object.entries(files)) {
+    const data = deflateRawSync(Buffer.from(text)), n = Buffer.from(name);
+    const local = Buffer.alloc(30), central = Buffer.alloc(46);
+    local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(8, 8); local.writeUInt32LE(data.length, 18); local.writeUInt16LE(n.length, 26);
+    central.writeUInt32LE(0x02014b50, 0); central.writeUInt16LE(8, 10); central.writeUInt32LE(data.length, 20); central.writeUInt16LE(n.length, 28); central.writeUInt32LE(offset, 42);
+    parts.push(local, n, data);
+    directory.push(central, n);
+    offset += 30 + n.length + data.length;
+  }
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(Object.keys(files).length, 10); end.writeUInt32LE(offset, 16);
+  return new Uint8Array(Buffer.concat([...parts, ...directory, end]));
+}
+
+test("an Excel workbook: shared text, date cells, gaps", async () => {
+  const day = ([y, m]) => (Date.UTC(y, m - 1, 5) - Date.UTC(1899, 11, 30)) / 864e5;
+  const rows = months.flatMap((month, i) => [[1, 10 + i], [2, 100 + i]].map(([name, q], j) => {
+    const r = 3 + 2 * i + j;
+    return `<row r="${r}"><c r="A${r}" s="1"><v>${day(month)}</v></c><c r="B${r}" t="s"><v>${name + 2}</v></c><c r="D${r}"><v>${q}</v></c></row>`;
+  }));
+  const book = zip({
+    "xl/workbook.xml": '<workbook><sheets><sheet name="Notes" sheetId="1" r:id="rId1"/><sheet name="Data" sheetId="2" r:id="rId2"/></sheets></workbook>',
+    "xl/_rels/workbook.xml.rels": '<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Target="worksheets/sheet2.xml"/></Relationships>',
+    "xl/styles.xml": '<styleSheet><cellXfs count="2"><xf numFmtId="0"/><xf numFmtId="14"/></cellXfs></styleSheet>',
+    "xl/sharedStrings.xml": "<sst><si><t>When</t></si><si><t>Medicine</t></si><si><t>Quantity</t></si><si><t>Amox</t></si><si><r><t>Zi</t></r><r><t>nc</t></r></si></sst>",
+    "xl/worksheets/sheet1.xml": "<worksheet><sheetData/></worksheet>",
+    "xl/worksheets/sheet2.xml": `<worksheet><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>Clinic &amp; store</t></is></c></row><row r="2"><c r="A2" t="s"><v>0</v></c><c r="B2" t="s"><v>1</v></c><c r="C2" s="1"/><c r="D2" t="s"><v>2</v></c></row>${rows.join("")}</sheetData></worksheet>`,
+  });
+  exact(tidy(await readXlsx(book)), "workbook");
+});

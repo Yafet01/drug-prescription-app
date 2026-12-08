@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate, safety, whatIf, far, widen, COMBINED, renamed } from "../src/yourData.ts";
+import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate, safety, whatIf, far, widen, COMBINED, renamed, findCalendar } from "../src/yourData.ts";
 
 const load = (text, dropPartial = true) => {
   const rows = parseCsv(text);
@@ -97,7 +97,7 @@ test("messy exports", () => {
   assert.equal(load(good.replaceAll("\n", "\r")).data.months.length, 24);
   assert.equal(decode(new Uint8Array([0xff, 0xfe, 0x41, 0])), "A");
   assert.equal(decode(new Uint8Array([0x63, 0x61, 0x66, 0xe9])), "café");
-  assert.throws(() => decode(new Uint8Array([0x50, 0x4b, 3, 4])), /Excel workbook/);
+  assert.throws(() => decode(new Uint8Array([0xd0, 0xcf, 0x11, 0xe0])), /old-style Excel/);
   const added = analyse(load(good + "\n2023-10-28,New,50\n2023-11-28,New,52\n2023-12-28,New,51").data).medicines.New;
   assert.ok(added.forecast[0] > 20, "a medicine added three months ago is not forecast near zero");
 });
@@ -201,13 +201,14 @@ test("old records: the forecast starts at the current month, with more spare sto
 test("noisy demand averages the best methods; steady demand keeps one", () => {
   const months = Array.from({ length: 36 }, (_, i) => `${2022 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
   const noisy = months.map((_, i) => 50 + ((i * 37) % 41)), steady = months.map(() => 100);
-  const { medicines } = analyse({ months, series: { noisy, steady } });
+  const r = analyse({ months, series: { noisy, steady } });
+  const { medicines } = r;
   assert.equal(medicines.noisy.method, COMBINED);
   assert.ok(medicines.noisy.parts.length > 1);
   assert.equal(medicines.steady.parts.length, 1);
   for (const name of ["noisy", "steady"]) {
     const c = medicines[name], q = name === "noisy" ? noisy : steady;
-    c.forecast.forEach((v, k) => assert.equal(whatIf(c.parts, months, q, k).value, v));
+    c.forecast.forEach((v, k) => assert.equal(whatIf(c.parts, months, q, k, {}, r.calendar).value, v));
   }
 });
 
@@ -216,4 +217,21 @@ test("notices when medicine names change partway through a file", () => {
   const old = [5, 5, 0, 0], fresh = [0, 0, 5, 5];
   assert.deepEqual(renamed(months, { a: old, b: old, c: old, A: fresh, B: fresh, C: fresh }), { month: "2025-03", stopped: 3, started: 3 });
   assert.equal(renamed(months, { a: old, b: [5, 5, 5, 5], c: fresh }), null);
+});
+
+test("notices when totals follow the number of working days, and allows for it", () => {
+  const months = Array.from({ length: 36 }, (_, i) => `${2023 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
+  const weekdays = (m) => {
+    const [y, mo] = m.split("-").map(Number);
+    let n = 0;
+    for (let d = 1; d <= new Date(Date.UTC(y, mo, 0)).getUTCDate(); d++) n += new Date(Date.UTC(y, mo - 1, d)).getUTCDay() % 6 ? 1 : 0;
+    return n;
+  };
+  const q = months.map((m) => 10 * weekdays(m));
+  assert.equal(findCalendar(months, { a: q }).name, "Monday to Friday");
+  assert.equal(findCalendar(months, { a: months.map(() => 200) }), null);
+  const r = analyse({ months, series: { a: q } });
+  const next = ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"].map((m) => 10 * weekdays(m));
+  r.medicines.a.forecast.forEach((v, k) => assert.ok(Math.abs(v - next[k]) < 0.2, `${v} for ${next[k]}`));
+  assert.equal(whatIf(r.medicines.a.parts, months, q, 2, {}, r.calendar).value, r.medicines.a.forecast[2]);
 });

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { downloadCsv, fmt, monthLabel, MONTHS } from "../api";
 import type { OwnFile } from "../source";
-import { dateOrders, decode, guessColumns, MIN_MONTHS, monthly, parseCsv, parseDate, renamed, type Columns, type DateOrder, type Result } from "../yourData";
+import { readXlsx } from "../xlsx";
+import { COUNT_ROWS, dateOrders, decode, facilities, guessColumns, MIN_MONTHS, monthly, parseCsv, parseDate, renamed, tidy, type Columns, type DateOrder, type Result } from "../yourData";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const ORDER_LABEL: Record<DateOrder, string> = { ymd: "Year-month-day", dmy: "Day/month/year", mdy: "Month/day/year" };
@@ -17,9 +18,10 @@ export function YourDataPage({ own, result, onLoad }: Props) {
   const [wide, setWide] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
+  const [facility, setFacility] = useState("");
+  const [anyway, setAnyway] = useState(false);
 
-  const read = (text: string, name: string) => {
-    const parsed = parseCsv(text);
+  const read = (parsed: string[][], name: string) => {
     if (parsed.length < 2) return setError("No rows found. The file needs a header line and at least one record.");
     const guess = guessColumns(parsed);
     setRows(parsed);
@@ -27,6 +29,8 @@ export function YourDataPage({ own, result, onLoad }: Props) {
     setCols(guess);
     setWide(guess.wide.length > 0);
     setOrder("");
+    setFacility("");
+    setAnyway(false);
   };
 
   const open = async (file: File | undefined) => {
@@ -35,22 +39,28 @@ export function YourDataPage({ own, result, onLoad }: Props) {
     setError("");
     if (file.size > MAX_BYTES) return setError("That file is over 10 MB. Export a shorter date range.");
     try {
-      read(decode(new Uint8Array(await file.arrayBuffer())), file.name);
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const workbook = bytes[0] === 0x50 && bytes[1] === 0x4b;
+      read(workbook ? tidy(await readXlsx(bytes)) : parseCsv(decode(bytes)), file.name);
     } catch (e) {
       setError((e as Error).message);
     }
   };
 
-  const ready = !!rows && cols.date >= 0 && (wide ? cols.wide.length > 0 : cols.medicine >= 0 && cols.quantity >= 0);
+  const ready = !!rows && cols.date >= 0 && (wide ? cols.wide.length > 0 : cols.medicine >= 0 && cols.quantity !== -1);
   const orders = useMemo(() => (rows && cols.date >= 0 ? dateOrders(rows.slice(1).map((r) => r[cols.date] ?? "")) : []), [rows, cols.date]);
   // never guess between day/month and month/day: that would silently move sales to other months
   const order: DateOrder | "" = chosenOrder || (orders.length === 1 ? orders[0] : "");
-  const data = useMemo(() => (ready && order ? monthly(rows!, wide ? cols : { ...cols, wide: [] }, order, dropPartial) : null), [ready, rows, cols, wide, order, dropPartial]);
-  const usable = !!data && data.months.length >= MIN_MONTHS && Object.keys(data.series).length > 0;
+  const sites = useMemo(() => (rows ? facilities(rows, cols) : null), [rows, cols]);
+  const chosen = useMemo(() => (rows && sites && facility ? rows.filter((r, i) => !i || (r[sites.column] ?? "").trim() === facility) : rows), [rows, sites, facility]);
+  const data = useMemo(() => (ready && order ? monthly(chosen!, wide ? cols : { ...cols, wide: [] }, order, dropPartial) : null), [ready, chosen, cols, wide, order, dropPartial]);
+  // many unreadable rows would show up as quiet months, so the forecast waits until the visitor says so
+  const holes = !!data && data.skipped.length > 0.05 * (chosen!.length - 1);
+  const usable = !!data && data.months.length >= MIN_MONTHS && Object.keys(data.series).length > 0 && (!holes || anyway);
 
   useEffect(() => {
-    if (usable) onLoad({ file: fileName, months: data!.months, series: data!.series, diseases: data!.diseases });
-  }, [data]);
+    if (usable) onLoad({ file: facility ? `${fileName} · ${facility}` : fileName, months: data!.months, series: data!.series, diseases: data!.diseases });
+  }, [data, usable]);
 
   const shown = own && result && (!rows || usable);
   const names = shown ? Object.keys(own.series) : [];
@@ -70,6 +80,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
       {label}
       <select value={cols[key]} onChange={(e) => { setCols({ ...cols, [key]: Number(e.target.value) }); if (key === "date") setOrder(""); }}>
         <option value={-1}>Choose a column</option>
+        {key === "quantity" && <option value={COUNT_ROWS}>None: count each row as one</option>}
         {rows![0].map((h, i) => <option key={i} value={i}>{h || `Column ${i + 1}`}</option>)}
       </select>
     </label>
@@ -90,29 +101,51 @@ export function YourDataPage({ own, result, onLoad }: Props) {
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); open(e.dataTransfer.files[0]); }}
       >
-        <input className="sr-only" type="file" accept=".csv,.tsv,.txt,text/csv" onChange={(e) => { open(e.target.files?.[0]); e.target.value = ""; }} />
+        <input className="sr-only" type="file" accept=".csv,.tsv,.txt,.xlsx,text/csv" onChange={(e) => { open(e.target.files?.[0]); e.target.value = ""; }} />
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
-        <span className="drop-title">{shown ? "Drop another CSV, or click to choose" : "Drop a CSV file here, or click to choose"}</span>
+        <span className="drop-title">{shown ? "Drop another file, or click to choose" : "Drop a CSV or Excel file here, or click to choose"}</span>
         {!shown && <span className="muted">It needs dates, medicine names and quantities, in any column order</span>}
       </label>
 
       {!shown && !rows && (
         <p className="muted">
-          No file to hand? <button className="link" onClick={() => { setError(""); read(exampleCsv(), "Made-up example"); }}>Try a made-up example</button>
+          No file to hand? <button className="link" onClick={() => { setError(""); read(parseCsv(exampleCsv()), "Made-up example"); }}>Try a made-up example</button>
         </p>
       )}
       {error && <p className="error" role="alert">{error}</p>}
 
       {rows && (
         <div className="panel notes">
-          {ready && orders.length === 0 && <p className="error">No dates could be read in that column. Choose another date column below.</p>}
+          {ready && orders.length === 0 && (
+            <p className="error">
+              {/Q[1-4]|^\s*\d{4}\s*$/i.test(sample)
+                ? `These look like quarterly or yearly figures (${sample}). A forecast needs monthly, weekly or daily records.`
+                : "No dates could be read in that column. Choose another date column below."}
+            </p>
+          )}
           {ready && !order && orders.length > 1 && <p className="error">The dates could be day/month or month/day (for example {sample}). Choose the date order below.</p>}
           {!ready && <p className="error">Tell us which columns to read.</p>}
-          {data && !usable && <p className="error">A forecast needs at least {MIN_MONTHS} months of records. This file has {data.months.length}.</p>}
+          {data && data.months.length < MIN_MONTHS && <p className="error">A forecast needs at least {MIN_MONTHS} months of records. This file has {data.months.length}.</p>}
           {data && data.skipped.length > 0 && (
             <p className="error">
-              {fmt(data.skipped.length)} of {fmt(rows.length - 1)} rows could not be read and are left out (rows {data.skipped.slice(0, 5).join(", ")}{data.skipped.length > 5 ? ", …" : ""}).
+              {fmt(data.skipped.length)} of {fmt(chosen!.length - 1)} rows could not be read and are left out (rows {data.skipped.slice(0, 5).join(", ")}{data.skipped.length > 5 ? ", …" : ""}).
             </p>
+          )}
+          {holes && (
+            <label className="check">
+              <input type="checkbox" checked={anyway} onChange={(e) => setAnyway(e.target.checked)} />
+              That is a lot of the file, so months would look quieter than they were. Forecast from the rest anyway
+            </label>
+          )}
+          {ready && !wide && cols.quantity === COUNT_ROWS && <p className="muted">There is no quantity column, so each row counts as one.</p>}
+          {sites && (
+            <label>
+              Facility
+              <select value={facility} onChange={(e) => setFacility(e.target.value)}>
+                <option value="">All {sites.names.length}, added together</option>
+                {sites.names.map((n) => <option key={n}>{n}</option>)}
+              </select>
+            </label>
           )}
           {data && data.stray.rows > 0 && (
             <p className="error">
