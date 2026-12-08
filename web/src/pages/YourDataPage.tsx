@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { downloadCsv, fmt, monthLabel, MONTHS } from "../api";
 import type { OwnFile } from "../source";
-import { readXlsx } from "../xlsx";
+import { csvInside, readXlsx } from "../xlsx";
 import { COUNT_ROWS, dateOrders, decode, facilities, guessColumns, MIN_MONTHS, monthly, parseCsv, parseDate, renamed, tidy, type Columns, type DateOrder, type Result } from "../yourData";
 
-const MAX_BYTES = 10 * 1024 * 1024;
+const MAX_BYTES = 100 * 1024 * 1024; // a national export of 460,000 rows is 60 MB
 const ORDER_LABEL: Record<DateOrder, string> = { ymd: "Year-month-day", dmy: "Day/month/year", mdy: "Month/day/year" };
 
 type Props = { own: OwnFile | null; result: Result | null; onLoad: (own: OwnFile | null) => void };
@@ -20,6 +20,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
   const [error, setError] = useState("");
   const [facility, setFacility] = useState("");
   const [anyway, setAnyway] = useState(false);
+  const [fill, setFill] = useState(true);
 
   const read = (parsed: string[][], name: string) => {
     if (parsed.length < 2) return setError("No rows found. The file needs a header line and at least one record.");
@@ -37,11 +38,12 @@ export function YourDataPage({ own, result, onLoad }: Props) {
     if (!file) return;
     setRows(null);
     setError("");
-    if (file.size > MAX_BYTES) return setError("That file is over 10 MB. Export a shorter date range.");
+    if (file.size > MAX_BYTES) return setError("That file is over 100 MB. Export a shorter date range.");
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const workbook = bytes[0] === 0x50 && bytes[1] === 0x4b;
-      read(workbook ? tidy(await readXlsx(bytes)) : parseCsv(decode(bytes)), file.name);
+      const zipped = bytes[0] === 0x50 && bytes[1] === 0x4b; // a workbook, or a CSV sent as .zip
+      const text = zipped ? await csvInside(bytes) : decode(bytes);
+      read(text === null ? tidy(await readXlsx(bytes)) : parseCsv(text), file.name);
     } catch (e) {
       setError((e as Error).message);
     }
@@ -53,7 +55,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
   const order: DateOrder | "" = chosenOrder || (orders.length === 1 ? orders[0] : "");
   const sites = useMemo(() => (rows ? facilities(rows, cols) : null), [rows, cols]);
   const chosen = useMemo(() => (rows && sites && facility ? rows.filter((r, i) => !i || (r[sites.column] ?? "").trim() === facility) : rows), [rows, sites, facility]);
-  const data = useMemo(() => (ready && order ? monthly(chosen!, wide ? cols : { ...cols, wide: [] }, order, dropPartial) : null), [ready, chosen, cols, wide, order, dropPartial]);
+  const data = useMemo(() => (ready && order ? monthly(chosen!, wide ? cols : { ...cols, wide: [] }, order, dropPartial, fill) : null), [ready, chosen, cols, wide, order, dropPartial, fill]);
   // many unreadable rows would show up as quiet months, so the forecast waits until the visitor says so
   const holes = !!data && data.skipped.length > 0.05 * (chosen!.length - 1);
   const usable = !!data && data.months.length >= MIN_MONTHS && Object.keys(data.series).length > 0 && (!holes || anyway);
@@ -101,7 +103,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); open(e.dataTransfer.files[0]); }}
       >
-        <input className="sr-only" type="file" accept=".csv,.tsv,.txt,.xlsx,text/csv" onChange={(e) => { open(e.target.files?.[0]); e.target.value = ""; }} />
+        <input className="sr-only" type="file" accept=".csv,.tsv,.txt,.xlsx,.zip,text/csv" onChange={(e) => { open(e.target.files?.[0]); e.target.value = ""; }} />
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
         <span className="drop-title">{shown ? "Drop another file, or click to choose" : "Drop a CSV or Excel file here, or click to choose"}</span>
         {!shown && <span className="muted">It needs dates, medicine names and quantities, in any column order</span>}
@@ -151,6 +153,12 @@ export function YourDataPage({ own, result, onLoad }: Props) {
             <p className="error">
               {fmt(data.stray.rows)} {data.stray.rows === 1 ? "entry is" : "entries are"} dated more than a year away from the rest ({data.stray.months.slice(0, 3).map(monthLabel).join(", ")}) and left out. Check for mistyped dates.
             </p>
+          )}
+          {!!data?.gaps && (
+            <label className="check">
+              <input type="checkbox" checked={fill} onChange={(e) => setFill(e.target.checked)} />
+              {fmt(data.gaps)} monthly {data.gaps === 1 ? "figure was" : "figures were"} not reported. Fill with the usual amount instead of counting as 0
+            </label>
           )}
           {data?.partial && (
             <label className="check">

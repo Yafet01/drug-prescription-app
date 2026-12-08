@@ -50,6 +50,13 @@ function dateStyles(styles: string): boolean[] {
   });
 }
 
+/** The text of a CSV sent as a .zip, or null when the zip is something else, such as a workbook. */
+export async function csvInside(bytes: Uint8Array): Promise<string | null> {
+  const files = unzip(bytes);
+  const name = [...files.keys()].find((n) => /\.(csv|tsv|txt)$/i.test(n) && !n.startsWith("__MACOSX"));
+  return name ? files.get(name)!() : null;
+}
+
 export async function readXlsx(bytes: Uint8Array): Promise<string[][]> {
   const files = unzip(bytes);
   const text = async (name: string) => (await files.get(name)?.()) ?? "";

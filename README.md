@@ -61,11 +61,12 @@ Run `train.py` on real records and the comparison repeats; a method that uses se
 
 ## What files it reads
 
-CSV (comma, semicolon, tab or `|` separated) or Excel `.xlsx` (the first sheet with data).
+CSV (comma, semicolon, tab or `|` separated), a zipped CSV, or Excel `.xlsx` (the first sheet with data), up to 100 MB.
 
 - **Layout:** one row per record, one column per medicine, or months across the top.
 - **Dates:** daily, weekly (`2024W5`, "Week commencing", "Week ending") or monthly; `202401`, `20240105` and Excel day numbers; month names in English, French, Spanish, Portuguese, German, Italian and Swahili. It asks when a date could be day/month or month/day.
 - **Quantities:** in a stock report it reads what was issued, not what was received or left. A log with no quantity column counts each row as one.
+- **Missing months:** in a file of monthly totals that writes 0 when nothing was given out, a month with no figure was not reported, and is filled with the usual amount instead of counted as 0 (you can turn this off).
 - **Facilities:** where a file names several, you can forecast them together or one at a time.
 
 It does not read old `.xls` files or quarterly or yearly figures, and it needs at least six months. When more than 1 row in 20 cannot be read, it asks before forecasting.
@@ -84,13 +85,19 @@ Each time, six months were hidden, forecast from the months before and compared 
 | A pharmacy in Serbia, 8 drug groups | 18.2% | 24.0% | 29.1% |
 | Six English doctors' practices, 874 regularly used medicines | 21.6% | 25.1% | 22.1% |
 
-The page's rules were chosen by comparing results on all of these files, so treat the table as optimistic. The one untouched check is the six practices described below. On Schedule II it is no better than repeating last month, and on single practices only slightly better than a 3-month average by this middle-medicine measure. National totals are much steadier than one clinic's records, so expect a single clinic to be nearer the last row. No open monthly records from an African facility were found to test on.
+The page's rules were chosen by comparing results on all of these files, so treat the table as optimistic. The one untouched check is the six practices described below. On Schedule II it is no better than repeating last month, and on single practices only slightly better than a 3-month average by this middle-medicine measure. National totals are much steadier than one clinic's records, so expect a single clinic to be nearer the last row. The open African records found are the Sierra Leone ones below.
 
 ### Single clinics
 
 Monthly prescribing up to September 2026 for eighteen English doctors' practices (the first three by code in each region) showed what one clinic is like: 650 to 800 medicines each, only about 130 to 190 of them prescribed in most months, and demand that jumps around. Changes were chosen on the first twelve practices and the other files, then checked once on the last six, which had not been opened: the miss on regularly used medicines fell from 27.1% to 25.2%, with 712 medicines better and 211 worse. That is the mean over all medicines, forecasting six months from each of the last 18 months, so it differs from the table's figure.
 
 Even a forecast that knew each medicine's true level for the next six months in advance would miss by about 18% on such records. Most of what is left is month-to-month chance, so the largest gains now would come from knowing more than past totals: stock-outs, outbreaks or patient numbers.
+
+### Health facilities in Sierra Leone
+
+457,225 monthly records of 36 medicines and supplies at 1,091 facilities, taken from DHIS2 ([data](https://datadryad.org/dataset/doi:10.5061/dryad.h9w0vt4tw), CC0). The page reads the zipped file directly. Many months were never reported: at 122 facilities taken one at a time, counting those as zero made the typical forecast 32% too low, and filling them made it 5% too low.
+
+These records are far harder to forecast than the others. Even with the gaps filled, the typical item at one facility was off by 64% of its demand, and forecast plus spare stock covered the next month only about 8 times in 10. Using the file's stock-out flags made no measurable difference. Treat forecasts for a single small facility as a rough guide.
 
 ### Working days
 

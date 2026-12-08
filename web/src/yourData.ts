@@ -252,15 +252,20 @@ export function parseDate(text: string, order: DateOrder): [number, number, numb
  * day/month from month/day (no day above 12), so the visitor has to say.
  */
 export function dateOrders(values: string[]): DateOrder[] {
-  const read = (o: DateOrder) => values.reduce((n, v) => n + (parseDate(v, o) ? 1 : 0), 0);
+  const times = new Map<string, number>(); // a large export repeats the same few dates many thousand times
+  for (const v of values) times.set(v, (times.get(v) ?? 0) + 1);
+  const distinct = [...times.keys()];
+  const read = (o: DateOrder) => distinct.reduce((n, v) => n + (parseDate(v, o) ? times.get(v)! : 0), 0);
   const scores = (["ymd", "dmy", "mdy"] as const).map((o) => [o, read(o)] as const);
   const best = Math.max(...scores.map(([, n]) => n));
   if (!best) return [];
   const top = scores.filter(([, n]) => n === best).map(([o]) => o);
   if (top.includes("ymd")) return ["ymd"]; // all-ISO files read the same in every order
   // nothing to ask when both orders give the same dates, as with 8-Jan-2024
-  const same = top.length === 2 && values.every((v) => String(parseDate(v, "dmy")) === String(parseDate(v, "mdy")));
-  return same ? ["dmy"] : top;
+  if (top.length === 2 && distinct.every((v) => String(parseDate(v, "dmy")) === String(parseDate(v, "mdy")))) return ["dmy"];
+  // monthly totals dated the 1st: only one order gives that, the other would cram years into Januaries
+  const firsts = top.filter((o) => distinct.every((v) => (parseDate(v, o)?.[2] ?? 1) === 1));
+  return firsts.length === 1 && distinct.length >= 3 ? firsts : top;
 }
 
 export type Monthly = {
@@ -270,12 +275,22 @@ export type Monthly = {
   partial: string | null; // last month, when its records stop well before it ends
   stray: { rows: number; months: string[] }; // dates more than a year away from the rest, almost always typos
   diseases: Record<string, Record<string, number>>; // medicine -> disease -> total quantity, when the file names diseases
+  gaps: number; // monthly figures never reported, in a file that writes 0 when nothing was given out
 };
 
 const ym = (n: number) => `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart(2, "0")}`;
 
-/** Totals per medicine per calendar month. Months with no rows count as 0. */
-export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropPartial: boolean): Monthly {
+/**
+ * Totals per medicine per calendar month. A month with no rows counts as 0, except in a file of monthly
+ * totals that writes its zeros: there a missing figure was not reported, and `fill` uses the usual amount.
+ */
+export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropPartial: boolean, fill = true): Monthly {
+  let figures = 0, zeros = 0;
+  const dates = new Map<string, [number, number, number] | null>();
+  const dated = (text: string) => {
+    if (!dates.has(text)) dates.set(text, parseDate(text, order));
+    return dates.get(text)!;
+  };
   const totals = new Map<string, Map<number, number>>();
   const names = new Map<string, string>(); // lower case -> first spelling seen
   const skipped: number[] = [];
@@ -299,7 +314,7 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
     return parts;
   };
   rows.slice(1).forEach((r, i) => {
-    const date = parseDate(r[cols.date] ?? "", order);
+    const date = dated(r[cols.date] ?? "");
     // [medicine, quantity] pairs on this row; in a one-column-per-medicine file a blank cell means none
     const pairs = cols.wide.length
       ? cols.wide.map((c) => [rows[0][c], r[c] ?? ""]).filter(([, v]) => v.trim())
@@ -310,6 +325,8 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
       const raw = cleanNumber(value);
       const qty = raw ? Number(raw) : NaN;
       if (!name || !(qty >= 0 && qty <= 1e9)) { bad = true; continue; }
+      figures++;
+      if (!qty) zeros++;
       const key = name.toLowerCase();
       if (!names.has(key)) names.set(key, name);
       const per = totals.get(key) ?? new Map<number, number>();
@@ -342,9 +359,26 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
   const end = partial && dropPartial ? last - 1 : last;
   const length = main.length ? end - first + 1 : 0;
   const series: Record<string, number[]> = {};
+  // monthly totals with zeros written out (1 figure in 100 or more): a stock report rather than a log
+  const report = !cols.wide.length && days.size <= 3 && zeros >= Math.max(1, 0.01 * figures);
+  let gaps = 0;
   for (const [key, per] of [...totals].sort(([a], [b]) => a.localeCompare(b))) {
     if (![...per.keys()].some((at) => at >= first && at <= last)) continue; // only in stray rows
-    series[names.get(key)!] = Array.from({ length }, (_, i) => per.get(first + i) ?? 0);
+    const q = Array.from({ length }, (_, i) => per.get(first + i) ?? 0);
+    if (report) {
+      const known: number[] = [];
+      let quiet = 0;
+      for (let i = 0; i < length; i++) {
+        if (per.has(first + i)) { known.push(q[i]); quiet = 0; continue; }
+        // not before its first report, and not for ever after its last: it may have been withdrawn
+        if (!known.length || (++quiet > 6 && ![...per.keys()].some((at) => at > first + i))) continue;
+        gaps++;
+        if (!fill) continue;
+        const usual = known.slice(-6).sort((a, b) => a - b);
+        q[i] = (usual[(usual.length - 1) >> 1] + usual[usual.length >> 1]) / 2;
+      }
+    }
+    series[names.get(key)!] = q;
   }
   const diseases: Monthly["diseases"] = {};
   for (const { key, disease, at, qty } of ill) {
@@ -353,7 +387,7 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
     const per = (diseases[name] ??= {});
     per[disease] = (per[disease] ?? 0) + qty;
   }
-  return { months: Array.from({ length }, (_, i) => ym(first + i)), series, skipped, partial, stray: { rows: size(strays), months: strays.map(ym) }, diseases };
+  return { months: Array.from({ length }, (_, i) => ym(first + i)), series, skipped, partial, stray: { rows: size(strays), months: strays.map(ym) }, diseases, gaps };
 }
 
 const SHRINK = 2; // pulls a month's factor toward 1, so one odd year does not decide it

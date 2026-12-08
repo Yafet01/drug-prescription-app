@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { deflateRawSync } from "node:zlib";
-import { readXlsx } from "../src/xlsx.ts";
+import { csvInside, readXlsx } from "../src/xlsx.ts";
 import { COUNT_ROWS, dateOrders, facilities, guessColumns, monthly, parseCsv, parseDate, tidy } from "../src/yourData.ts";
 
 const months = Array.from({ length: 14 }, (_, i) => [2024 + Math.floor(i / 12), (i % 12) + 1]);
@@ -162,4 +162,29 @@ test("a facility table with ids, flags, balances and coordinates", () => {
   const cols = guessColumns(unknown);
   assert.equal(cols.medicine, -1);
   assert.deepEqual(cols.wide, []);
+});
+
+test("monthly totals dated the 1st are read month-first or day-first without asking", () => {
+  exact(parseCsv(dated((y, m) => `${m}/1/${y % 100}`)), "10/1/19");
+  exact(parseCsv(dated((y, m) => `1/${m}/${y}`)), "1/10/2019");
+  assert.equal(dateOrders(["03/04/2024", "05/06/2024", "07/08/2024"]).length, 2);
+});
+
+test("a report that writes its zeros: a missing month was not reported", () => {
+  const rows = ["Date,Medicine,Quantity", ...months.map(([y, m]) => `${y}-${p(m)}-01,Zinc,0`),
+    ...months.filter((_, i) => i !== 5).map(([y, m]) => `${y}-${p(m)}-01,Amox,40`)];
+  const table = parseCsv(rows.join("\n"));
+  const { data, cols } = read(table);
+  assert.equal(data.gaps, 1);
+  assert.equal(data.series.Amox[5], 40);
+  assert.equal(monthly(table, cols, "ymd", true, false).series.Amox[5], 0);
+  // with no zeros anywhere it is a log, where nothing recorded means nothing given out
+  const log = read(parseCsv(rows.filter((r) => !r.includes("Zinc")).join("\n"))).data;
+  assert.equal(log.gaps, 0);
+  assert.equal(log.series.Amox[5], 0);
+});
+
+test("a CSV sent as a zip", async () => {
+  assert.equal(await csvInside(zip({ "__MACOSX/._a.csv": "junk", "a.csv": "x,y" })), "x,y");
+  assert.equal(await csvInside(zip({ "xl/workbook.xml": "<workbook/>" })), null);
 });
