@@ -4,7 +4,7 @@
 
 export type DateOrder = "ymd" | "dmy" | "mdy";
 /** `wide` lists the medicine columns of a file laid out one column per medicine; empty for one row per medicine and date. */
-export type Columns = { date: number; medicine: number; quantity: number; wide: number[]; disease?: number };
+export type Columns = { date: number; medicine: number; quantity: number; wide: number[]; disease?: number; facility?: number };
 
 /** Text of a CSV as saved by Excel and others: UTF-8, UTF-16 ("Unicode text") or the older Windows encoding. */
 export function decode(bytes: Uint8Array): string {
@@ -286,13 +286,15 @@ const ym = (n: number) => `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart
  * totals that writes its zeros: there a missing figure was not reported, and `fill` uses the usual amount.
  */
 export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropPartial: boolean, fill = true): Monthly {
+  // where several facilities are added together, a month one of them sent nothing is filled before adding
+  const active = new Map<string, Set<number>>(); // facility -> months it sent anything
+  const sites = new Map<string, Map<string, Map<number, number>>>(); // medicine -> facility -> month -> quantity
   let figures = 0, zeros = 0;
   const dates = new Map<string, [number, number, number] | null>();
   const dated = (text: string) => {
     if (!dates.has(text)) dates.set(text, parseDate(text, order));
     return dates.get(text)!;
   };
-  const totals = new Map<string, Map<number, number>>();
   const names = new Map<string, string>(); // lower case -> first spelling seen
   const skipped: number[] = [];
   const days = new Set<number>();
@@ -330,11 +332,15 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
       if (!qty) zeros++;
       const key = name.toLowerCase();
       if (!names.has(key)) names.set(key, name);
-      const per = totals.get(key) ?? new Map<number, number>();
-      totals.set(key, per);
+      const site = (r[cols.facility ?? -1] ?? "").trim();
+      const mine = sites.get(key) ?? new Map<string, Map<number, number>>();
+      sites.set(key, mine);
+      const per = mine.get(site) ?? new Map<number, number>();
+      mine.set(site, per);
       const disease = cols.wide.length ? "" : (r[cols.disease ?? -1] ?? "").trim();
       for (const { at, day, share } of spread(r[cols.date], date!)) {
         per.set(at, (per.get(at) ?? 0) + qty * share);
+        if (cols.facility !== undefined) active.set(site, (active.get(site) ?? new Set()).add(at));
         days.add(day);
         if (disease) ill.push({ key, disease, at, qty: qty * share });
         const seen = found.get(at) ?? { rows: 0, lastDay: 0 };
@@ -362,26 +368,50 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
   const series: Record<string, number[]> = {};
   // monthly totals with zeros written out (1 figure in 100 or more): a stock report rather than a log
   const report = !cols.wide.length && days.size <= 3 && zeros >= Math.max(1, 0.01 * figures);
+  const several = cols.facility !== undefined;
   let gaps = 0;
   const filled: Record<string, number[]> = {};
-  for (const [key, per] of [...totals].sort(([a], [b]) => a.localeCompare(b))) {
-    if (![...per.keys()].some((at) => at >= first && at <= last)) continue; // only in stray rows
-    const q = Array.from({ length }, (_, i) => per.get(first + i) ?? 0);
-    if (report) {
-      const known: number[] = [];
+  for (const [key, mine] of [...sites].sort(([a], [b]) => a.localeCompare(b))) {
+    const q = Array<number>(length).fill(0), made = Array<number>(length).fill(0), blank = new Set<number>(), seen = new Set<number>();
+    let inRange = false;
+    for (const [site, per] of mine) {
+      const reported = [...per.keys()];
+      if (reported.some((at) => at >= first && at <= last)) inRange = true;
+      const newest = Math.max(...reported), known: number[] = [];
       let quiet = 0;
       for (let i = 0; i < length; i++) {
-        if (per.has(first + i)) { known.push(q[i]); quiet = 0; continue; }
-        // not before its first report, and not for ever after its last: it may have been withdrawn
-        if (!known.length || (++quiet > 6 && ![...per.keys()].some((at) => at > first + i))) continue;
+        const value = per.get(first + i);
+        if (value !== undefined) {
+          q[i] += value;
+          seen.add(i);
+          known.push(value);
+          quiet = 0;
+          continue;
+        }
+        // among several facilities, one that reported other things that month simply gave out none of this
+        if (several && active.get(site)!.has(first + i)) {
+          if (known.length) known.push(0);
+          quiet = 0;
+          continue;
+        }
+        // not before its first report, and not for ever after: it may have stopped, or been withdrawn
+        if (!report || !known.length || (++quiet > 6 && (several || first + i > newest))) continue;
         gaps++;
+        blank.add(i);
         if (!fill) continue;
-        (filled[names.get(key)!] ??= []).push(i);
         const usual = known.slice(-6).sort((a, b) => a - b);
-        q[i] = (usual[(usual.length - 1) >> 1] + usual[usual.length >> 1]) / 2;
+        // added up over many facilities, the average is what keeps the total right
+        const amount = several ? mean(usual) : (usual[(usual.length - 1) >> 1] + usual[usual.length >> 1]) / 2;
+        q[i] += amount;
+        made[i] += amount;
       }
     }
-    series[names.get(key)!] = q;
+    if (!inRange) continue; // only in stray rows
+    const name = names.get(key)!;
+    series[name] = q;
+    // a month is an estimate when nobody reported it, or more than a tenth of it was filled in
+    const estimates = [...blank].filter((i) => !seen.has(i) || made[i] > 0.1 * q[i]).sort((a, b) => a - b);
+    if (fill && estimates.length) filled[name] = estimates;
   }
   const diseases: Monthly["diseases"] = {};
   for (const { key, disease, at, qty } of ill) {

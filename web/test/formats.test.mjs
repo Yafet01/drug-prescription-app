@@ -199,3 +199,15 @@ test("filled months are not used to judge the forecast", () => {
   assert.ok(judged.scores[0].error > fooled.scores[0].error, "the filled months made the miss look smaller");
   assert.ok(judged.buffer.every((b) => b > 0));
 });
+
+test("facilities added together: one that skipped a month still counts with its usual amount", () => {
+  const rows = ["Date,Facility,Medicine,Quantity", ...months.flatMap(([y, m], i) => [`${y}-${p(m)}-01,North,Amox,100`, `${y}-${p(m)}-01,North,Zinc,0`,
+    ...(i === 6 ? [] : [`${y}-${p(m)}-01,South,Amox,300`])])];
+  const table = parseCsv(rows.join("\n"));
+  const cols = guessColumns(table);
+  const all = monthly(table, { ...cols, facility: facilities(table, cols).column }, "ymd", true);
+  assert.deepEqual(all.series.Amox, months.map(() => 400));
+  assert.deepEqual(all.filled.Amox, [6]); // three quarters of that month is an estimate
+  assert.equal(all.gaps, 1);
+  assert.equal(monthly(table, cols, "ymd", true).series.Amox[6], 100); // added up first, the gap cannot be seen
+});

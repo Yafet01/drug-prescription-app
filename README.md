@@ -97,6 +97,8 @@ Even a forecast that knew each medicine's true level for the next six months in 
 
 457,225 monthly records of 36 medicines and supplies at 1,091 facilities, taken from DHIS2 ([data](https://datadryad.org/dataset/doi:10.5061/dryad.h9w0vt4tw), CC0). The page reads the zipped file directly. Many months were never reported: at 122 facilities taken one at a time, counting those as zero made the typical forecast 32% too low, and filling them made it 5% too low.
 
+With all facilities added together, a month in which a facility sent nothing is filled with its recent average before adding. Tested by hiding reports in good months: with 40% of facilities silent, item totals were off by 19% instead of 40%. Forecasts of the country totals then ran 5% low instead of 19% low, though their typical miss was a little higher (60% against 55%).
+
 These records are far harder to forecast than the others. Even with the gaps filled, the typical item at one facility was off by about 65% of its demand (the page itself says about 57%), and forecast plus spare stock covered the next month about 87 times in 100. Using the file's stock-out flags did not help. Treat forecasts for a single small facility as a rough guide.
 
 ### Working days

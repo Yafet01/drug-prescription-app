@@ -60,7 +60,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
   const order: DateOrder | "" = chosenOrder || (orders.length === 1 ? orders[0] : "");
   const sites = useMemo(() => (rows ? facilities(rows, cols) : null), [rows, cols]);
   const chosen = useMemo(() => (rows && sites && facility ? rows.filter((r, i) => !i || (r[sites.column] ?? "").trim() === facility) : rows), [rows, sites, facility]);
-  const data = useMemo(() => (ready && order ? monthly(chosen!, wide ? cols : { ...cols, wide: [] }, order, dropPartial, fill) : null), [ready, chosen, cols, wide, order, dropPartial, fill]);
+  const data = useMemo(() => (ready && order ? monthly(chosen!, { ...(wide ? cols : { ...cols, wide: [] }), facility: facility ? undefined : sites?.column }, order, dropPartial, fill) : null), [ready, chosen, cols, wide, order, dropPartial, fill]);
   // many unreadable rows would show up as quiet months, so the forecast waits until the visitor says so
   const holes = !!data && data.skipped.length > 0.05 * (chosen!.length - 1);
   const usable = !!data && data.months.length >= MIN_MONTHS && Object.keys(data.series).length > 0 && (!holes || anyway);
