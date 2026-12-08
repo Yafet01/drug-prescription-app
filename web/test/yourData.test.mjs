@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate, safety, whatIf, far } from "../src/yourData.ts";
+import { analyse, dateOrders, decode, guessColumns, monthly, parseCsv, parseDate, safety, whatIf, far, widen } from "../src/yourData.ts";
 
 const load = (text, dropPartial = true) => {
   const rows = parseCsv(text);
@@ -178,4 +178,20 @@ test("dots between thousands, as written where commas mark decimals", () => {
   assert.deepEqual(data.series.A, [1200, 12345.5, 950]);
   assert.deepEqual(load("Date;Medicine;Quantity\n2024-01-01;A;1.5\n2024-02-01;A;1.250\n").data.series.A, [1.5, 1.25]);
   assert.deepEqual(load("Date,Medicine,Quantity\n2024-01-01,A,1.200\n2024-02-01,A,3\n").data.series.A, [1.2, 3]);
+});
+
+test("old records: the forecast starts at the current month, with more spare stock", () => {
+  const months = Array.from({ length: 24 }, (_, i) => `${2022 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
+  const data = { months, series: { A: months.map((_, i) => 100 + (i % 5)) } };
+  const fresh = analyse(data, "2024-01"), old = analyse(data, "2026-12");
+  assert.equal(fresh.gap, 0);
+  assert.equal(fresh.months[0], "2024-01");
+  assert.equal(old.gap, 35);
+  assert.equal(old.months[0], "2026-12");
+  assert.equal(old.between.length, 35);
+  const a = old.medicines.A;
+  assert.equal(a.between.length, 35);
+  assert.equal(whatIf(a.method, months, data.series.A, old.gap).value, a.forecast[0]);
+  assert.ok(a.buffer[0] > fresh.medicines.A.buffer[0]);
+  assert.deepEqual(widen([10, 20], [100, 50], 12), [22, 38]); // as TestForecastStartsThisMonth
 });

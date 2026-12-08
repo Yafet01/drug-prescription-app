@@ -41,9 +41,6 @@ export function OrderPage({ source }: { source: Source }) {
   };
 
   const weeks = Math.min(MAX_DELIVERY_WEEKS, Math.max(0, Number(typed.weeks) || 0));
-  const starts = (rows ?? []).map((f) => f.forecast[0].month).sort()[0]; // the stalest of them
-  const now = new Date();
-  const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 
   const lines = (rows ?? []).map((f) => {
     const months = f.forecast.map((p) => p.month); // records can stop at different times for different medicines
@@ -82,11 +79,6 @@ export function OrderPage({ source }: { source: Source }) {
       </header>
 
       {error && <p className="error" role="alert">{error}</p>}
-      {starts !== undefined && starts < thisMonth && (
-        <p className="error">
-          Some or all of these forecasts start as early as {monthLabel(starts)}, because the records stop before then. The figures assume you are ordering at that time. Add newer records before placing a real order.
-        </p>
-      )}
 
       <div className="panel order-settings">
         <label>

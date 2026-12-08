@@ -312,6 +312,7 @@ export type Choice = {
   method: string;
   scores: { name: string; error: number }[]; // mean absolute error, best first
   typical: number; // average monthly quantity over the tested months, to put the error in proportion
+  between: number[]; // estimates for the months between the last record and now
   forecast: number[];
   buffer: number[]; // safety margin to add to the forecast total of the first 1 to 6 months
   factors: number[] | null; // per calendar month, when there is at least a year of data
@@ -319,6 +320,8 @@ export type Choice = {
 };
 
 export type Result = {
+  gap: number; // months between the last record and the first forecast month
+  between: string[]; // those months
   cutoffs: number;
   months: string[]; // the HORIZON months being forecast
   medicines: Record<string, Choice>;
@@ -338,6 +341,15 @@ export function safety(short: number[][], miss: number): number[] {
     if (sorted.length) extra = Math.max(extra, 2 * miss * (k + 1) ** 0.75, sorted[Math.ceil(0.9 * sorted.length) - 1]);
     return Math.round(extra * 10) / 10;
   });
+}
+
+/**
+ * More spare stock when the records stop `gap` months before the first forecast month: 1% of the forecast
+ * total for each of those months, up to 3 years. Must match widen() in server/forecast.go.
+ */
+export function widen(buffer: number[], ahead: number[], gap: number): number[] {
+  let total = 0;
+  return buffer.map((b, k) => Math.round((b + 0.01 * Math.min(gap, 36) * (total += ahead[k])) * 10) / 10);
 }
 
 export type Change = "up" | "down" | "";
@@ -365,7 +377,7 @@ function tested(tests: Tests, q: number[], dates: string[], cut: number): number
  * Tests every method on the first `end` months of one medicine the way it is used (earlier months only,
  * up to 6 ahead), then forecasts with the one that missed least.
  */
-function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choice, "changed"> {
+function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choice, "changed" | "between"> {
   const first = Math.max(3, end - 12); // first cutoff; every method is scored on the same ones
   const usable = METHODS.map((_, i) => i).filter((i) => METHODS[i].need <= first);
   const error = METHODS.map(() => 0);
@@ -407,18 +419,33 @@ function changed(q: number[], dates: string[], tests: Tests): Change {
   return "";
 }
 
-/** Every medicine on its own. */
-export function analyse(data: Pick<Monthly, "months" | "series">): Result | null {
+/**
+ * Every medicine on its own. `from` (YYYY-MM, the current month) is where the forecast starts when the
+ * records stop before it: the same method is run forward across the months between.
+ */
+export function analyse(data: Pick<Monthly, "months" | "series">, from?: string): Result | null {
   const { months, series } = data;
   const n = months.length;
   if (n < MIN_MONTHS || !Object.keys(series).length) return null;
+  const index = (m: string) => Number(m.slice(0, 4)) * 12 + Number(m.slice(5, 7)) - 1;
+  const last = index(months[n - 1]);
+  const gap = from ? Math.max(0, index(from) - last - 1) : 0;
   const medicines: Record<string, Choice> = {};
   for (const [name, whole] of Object.entries(series)) {
     const start = startOf(whole);
     const q = whole.slice(start), dates = months.slice(start);
     const tests: Tests = new Map();
-    medicines[name] = { ...fit(q, dates, q.length, tests), changed: changed(q, dates, tests) };
+    const best = fit(q, dates, q.length, tests);
+    const { rule } = METHODS.find((m) => m.name === best.method)!;
+    const all = gap ? run(rule, q, dates[0], monthFactors(q, dates, q.length), gap + HORIZON).map((p) => Math.round(p * 10) / 10) : best.forecast;
+    medicines[name] = {
+      ...best,
+      between: all.slice(0, gap),
+      forecast: all.slice(gap),
+      buffer: widen(best.buffer, all.slice(gap), gap),
+      changed: gap <= 3 ? changed(q, dates, tests) : "", // older than that and it is no longer "lately"
+    };
   }
-  const last = Number(months[n - 1].slice(0, 4)) * 12 + Number(months[n - 1].slice(5, 7)) - 1;
-  return { cutoffs: Math.min(12, n - 3), medicines, months: Array.from({ length: HORIZON }, (_, k) => ym(last + 1 + k)) };
+  const named = (start: number, length: number) => Array.from({ length }, (_, k) => ym(start + k));
+  return { cutoffs: Math.min(12, n - 3), medicines, gap, between: named(last + 1, gap), months: named(last + 1 + gap, HORIZON) };
 }

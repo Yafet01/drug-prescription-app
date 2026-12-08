@@ -24,7 +24,7 @@ export function PredictOwn({ source, result }: { source: Source; result: Result 
   if (!data || data.medicine !== medicine) return null;
   const choice = result.medicines[medicine];
   const typed = Object.fromEntries(Object.entries(edits).filter(([, v]) => v !== "").map(([lag, v]) => [lag, Math.max(0, Number(v) || 0)]));
-  const { value, inputs } = whatIf(choice.method, data.history.map((p) => p.month), data.history.map((p) => p.packets), ahead, typed);
+  const { value, inputs } = whatIf(choice.method, data.history.map((p) => p.month), data.history.map((p) => p.packets), result.gap + ahead, typed);
   const usual = choice.forecast[ahead];
   const peak = Math.max(1, ...choice.forecast);
 
@@ -72,7 +72,7 @@ export function PredictOwn({ source, result }: { source: Source; result: Result 
           <div className="stat">
             <div className="stat-label">Expected accuracy</div>
             <div className="stat-value small num">±{fmt(choice.scores[0].error)}</div>
-            <div className="stat-note">average miss when tested on your file, {source.unit}</div>
+            <div className="stat-note">average miss when tested just after your records, {source.unit}</div>
           </div>
         </div>
         <div className="panel">

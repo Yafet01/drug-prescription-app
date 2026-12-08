@@ -8,7 +8,7 @@ A web app for a clinic pharmacy that forecasts how many packets of each medicine
 
 ## What it does
 
-- **Forecast.** Pick a medicine and a horizon of 3 or 6 months. You get next month's packets, the total to stock, how much to stock to be safe, a chart of recorded and forecast demand with the wet seasons marked, and a CSV export. Forecasts are public and show only monthly totals, never patient data.
+- **Forecast.** Pick a medicine and a horizon of 3 or 6 months. You get the packets for the coming month, the total to stock, how much to stock to be safe, a chart of recorded and forecast demand with the wet seasons marked, and a CSV export. Forecasts are public and show only monthly totals, never patient data.
 - **Order.** Type what is on the shelf and how long delivery takes, and get how much of each medicine to order and when it would run out, with a CSV export.
 - **Predict.** Pick up to five medicines and a month to get the packets for each, split by disease, as a table and a download, with charts of their records underneath. Or test a what-if for one medicine: choose a medicine, a month, a season and the recent demand, and see the packets to expect, how much the season changes that, and the same scenario across every month of the year.
 - **Your data.** Anyone can forecast from their own CSV, from any country: dated records laid out one row per medicine or one column per medicine, whatever the columns are called. It reads day/month and month/day dates (and asks when a file could be either), learns the busy months from the records instead of assuming wet and dry seasons, tests nine forecasting rules on each medicine and uses the one that missed least for it, and says how far off it was. The file never leaves the browser, and Forecast, Order, Predict and Explore then show it too; only its totals (per month, and per disease if the file names one) are kept there, until removed. Model and Records keep using the Ugandan sample.
@@ -79,6 +79,10 @@ Sources: [NHSBSA Prescription Cost Analysis](https://opendata.nhsbsa.net/dataset
 ## Other models tried
 
 Holt-Winters, Theta, fitted exponential smoothing, and ridge, gradient boosting and random forest models learned across all medicines in a file were compared with the page's approach, alone, averaged with it and competing inside its per-medicine test. None was clearly better across the files. The most promising change (average a medicine's two best rules when that average also tested better) helped the Serbian pharmacy by about 2 points, but on 28 English medicines held back for one final check it was no better (2.66% against 2.57%), so it was not adopted. On the sample records, "two months ago" also stays ahead of all of these.
+
+## Forecasting from today
+
+Forecasts start at the current month. When the records stop earlier, the method chosen for each medicine is run forward across the months between, which the charts show dashed. Run that way on the real files above, the 57 further English medicines missed by about 6.5% a year past the records and 11.6% two years past, against 4% to 5% close to them; the Serbian pharmacy missed by about a third. The sample records here end in April 2024 and are too short to test that far, so treat its current figures as a continuation of its old pattern. Spare stock grows by 1% of the forecast for each month the records are behind (up to 36), which kept it enough about 9 times in 10 on the English files.
 
 ## When demand changes suddenly
 

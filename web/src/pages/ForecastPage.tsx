@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { changeWarning, downloadCsv, fmt, monthLabel, MONTHS, type Forecast, type Medicine, type ModelInfo } from "../api";
+import { changeWarning, downloadCsv, fmt, monthLabel, MONTHS, thisMonth, type Forecast, type Medicine, type ModelInfo } from "../api";
 import { DemandChart } from "../components/DemandChart";
 import type { Source } from "../source";
 import type { Choice, Result } from "../yourData";
@@ -102,7 +102,7 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
           <>
             {data.changed && <p className="error" role="alert">{changeWarning(data.changed)}</p>}
             <div className="stats">
-              <Stat label={`Next month · ${monthLabel(next.month)}`} value={fmt(next.packets)} note={vsAverage(next.packets, avg12)} safe={safe(next.packets, data.buffer[0])} />
+              <Stat label={`${next.month === thisMonth() ? "This month" : "Next month"} · ${monthLabel(next.month)}`} value={fmt(next.packets)} note={vsAverage(next.packets, avg12)} safe={safe(next.packets, data.buffer[0])} />
               <Stat label={`Next ${data.forecast.length} months`} value={fmt(Math.round(horizonTotal))} note={`${unit} expected`} safe={safe(horizonTotal, data.buffer[data.forecast.length - 1])} />
               <Stat label="12-month average" value={fmt(avg12)} note={`${unit} per month, recorded`} />
             </div>
@@ -113,7 +113,7 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
 
             <div className="panel chart-panel">
               <DemandChart
-                points={[...data.history.slice(-HISTORY_SHOWN), ...data.forecast]}
+                points={[...data.history.slice(-HISTORY_SHOWN), ...data.between, ...data.forecast]}
                 wetMonths={wetMonths}
                 unit={unit}
               />
@@ -163,7 +163,7 @@ function HowTested({ name, choice, cutoffs }: { name: string; choice: Choice; cu
       <div className="panel-title">How far to trust it</div>
       {miss !== null && (
         <p className={miss > 30 ? "error" : undefined}>
-          When tested, this forecast was off by about {miss}% of a typical month.{miss > 30 ? " Treat it as a rough guide and keep spare stock." : ""}
+          When tested just after the records, this forecast was off by about {miss}% of a typical month.{miss > 30 ? " Treat it as a rough guide and keep spare stock." : ""}
         </p>
       )}
       <p className="muted">

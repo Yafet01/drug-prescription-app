@@ -87,8 +87,9 @@ export function ModelPage({ model }: { model: ModelInfo | null }) {
         <p>
           The records are rolled up into packets dispensed per medicine per calendar month. Each method is tested the way
           the app uses it. At each of {model.n_cutoffs} cutoff months it sees only earlier months, then forecasts the next{" "}
-          {model.horizon}, feeding its own forecasts back in. Forecasts stop at {model.horizon} months because that is as far
-          as the testing went.
+          {model.horizon}, feeding its own forecasts back in. The scores here are for those {model.horizon} months. Forecasts
+          start at the current month, so older records are carried forward to today, less accurately the further they have
+          to go.
         </p>
         {!model.uses_season && model.chosen.startsWith("Two") && (
           <p>

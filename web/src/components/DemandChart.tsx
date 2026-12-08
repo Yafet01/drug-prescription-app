@@ -77,7 +77,7 @@ export function DemandChart({ points, wetMonths, unit = "packets" }: Props) {
         <path className="line" d={path(history, 0)} />
         {forecastPath && <path className="line forecast" d={forecastPath} />}
         {points.map((p, i) =>
-          p.forecast ? <circle key={p.month} className="dot" cx={x(i)} cy={y(p.packets)} r={4} /> : null,
+          p.forecast && !p.between ? <circle key={p.month} className="dot" cx={x(i)} cy={y(p.packets)} r={4} /> : null,
         )}
         {h && hover !== null && (
           <g pointerEvents="none">
@@ -102,7 +102,7 @@ export function DemandChart({ points, wetMonths, unit = "packets" }: Props) {
             {fmt(h.packets)} <span>{unit}</span>
           </div>
           <div className="tt-meta">
-            {h.forecast ? "Forecast" : "Recorded"}{wetMonths.length > 0 && ` · ${wet(h) ? "wet" : "dry"} season`}
+            {h.between ? "Estimate" : h.forecast ? "Forecast" : "Recorded"}{wetMonths.length > 0 && ` · ${wet(h) ? "wet" : "dry"} season`}
           </div>
         </div>
       )}

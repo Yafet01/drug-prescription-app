@@ -98,7 +98,7 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
             {result
               ? `Each medicine uses the method that missed least when tested on your file.${diseases ? " A medicine used for more than one disease is split by its past share of each." : ""}`
               : <>
-                  Forecast by {model?.chosen.toLowerCase() ?? "the chosen method"}, typically within ±{model?.mae[model.chosen] ?? "–"} packets per medicine.
+                  Forecast by {model?.chosen.toLowerCase() ?? "the chosen method"}, which tested within about ±{model?.mae[model.chosen] ?? "–"} packets per medicine just after the records.
                   A medicine used for more than one disease is split by its past share of each.
                 </>}
           </p>
@@ -111,7 +111,7 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
             series={ready.map((p) => ({
               name: p.name,
               color: SERIES[p.slot],
-              points: [...forecasts[p.name].history.slice(-12), ...forecasts[p.name].forecast],
+              points: [...forecasts[p.name].history.slice(-12), ...forecasts[p.name].between, ...forecasts[p.name].forecast],
             }))}
           />
           <div className="legend">

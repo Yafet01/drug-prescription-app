@@ -146,7 +146,8 @@ type Point struct {
 	Month    string  `json:"month"` // YYYY-MM
 	Packets  float64 `json:"packets"`
 	Forecast bool    `json:"forecast"`
-	Wet      bool    `json:"wet,omitempty"` // wet season, set on forecast months
+	Wet      bool    `json:"wet,omitempty"`     // wet season, set on forecast months
+	Between  bool    `json:"between,omitempty"` // estimated month between the last record and now
 }
 
 // Forecast predicts the next n months after last, feeding each prediction back in as history.
@@ -236,6 +237,18 @@ func (m *Model) Changed(medicine string, history []float64, last time.Time) stri
 		}
 	}
 	return ""
+}
+
+// widen adds spare stock when the records stop `gap` months before the first forecast month: 1% of the
+// forecast total for each of those months, up to 3 years. On real files that kept the margin enough
+// about 9 times in 10. Must match widen() in web/src/yourData.ts.
+func widen(buffer []float64, ahead []Point, gap int) []float64 {
+	total := 0.0
+	for k := range buffer {
+		total += ahead[k].Packets
+		buffer[k] = math.Round((buffer[k]+0.01*float64(min(gap, 36))*total)*10) / 10
+	}
+	return buffer
 }
 
 func monthBack(m time.Month, back int) time.Month { return time.Month((int(m)-1-back+120)%12 + 1) }

@@ -19,7 +19,7 @@ export function AboutPage({ model }: { model: ModelInfo | null }) {
         <div className="panel-title">How to use it</div>
         <dl className="steps">
           <dt><a href="#/forecast">Forecast</a></dt>
-          <dd>Pick a medicine to see its monthly packets and the forecast for the next 3 or 6 months. Each total also says how much to stock to be safe.</dd>
+          <dd>Pick a medicine to see its monthly packets and the forecast for 3 or 6 months from this month, built from the past records. Each total also says how much to stock to be safe.</dd>
           <dt><a href="#/order">Order</a></dt>
           <dd>Type what is on the shelf and how long delivery takes, to see how much of each medicine to order and when it would run out. Check each line before ordering: it knows nothing about expiry dates, orders already on the way, or sudden outbreaks.</dd>
           <dt><a href="#/predict">Predict</a></dt>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { api, type ModelInfo, type User } from "./api";
+import { api, thisMonth, type ModelInfo, type User } from "./api";
 import { AboutPage } from "./pages/AboutPage";
 import { ExplorePage } from "./pages/ExplorePage";
 import { ForecastPage } from "./pages/ForecastPage";
@@ -30,7 +30,7 @@ export function App() {
   const [checked, setChecked] = useState(false);
   const [model, setModel] = useState<ModelInfo | null>(null);
   const [own, setOwn] = useState<OwnFile | null>(loadOwn);
-  const result = useMemo(() => (own ? analyse(own) : null), [own]);
+  const result = useMemo(() => (own ? analyse(own, thisMonth()) : null), [own]);
   const source = useMemo(() => (own && result ? ownSource(own, result) : sampleSource), [own, result]);
   const loadFile = (next: OwnFile | null) => {
     saveOwn(next);

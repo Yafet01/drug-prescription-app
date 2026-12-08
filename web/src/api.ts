@@ -1,8 +1,8 @@
 export type Role = "admin" | "staff";
 export type User = { id: number; username: string; role: Role };
 export type Medicine = { name: string; diseases: string[]; packets: number; records: number; disease_packets: Record<string, number> };
-export type Point = { month: string; packets: number; forecast: boolean; wet?: boolean };
-export type Forecast = { medicine: string; history: Point[]; forecast: Point[]; buffer: number[]; changed: "up" | "down" | "" }; // buffer: safety margin for the first 1 to 6 months, empty when the medicine is too new
+export type Point = { month: string; packets: number; forecast: boolean; wet?: boolean; between?: boolean }; // between: estimated month before now
+export type Forecast = { medicine: string; history: Point[]; between: Point[]; forecast: Point[]; buffer: number[]; changed: "up" | "down" | "" }; // buffer: safety margin for the first 1 to 6 months, empty when the medicine is too new
 export type Rec = {
   id: number;
   patient: string;
@@ -79,6 +79,8 @@ export const api = {
 };
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** The current month as YYYY-MM. */
+export const thisMonth = () => new Date().toLocaleDateString("en-CA").slice(0, 7);
 /** "2024-05" -> "May 2024" */
 export const monthLabel = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 export const shortMonth = (ym: string) => MONTHS[Number(ym.slice(5, 7)) - 1];

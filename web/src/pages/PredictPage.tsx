@@ -164,7 +164,7 @@ export function PredictPage({ model, source, result: analysis }: { model: ModelI
               <div className="stat">
                 <div className="stat-label">Expected accuracy</div>
                 <div className="stat-value small num">±{model?.mae[model.chosen]}</div>
-                <div className="stat-note">average error in testing, packets</div>
+                <div className="stat-note">average error in testing just after the records, packets</div>
               </div>
             </div>
             <div className="panel">

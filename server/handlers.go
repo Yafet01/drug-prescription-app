@@ -18,7 +18,8 @@ type App struct {
 	store   *Store
 	model   *Model
 	metrics json.RawMessage
-	secure  bool // set the Secure flag on cookies (behind HTTPS)
+	secure  bool      // set the Secure flag on cookies (behind HTTPS)
+	today   time.Time // pins "now" in tests; zero means the clock
 }
 
 type ctxKey struct{}
@@ -153,13 +154,27 @@ func (a *App) forecast(w http.ResponseWriter, r *http.Request) {
 		values[i] = p.Packets
 	}
 	last, _ := time.Parse("2006-01", history[len(history)-1].Month)
-	future, err := a.model.Forecast(medicine, values, last, months)
+	// forecasts start at the current month (UTC): months between the last record and now are estimated on the way
+	now := a.today
+	if now.IsZero() {
+		now = time.Now().UTC()
+	}
+	gap := max(0, (now.Year()-last.Year())*12+int(now.Month()-last.Month())-1)
+	all, err := a.model.Forecast(medicine, values, last, gap+a.model.Horizon)
 	if err != nil {
 		writeErr(w, 422, err.Error())
 		return
 	}
-	writeJSON(w, 200, map[string]any{"medicine": medicine, "history": history, "forecast": future, "buffer": a.model.Buffer(medicine, values, last),
-		"changed": a.model.Changed(medicine, values, last)})
+	between, future := all[:gap], all[gap:]
+	for i := range between {
+		between[i].Between = true
+	}
+	changed := ""
+	if gap <= 3 { // older than that and it is no longer "lately"
+		changed = a.model.Changed(medicine, values, last)
+	}
+	writeJSON(w, 200, map[string]any{"medicine": medicine, "history": history, "between": between, "forecast": future[:months],
+		"buffer": widen(a.model.Buffer(medicine, values, last), future, gap), "changed": changed})
 }
 
 // predict answers a what-if: packets for one medicine given the month, season and recent demand.

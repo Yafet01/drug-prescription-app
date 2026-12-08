@@ -87,7 +87,8 @@ func newTestApp(t *testing.T) (*App, http.Handler) {
 	}
 	store.EnsureAdmin("admin", "admin-password")
 	m, _ := LoadModel("model/model.json")
-	app := &App{store: store, model: m, metrics: json.RawMessage(`{}`)}
+	// "now" is the month after the sample ends, so these tests do not change with the calendar
+	app := &App{store: store, model: m, metrics: json.RawMessage(`{}`), today: time.Date(2024, 5, 15, 0, 0, 0, 0, time.UTC)}
 	return app, app.Routes(t.TempDir())
 }
 
@@ -300,5 +301,41 @@ func TestRecordsCannotSpoilForecasts(t *testing.T) {
 	only.Medicine = "Zinc"
 	if err := s.UpdateRecord(&only); err != nil || only.Medicine != "Zinc" {
 		t.Errorf("recapitalise: %q, %v", only.Medicine, err)
+	}
+}
+
+func TestForecastStartsThisMonth(t *testing.T) {
+	s, err := OpenStore(filepath.Join(t.TempDir(), "f.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.db.Close()
+	s.SeedRecords("../data/prescriptions.csv") // ends April 2024
+	m, _ := LoadModel("model/model.json")
+	get := func(today string) (out struct {
+		Between, Forecast []Point
+		Buffer            []float64
+	}) {
+		now, _ := time.Parse(time.DateOnly, today)
+		app := &App{store: s, model: m, today: now}
+		w := httptest.NewRecorder()
+		app.Routes(t.TempDir()).ServeHTTP(w, httptest.NewRequest("GET", "/api/forecast?medicine=Paracetamol&months=3", nil))
+		if err := json.Unmarshal(w.Body.Bytes(), &out); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+	fresh, old := get("2024-05-20"), get("2026-12-08")
+	if len(fresh.Between) != 0 || fresh.Forecast[0].Month != "2024-05" {
+		t.Fatalf("up-to-date records: %v", fresh)
+	}
+	if len(old.Between) != 31 || len(old.Forecast) != 3 || old.Forecast[0].Month != "2026-12" || !old.Between[0].Between {
+		t.Fatalf("old records: %d between, %v", len(old.Between), old.Forecast)
+	}
+	if old.Buffer[0] <= fresh.Buffer[0] {
+		t.Errorf("spare stock did not grow: %v then %v", fresh.Buffer, old.Buffer)
+	}
+	if got := widen([]float64{10, 20}, []Point{{Packets: 100}, {Packets: 50}}, 12); !slices.Equal(got, []float64{22, 38}) {
+		t.Errorf("widen = %v", got)
 	}
 }
