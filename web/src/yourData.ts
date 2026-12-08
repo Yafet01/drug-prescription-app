@@ -38,7 +38,21 @@ export function parseCsv(text: string): string[][] {
   if (field || row.length) rows.push([...row, field]);
   const filled = rows.filter((r) => r.some((f) => f.trim()));
   const header = filled.findIndex((r) => r.filter((f) => f.trim()).length >= 2);
-  return withDate(filled.slice(Math.max(0, header)));
+  const table = filled.slice(Math.max(0, header));
+  return withDate(sep === "," ? table : dotThousands(table));
+}
+
+/**
+ * Where commas are not the separator, a column writing 1.200 means twelve hundred. Only when every
+ * dotted figure in the column has that shape, so a column holding 1.5 keeps its decimals.
+ */
+function dotThousands(rows: string[][]): string[][] {
+  const grouped = /^\s*-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?\s*$/;
+  const columns = (rows[0] ?? []).map((_, i) => {
+    const dotted = rows.slice(1).map((r) => r[i] ?? "").filter((v) => /^\s*-?[\d.,]*\.[\d.,]*\s*$/.test(v));
+    return dotted.length > 0 && dotted.every((v) => grouped.test(v));
+  });
+  return rows.map((r, n) => r.map((v, i) => (n && columns[i] ? v.replace(/\./g, "") : v)));
 }
 
 /** A file with separate Year and Month columns and no date gets a "Year-month" column to read. */

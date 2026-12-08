@@ -4,6 +4,9 @@ WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
 COPY web/ ./
+# a failing test stops the build, and the host keeps the old version running
+COPY data/prescriptions.csv /data/prescriptions.csv
+RUN node --test test/*.test.mjs
 RUN npm run build
 
 # 2. Build the Go server (pure Go SQLite, so no C toolchain needed)
@@ -12,6 +15,8 @@ WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
 COPY server/ ./
+COPY data/prescriptions.csv /data/prescriptions.csv
+RUN CGO_ENABLED=0 go test ./...
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server . && mkdir -p /out/var
 
 # 3. A small image with just the binary, the model, the seed data and the built site

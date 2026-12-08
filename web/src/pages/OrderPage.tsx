@@ -41,11 +41,12 @@ export function OrderPage({ source }: { source: Source }) {
   };
 
   const weeks = Math.min(MAX_DELIVERY_WEEKS, Math.max(0, Number(typed.weeks) || 0));
-  const months = rows?.[0]?.forecast.map((p) => p.month) ?? [];
+  const starts = (rows ?? []).map((f) => f.forecast[0].month).sort()[0]; // the stalest of them
   const now = new Date();
   const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 
   const lines = (rows ?? []).map((f) => {
+    const months = f.forecast.map((p) => p.month); // records can stop at different times for different medicines
     const text = typed.stock[f.medicine] ?? "";
     const stock = text === "" ? null : Math.max(0, Number(text) || 0);
     const tooNew = f.buffer.length === 0; // no margin to add yet
@@ -81,9 +82,9 @@ export function OrderPage({ source }: { source: Source }) {
       </header>
 
       {error && <p className="error" role="alert">{error}</p>}
-      {months.length > 0 && months[0] < thisMonth && (
+      {starts !== undefined && starts < thisMonth && (
         <p className="error">
-          These forecasts start in {monthLabel(months[0])}, because the records stop before then. The figures assume you are ordering at that time. Add newer records before placing a real order.
+          Some or all of these forecasts start as early as {monthLabel(starts)}, because the records stop before then. The figures assume you are ordering at that time. Add newer records before placing a real order.
         </p>
       )}
 

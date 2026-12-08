@@ -250,3 +250,55 @@ func TestBufferCoversPastShortfalls(t *testing.T) {
 		t.Fatalf("buffer = %v", got)
 	}
 }
+
+func TestRecordsCannotSpoilForecasts(t *testing.T) {
+	s, err := OpenStore(filepath.Join(t.TempDir(), "r.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.db.Close()
+	if _, err := s.SeedRecords("../data/prescriptions.csv"); err != nil {
+		t.Fatal(err)
+	}
+	rec := Record{Patient: "p", Medicine: "paracetamol", Disease: "Fever, high", Variety: "v", Packets: 5, Season: "Dry"}
+	for _, date := range []string{"9999-01-05", "2204-01-05", "1989-12-31", time.Now().AddDate(0, 0, 3).Format(time.DateOnly)} {
+		rec.Date = date
+		if rec.Validate() == nil {
+			t.Errorf("%s was accepted", date)
+		}
+	}
+	before, _ := s.Monthly("Paracetamol")
+	rec.Date = time.Now().Format(time.DateOnly)
+	if err := rec.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	saved, err := s.AddRecord(rec)
+	if err != nil || saved.Medicine != "Paracetamol" {
+		t.Fatalf("saved as %q, %v", saved.Medicine, err)
+	}
+	after, _ := s.Monthly("Paracetamol")
+	if len(after) != len(before) || after[len(after)-1] != before[len(before)-1] {
+		t.Errorf("one record after a long break changed the history: %d months, then %d", len(before), len(after))
+	}
+	// six months of new records take over from the old ones
+	for i := 5; i >= 1; i-- {
+		rec.Date = time.Now().AddDate(0, 0, -31*i).Format(time.DateOnly)
+		s.AddRecord(rec)
+	}
+	if got, _ := s.Monthly("Paracetamol"); len(got) < 6 || len(got) > 7 {
+		t.Errorf("new records not taken up: %d months", len(got))
+	}
+	meds, _ := s.Medicines()
+	for _, m := range meds {
+		if m.Name == "Paracetamol" && !slices.Equal(m.Diseases, []string{"Fever", "Fever, high"}) {
+			t.Errorf("diseases %q", m.Diseases)
+		}
+	}
+	// the only record of a medicine can be recapitalised
+	only := Record{Patient: "p", Medicine: "zinc", Disease: "d", Variety: "v", Packets: 1, Date: "2024-01-01", Season: "Dry"}
+	only, _ = s.AddRecord(only)
+	only.Medicine = "Zinc"
+	if err := s.UpdateRecord(&only); err != nil || only.Medicine != "Zinc" {
+		t.Errorf("recapitalise: %q, %v", only.Medicine, err)
+	}
+}

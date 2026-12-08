@@ -232,7 +232,7 @@ func (a *App) saveRecord(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	rec.ID = id
-	if err := a.store.UpdateRecord(rec); err != nil {
+	if err := a.store.UpdateRecord(&rec); err != nil {
 		notFoundOr500(w, err)
 		return
 	}

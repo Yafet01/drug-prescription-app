@@ -172,3 +172,10 @@ test("diseases are totalled per medicine when the file names them", () => {
   assert.equal(cols.disease, 2);
   assert.deepEqual(monthly(rows, cols, "ymd", true).diseases, { A: { Malaria: 7, Fever: 3 } });
 });
+
+test("dots between thousands, as written where commas mark decimals", () => {
+  const { data } = load("Date;Medicine;Quantity\n01.01.2024;A;1.200\n01.02.2024;A;12.345,5\n01.03.2024;A;950\n");
+  assert.deepEqual(data.series.A, [1200, 12345.5, 950]);
+  assert.deepEqual(load("Date;Medicine;Quantity\n2024-01-01;A;1.5\n2024-02-01;A;1.250\n").data.series.A, [1.5, 1.25]);
+  assert.deepEqual(load("Date,Medicine,Quantity\n2024-01-01,A,1.200\n2024-02-01,A,3\n").data.series.A, [1.2, 3]);
+});

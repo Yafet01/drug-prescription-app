@@ -46,6 +46,8 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
   });
   if (res.status === 204) return undefined as T;
   const data = await res.json().catch(() => ({}));
+  // a sign-in that ran out while the page was open: App shows the sign-in form again
+  if (res.status === 401 && path !== "/me" && path !== "/login") dispatchEvent(new Event("signed-out"));
   if (!res.ok) throw new ApiError(res.status, data.error ?? `Request failed (${res.status})`);
   return data as T;
 }

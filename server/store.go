@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"os"
 	"strconv"
-	"strings"
 	"time"
 
 	"golang.org/x/crypto/bcrypt"
@@ -69,8 +68,13 @@ func (r Record) Validate() error {
 	case r.Season != "Wet" && r.Season != "Dry":
 		return errors.New("season must be Wet or Dry")
 	}
-	if _, err := time.Parse(time.DateOnly, r.Date); err != nil {
+	d, err := time.Parse(time.DateOnly, r.Date)
+	if err != nil {
 		return errors.New("date must be YYYY-MM-DD")
+	}
+	// a day of slack: the server runs on UTC, and the person typing may already be on tomorrow
+	if d.Year() < 1990 || d.After(time.Now().Add(24*time.Hour)) {
+		return errors.New("date must be between 1990 and today")
 	}
 	return nil
 }
@@ -237,6 +241,7 @@ func (s *Store) Records(medicine string, limit, offset int) ([]Record, int, erro
 }
 
 func (s *Store) AddRecord(r Record) (Record, error) {
+	r.Medicine = s.spelling(r.Medicine, 0)
 	res, err := s.db.Exec(`INSERT INTO records (patient, medicine, disease, variety, packets, date, season) VALUES (?,?,?,?,?,?,?)`,
 		r.Patient, r.Medicine, r.Disease, r.Variety, r.Packets, r.Date, r.Season)
 	if err != nil {
@@ -246,7 +251,16 @@ func (s *Store) AddRecord(r Record) (Record, error) {
 	return r, nil
 }
 
-func (s *Store) UpdateRecord(r Record) error {
+// spelling returns the name as other records already write it, so capital letters do not split a medicine.
+// The record being edited is left out, so the only record of a medicine can still be recapitalised.
+func (s *Store) spelling(medicine string, editing int64) string {
+	known := medicine
+	s.db.QueryRow(`SELECT medicine FROM records WHERE medicine=? COLLATE NOCASE AND id!=? LIMIT 1`, medicine, editing).Scan(&known)
+	return known
+}
+
+func (s *Store) UpdateRecord(r *Record) error {
+	r.Medicine = s.spelling(r.Medicine, r.ID)
 	return affected(s.db.Exec(`UPDATE records SET patient=?, medicine=?, disease=?, variety=?, packets=?, date=?, season=? WHERE id=?`,
 		r.Patient, r.Medicine, r.Disease, r.Variety, r.Packets, r.Date, r.Season, r.ID))
 }
@@ -265,76 +279,77 @@ type Medicine struct {
 }
 
 func (s *Store) Medicines() ([]Medicine, error) {
-	rows, err := s.db.Query(`SELECT medicine, group_concat(DISTINCT disease), sum(packets), count(*) FROM records GROUP BY medicine ORDER BY medicine`)
+	// most used disease first: the record form fills that one in
+	rows, err := s.db.Query(`SELECT medicine, disease, sum(packets), count(*) FROM records GROUP BY 1, 2 ORDER BY 1, 3 DESC, 2`)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 	out := []Medicine{}
 	for rows.Next() {
-		var m Medicine
-		var diseases string
-		if err := rows.Scan(&m.Name, &diseases, &m.Packets, &m.Records); err != nil {
+		var name, disease string
+		var packets, records int
+		if err := rows.Scan(&name, &disease, &packets, &records); err != nil {
 			return nil, err
 		}
-		m.Diseases = strings.Split(diseases, ",")
-		m.DiseasePackets = map[string]int{}
-		out = append(out, m)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	split, err := s.db.Query(`SELECT medicine, disease, sum(packets) FROM records GROUP BY 1, 2`)
-	if err != nil {
-		return nil, err
-	}
-	defer split.Close()
-	index := map[string]int{}
-	for i, m := range out {
-		index[m.Name] = i
-	}
-	for split.Next() {
-		var med, disease string
-		var n int
-		if err := split.Scan(&med, &disease, &n); err != nil {
-			return nil, err
+		if len(out) == 0 || out[len(out)-1].Name != name {
+			out = append(out, Medicine{Name: name, DiseasePackets: map[string]int{}})
 		}
-		out[index[med]].DiseasePackets[disease] = n
+		m := &out[len(out)-1]
+		m.Diseases = append(m.Diseases, disease)
+		m.DiseasePackets[disease] = packets
+		m.Packets += packets
+		m.Records += records
 	}
-	return out, split.Err()
+	return out, rows.Err()
 }
 
-// Monthly returns packets per calendar month for one medicine, from its first
-// to its last recorded month, with months that have no records as 0.
-// shortcut: a long gap (sample data ends Apr 2024, a record added today) becomes
-// many zero months and drags the forecast down; cap or impute gaps once real data flows in.
+// Monthly returns packets per calendar month for one medicine, with months that have no records as 0.
+// More than a year with nothing at all splits the history: the newest part is used once it spans
+// 6 months, and until then the part with the most records, so one stray entry cannot zero a forecast.
 func (s *Store) Monthly(medicine string) ([]Point, error) {
-	rows, err := s.db.Query(`SELECT substr(date, 1, 7), sum(packets) FROM records WHERE medicine=? GROUP BY 1 ORDER BY 1`, medicine)
+	rows, err := s.db.Query(`SELECT substr(date, 1, 7), sum(packets), count(*) FROM records WHERE medicine=? GROUP BY 1 ORDER BY 1`, medicine)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
+	type stretch struct {
+		first, last time.Time
+		records     int
+	}
 	byMonth := map[string]float64{}
-	var first, last string
+	var parts []stretch
 	for rows.Next() {
 		var m string
 		var p float64
-		if err := rows.Scan(&m, &p); err != nil {
+		var n int
+		if err := rows.Scan(&m, &p, &n); err != nil {
+			return nil, err
+		}
+		t, err := time.Parse("2006-01", m)
+		if err != nil {
 			return nil, err
 		}
 		byMonth[m] = p
-		if first == "" {
-			first = m
+		if len(parts) == 0 || t.After(parts[len(parts)-1].last.AddDate(0, 13, 0)) {
+			parts = append(parts, stretch{first: t, last: t})
 		}
-		last = m
+		parts[len(parts)-1].last = t
+		parts[len(parts)-1].records += n
 	}
-	if err := rows.Err(); err != nil || first == "" {
+	if err := rows.Err(); err != nil || len(parts) == 0 {
 		return nil, err
 	}
+	use := parts[len(parts)-1]
+	if use.last.Before(use.first.AddDate(0, 5, 0)) {
+		for _, p := range parts {
+			if p.records > use.records {
+				use = p
+			}
+		}
+	}
 	out := []Point{}
-	start, _ := time.Parse("2006-01", first)
-	end, _ := time.Parse("2006-01", last)
-	for t := start; !t.After(end); t = t.AddDate(0, 1, 0) {
+	for t := use.first; !t.After(use.last); t = t.AddDate(0, 1, 0) {
 		k := t.Format("2006-01")
 		out = append(out, Point{Month: k, Packets: byMonth[k]})
 	}

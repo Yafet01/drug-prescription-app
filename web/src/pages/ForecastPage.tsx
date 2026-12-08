@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { changeWarning, fmt, monthLabel, MONTHS, type Forecast, type Medicine, type ModelInfo } from "../api";
+import { changeWarning, downloadCsv, fmt, monthLabel, MONTHS, type Forecast, type Medicine, type ModelInfo } from "../api";
 import { DemandChart } from "../components/DemandChart";
 import type { Source } from "../source";
 import type { Choice, Result } from "../yourData";
@@ -24,10 +24,13 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
   useEffect(() => {
     if (!selected) return;
     setError("");
-    source.forecast(selected, months).then(setData, (e) => {
+    let stale = false; // a reply for a medicine no longer selected must not be shown
+    source.forecast(selected, months).then((d) => !stale && setData(d), (e) => {
+      if (stale) return;
       setData(null);
       setError(e.message);
     });
+    return () => { stale = true; };
   }, [selected, months, source]);
 
   const most = Math.max(1, ...meds.map((m) => m.packets));
@@ -44,11 +47,10 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
 
   const download = () => {
     if (!data) return;
-    const rows = [["month", ...(seasons ? ["season"] : []), `forecast_${unit}`], ...data.forecast.map((p) => [p.month, ...(seasons ? [p.wet ? "Wet" : "Dry"] : []), String(p.packets)])];
-    const url = URL.createObjectURL(new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: `${data.medicine.toLowerCase().replace(/[^\w-]+/g, "-")}-forecast.csv` });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000); // revoking at once can cancel the download in some browsers
+    downloadCsv(`${data.medicine.toLowerCase().replace(/[^\w-]+/g, "-")}-forecast.csv`, [
+      ["month", ...(seasons ? ["season"] : []), `forecast_${unit}`],
+      ...data.forecast.map((p) => [p.month, ...(seasons ? [p.wet ? "Wet" : "Dry"] : []), p.packets]),
+    ]);
   };
 
   return (

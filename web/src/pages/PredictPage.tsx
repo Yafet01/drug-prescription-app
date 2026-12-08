@@ -31,7 +31,10 @@ export function PredictPage({ model, source, result: analysis }: { model: ModelI
     }, (e) => setError(e.message));
   }, []);
   useEffect(() => {
-    if (medicine) api.forecast(medicine, 1).then((f) => setHistory(f.history), () => setHistory([]));
+    if (!medicine) return;
+    let stale = false; // never fill the boxes from a medicine no longer selected
+    api.forecast(medicine, 1).then((f) => !stale && setHistory(f.history), () => !stale && setHistory([]));
+    return () => { stale = true; };
   }, [medicine]);
   // prefill from the latest recorded year of the chosen month
   useEffect(() => {

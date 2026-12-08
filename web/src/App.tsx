@@ -40,9 +40,14 @@ export function App() {
   useEffect(() => {
     const onHash = () => setRoute(current());
     addEventListener("hashchange", onHash);
+    const onSignedOut = () => setUser(null);
+    addEventListener("signed-out", onSignedOut);
     api.me().then(setUser, () => setUser(null)).finally(() => setChecked(true));
     api.model().then(setModel, () => {});
-    return () => removeEventListener("hashchange", onHash);
+    return () => {
+      removeEventListener("hashchange", onHash);
+      removeEventListener("signed-out", onSignedOut);
+    };
   }, []);
 
   useEffect(() => {

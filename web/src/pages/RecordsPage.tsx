@@ -25,10 +25,9 @@ export function RecordsPage({ wetMonths }: { wetMonths: number[] }) {
     }, (e) => setError(e.message));
   }, [filter, page]);
 
+  const loadMeds = useCallback(() => void api.medicines().then(setMeds, () => {}), []);
   useEffect(load, [load]);
-  useEffect(() => {
-    api.medicines().then(setMeds, () => {});
-  }, []);
+  useEffect(loadMeds, [loadMeds]);
 
   const seasonFor = (date: string): Rec["season"] => (wetMonths.includes(Number(date.slice(5, 7))) ? "Wet" : "Dry");
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) =>
@@ -50,6 +49,7 @@ export function RecordsPage({ wetMonths }: { wetMonths: number[] }) {
       setNotice(draft.id ? "Record updated" : "Record added");
       setDraft(null);
       load();
+      loadMeds();
     } catch (err) {
       setError((err as Error).message);
     }
@@ -62,6 +62,7 @@ export function RecordsPage({ wetMonths }: { wetMonths: number[] }) {
       await api.deleteRecord(r.id);
       setNotice("Record deleted");
       load();
+      loadMeds();
     } catch (err) {
       setError((err as Error).message);
     }
@@ -74,7 +75,7 @@ export function RecordsPage({ wetMonths }: { wetMonths: number[] }) {
       <header className="page-head">
         <div>
           <h1>Dispensing records</h1>
-          <p className="sub">{total.toLocaleString()} records{filter ? ` for ${filter}` : ""} · new records feed the next forecast</p>
+          <p className="sub">{total.toLocaleString()} records{filter ? ` for ${filter}` : ""} · new records feed the next forecast (after a break of over a year, once they span six months)</p>
         </div>
         <div className="actions">
           <select
@@ -111,7 +112,7 @@ export function RecordsPage({ wetMonths }: { wetMonths: number[] }) {
           <label>Disease<input required value={draft.disease} onChange={(e) => set("disease", e.target.value)} /></label>
           <label>Variety<input required value={draft.variety} onChange={(e) => set("variety", e.target.value)} /></label>
           <label>Packets<input required type="number" min={1} max={1000} value={draft.packets} onChange={(e) => set("packets", Number(e.target.value))} /></label>
-          <label>Date<input required type="date" value={draft.date} onChange={(e) => set("date", e.target.value)} /></label>
+          <label>Date<input required type="date" min="1990-01-01" max={today()} value={draft.date} onChange={(e) => set("date", e.target.value)} /></label>
           <label>
             Season
             <select value={draft.season} onChange={(e) => set("season", e.target.value as Rec["season"])}>
