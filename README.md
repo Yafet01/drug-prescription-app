@@ -84,7 +84,7 @@ Each time, six months were hidden, forecast from the months before and compared 
 | A pharmacy in Serbia, 8 drug groups | 18.2% | 24.0% | 29.1% |
 | Six English doctors' practices, 874 regularly used medicines | 21.6% | 25.1% | 22.1% |
 
-The page's rules were improved using the first row and the Connecticut and Serbian ones, so the second and third rows are fairer checks. On Schedule II it is no better than repeating last month, and on single practices only slightly better than a 3-month average by this middle-medicine measure. National totals are much steadier than one clinic's records, so expect a single clinic to be nearer the last row. No open monthly records from an African facility were found to test on.
+The page's rules were chosen by comparing results on all of these files, so treat the table as optimistic. The one untouched check is the six practices described below. On Schedule II it is no better than repeating last month, and on single practices only slightly better than a 3-month average by this middle-medicine measure. National totals are much steadier than one clinic's records, so expect a single clinic to be nearer the last row. No open monthly records from an African facility were found to test on.
 
 ### Single clinics
 
@@ -94,7 +94,7 @@ Even a forecast that knew each medicine's true level for the next six months in 
 
 ### Working days
 
-Months do not have the same number of working days, and in several of these files the totals follow them. The page checks whether dividing by the days in each month (Monday to Friday, with or without Saturday, or all week) makes the file's total clearly steadier, and if so forecasts per day. Public holidays are not allowed for. On the 57 further English medicines, with the two "middle value" rules added at the same time, the mean miss fell from 3.2% to 2.1%.
+Months do not have the same number of working days, and in several of these files the totals follow them. The page checks whether dividing by the days in each month (Monday to Friday, with or without Saturday, or all week) makes the file's total clearly steadier, and if so forecasts per day. Public holidays are not allowed for. On the 57 further English medicines, one of the files used to choose this, the mean miss fell from 3.2% to 2.1% (with the two "middle value" rules added at the same time).
 
 These files also led to a search box on Forecast and Order, Order leaving out medicines nobody is expected to ask for, and a warning when medicine names change partway through a file.
 

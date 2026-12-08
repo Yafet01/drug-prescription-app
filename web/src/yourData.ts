@@ -65,7 +65,9 @@ function compact(v: string): string | null {
 /** Only under a heading that says it holds dates, so quantities are never mistaken for them. */
 function plainDates(rows: string[][]): string[][] {
   const columns = (rows[0] ?? []).map((h, i) => {
-    if (!DATE_HEADING.test(bare(h))) return false;
+    const head = bare(h);
+    // "monthly consumption" holds quantities, however its heading starts
+    if (!DATE_HEADING.test(head) || (QUANTITY.some((re) => re.test(head)) && !/date|period|fecha|tarehe/.test(head))) return false;
     const v = rows.slice(1, 201).map((r) => (r[i] ?? "").trim()).filter(Boolean);
     return v.length > 0 && v.filter((x) => compact(x)).length >= 0.8 * v.length;
   });
@@ -83,15 +85,20 @@ function unpivot(rows: string[][]): string[][] {
   const order: DateOrder = monthsIn("mdy") > monthsIn("dmy") ? "mdy" : "dmy";
   const others = heads.map((_, i) => i).filter((i) => !dated.includes(i));
   const words = others.filter((i) => rows.slice(1, 51).some((r) => (r[i] ?? "").trim() && !Number.isFinite(Number(cleanNumber(r[i])))));
-  const name = words.find((i) => MEDICINE.some((re) => re.test(bare(heads[i])))) ?? words[0];
+  const named = (i: number) => !FACILITY.test(bare(heads[i])) && !IDENTIFIER.test(bare(heads[i]));
+  const name = words.find((i) => named(i) && MEDICINE.some((re) => re.test(bare(heads[i])))) ?? words.find(named);
   if (name === undefined) return rows;
   const kept = words.filter((i) => i !== name);
-  const long = [["Date", "Medicine", ...kept.map((i) => rows[0][i]), "Quantity"]];
+  // weeks across the top must still be shared between months: week codes are kept as written
+  const first = dated.map((i) => parseDate(heads[i], order)!).map(([y, m, d]) => Date.UTC(y, m - 1, d));
+  const weekly = first.slice(1).every((t, k) => t - first[k] === 7 * 864e5);
+  const long = [[weekly ? "Week commencing" : "Date", "Medicine", ...kept.map((i) => rows[0][i]), "Quantity"]];
   for (const r of rows.slice(1)) {
     if (/^(grand |sub ?)?total/i.test((r[name] ?? "").trim())) continue;
     for (const i of dated) {
       const date = parseDate(heads[i], order);
-      if (date && (r[i] ?? "").trim()) long.push([isoDay(Date.UTC(date[0], date[1] - 1, date[2])), r[name] ?? "", ...kept.map((k) => r[k] ?? ""), r[i]]);
+      const written = date && (weekCode(heads[i]) === null ? isoDay(Date.UTC(date[0], date[1] - 1, date[2])) : heads[i]);
+      if (written && (r[i] ?? "").trim()) long.push([written, r[name] ?? "", ...kept.map((k) => r[k] ?? ""), r[i]]);
     }
   }
   return long;
@@ -125,13 +132,15 @@ function withDate(rows: string[][]): string[][] {
 }
 
 // headings in English, French, Spanish, Portuguese and Swahili, accents removed
-const MEDICINE = [/^(medicine|drug|medication)( name)?$/, /medicine|drug|medication|product|item|data ?element|medicament|medicamento|produit|producto|dawa/];
+const MEDICINE = [/^(medicine|drug|medication)( name)?$/, /medicine|drug|medication|product|item|data ?element|medicament|medicamento|produit|producto|dawa/, /^data( name)?$/];
+const FACILITY = /facility|health unit|org(anisation|anization)? ?unit|orgunit|clinic|\bsite\b|hospital|branch|practice|district|etablissement|establecimiento|kituo/;
+const IDENTIFIER = /(id|uid|code)$/; // "dataelementid" beside "dataelementname"
 const DATE = [/^date$/, /date|dispensed on|month|period|week|fecha|periodo|mois|semaine|semana|tarehe|mwezi|^data$/];
 // what went out to patients comes first; "quantity received" or a balance must never be read as demand
-const QUANTITY = [/issued|consum|dispensed|sold|dispense|vendu|distribue|entregado|zilizotolewa/, /quantity|qty|quantite|cantidad|quantidade|idadi|kiasi/, /packets|packs|units|boxes|count|\bitems\b|^value$|valeur|valor/, /amount|used/];
-const NOT_DEMAND = /receiv|balance|on hand|opening|closing|stock|order|price|cost|strength|\bage\b|day|recu|solde|recib/;
+const QUANTITY = [/issued|consum|dispensed|sold|dispense|vendu|distribue|entregado|zilizotolewa/, /quantity|qty|quantite|cantidad|quantidade|idadi|kiasi/, /packets|packs|units|boxes|count|\bitems\b|^value$|^total$|valeur|valor/, /amount|used/];
+const NOT_DEMAND = /receiv|balance|on hand|opening|closing|stock|order|price|cost|strength|\bage\b|day|recu|solde|recib|average|\bavg\b|\bamc\b|loss|adjust|expir/;
 
-function byName(header: string[], isNumber: (i: number) => boolean) {
+function byName(header: string[], isNumber: (i: number) => boolean, isDate: (i: number) => boolean) {
   const taken: number[] = []; // "Dispensed Date" must not also be read as the quantity dispensed
   const heads = header.map(bare);
   const find = (names: RegExp[], ok: (h: string, i: number) => boolean = () => true) => {
@@ -142,8 +151,8 @@ function byName(header: string[], isNumber: (i: number) => boolean) {
     return -1;
   };
   return {
-    date: find(DATE),
-    medicine: find(MEDICINE, (_, i) => !isNumber(i)), // "gi_drugs" holding counts is not a name column
+    date: find(DATE, (_, i) => isDate(i)), // DHIS2 calls its item column "Data", Portuguese for date
+    medicine: find(MEDICINE, (h, i) => !isNumber(i) && !IDENTIFIER.test(h)), // "gi_drugs" holding counts is not a name column
     quantity: find(QUANTITY, (h, i) => !NOT_DEMAND.test(h) && isNumber(i)),
     disease: find([/^(disease|diagnosis|condition|indication)$/]),
   };
@@ -164,11 +173,10 @@ export function guessColumns(rows: string[][]): Columns {
   };
   const isDate = (i: number) => share(i, (v) => !!(parseDate(v, "dmy") || parseDate(v, "mdy"))) >= 0.8;
   const isNumber = (i: number) => share(i, (v) => Number.isFinite(Number(cleanNumber(v)))) >= 0.8;
-  let { date, medicine, quantity, disease } = byName(header, isNumber);
-  if (date < 0 || !isDate(date)) {
-    const found = header.findIndex((_, i) => isDate(i));
-    if (found >= 0) date = found;
-  }
+  let { date, medicine, quantity, disease } = byName(header, isNumber, isDate);
+  if (date < 0) date = header.findIndex((_, i) => isDate(i));
+  // no column holds readable dates: keep the likely one, so the page can say what is wrong with it
+  if (date < 0) date = header.findIndex((h, i) => i !== medicine && i !== quantity && DATE.some((re) => re.test(bare(h))));
   const numbers = header.map((_, i) => i).filter((i) => i !== date && isNumber(i) && !NOT_A_MEDICINE.test(header[i].trim()));
   if (medicine < 0 && numbers.length >= 2) return { date, medicine: -1, quantity: -1, wide: numbers };
   if (quantity < 0 && numbers.length === 1 && !NOT_DEMAND.test(bare(header[numbers[0]]))) quantity = numbers[0];
@@ -213,7 +221,7 @@ export function parseDate(text: string, order: DateOrder): [number, number, numb
     return [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()];
   }
   // "5 de enero de 2024" and "1er mars 2024" are dates too
-  const p = text.trim().split(/[ T](?=\d{1,2}:)/)[0].replace(/\bde[l]? |(?<=\b1)er\b/g, "").split(/[-/. ]+/);
+  const p = text.trim().split(/[ T](?=\d{1,2}:)/)[0].replace(/\bde[l]? /g, "").replace(/\b1er\b/g, "1").split(/[-/. ]+/);
   const named = monthNamed;
   // a month on its own: 2024-03, 03/2024, Mar 2024, Mar-24. Not 03/24, which could be a day and a month
   if (p.length === 2) {
@@ -619,7 +627,7 @@ function changed(q: number[], dates: string[], tests: Tests): Change {
 }
 
 /**
- * Every medicine on its own. `from` (YYYY-MM, the current month) is where the forecast starts when the
+ * Each medicine is fitted on its own; only the calendar is chosen from the file as a whole. `from` (YYYY-MM, the current month) is where the forecast starts when the
  * records stop before it: the same method is run forward across the months between.
  */
 export function analyse(data: Pick<Monthly, "months" | "series">, from?: string): Result | null {
@@ -677,7 +685,7 @@ export function renamed(months: string[], series: Record<string, number[]>) {
 /** A column naming several facilities, when the file has one, so one can be forecast on its own. */
 export function facilities(rows: string[][], cols: Columns): { column: number; names: string[] } | null {
   const column = rows[0].findIndex((h, i) => i !== cols.date && i !== cols.medicine && i !== cols.quantity && !cols.wide.includes(i)
-    && /facility|health unit|org(anisation|anization)? ?unit|orgunit|clinic|\bsite\b|hospital|branch|practice|district|etablissement|establecimiento|kituo/.test(bare(h)));
+    && FACILITY.test(bare(h)) && !IDENTIFIER.test(bare(h)));
   if (column < 0) return null;
   const names = [...new Set(rows.slice(1).map((r) => (r[column] ?? "").trim()).filter(Boolean))].sort();
   return names.length > 1 && names.length <= 500 ? { column, names } : null;

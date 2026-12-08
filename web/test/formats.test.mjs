@@ -119,3 +119,30 @@ test("an Excel workbook: shared text, date cells, gaps", async () => {
   });
   exact(tidy(await readXlsx(book)), "workbook");
 });
+
+test("weeks across the top are shared between months too", () => {
+  const codes = Array.from({ length: 52 }, (_, w) => `2024W${w + 1}`);
+  const across = read(parseCsv([`Medicine,${codes.join(",")}`, `Amox,${codes.map(() => 49).join(",")}`].join("\n"))).data;
+  assert.ok(Math.abs(across.series.Amox[0] - 31 * 7) < 1e-6);
+  assert.ok(Math.abs(across.series.Amox[1] - 29 * 7) < 1e-6);
+  const days = codes.map((_, w) => new Date(Date.UTC(2024, 0, 1) + w * 7 * 864e5).toISOString().slice(0, 10));
+  const byDate = read(parseCsv([`Medicine,${days.join(",")}`, `Amox,${days.map(() => 49).join(",")}`].join("\n"))).data;
+  assert.deepEqual(byDate.series.Amox.map(Math.round), across.series.Amox.map(Math.round));
+});
+
+test("DHIS2-style exports", () => {
+  // raw: one value per data element, period and organisation unit
+  exact(parseCsv(long("Data,Period,Organisation unit,Category option combo,Value", (y, m, n, q) => [n, `${y}${p(m)}`, "North HC", "default", q])), "raw");
+  const named = long("dataelementid,dataelementname,periodid,periodname,orgunitid,orgunitname,total", (y, m, n, q) => [`uid${n}`, n, `${y}${p(m)}`, "x", "ab12", "North HC", q]);
+  exact(parseCsv(named), "with ids and names");
+  const pivot = [`Organisation unit,Data,${months.map(([y, m]) => `${y}${p(m)}`).join(",")}`,
+    `North HC,Amox,${months.map((_, i) => 10 + i).join(",")}`, `North HC,Zinc,${months.map((_, i) => 100 + i).join(",")}`].join("\n");
+  exact(parseCsv(pivot), "pivot");
+});
+
+test("averages and monthly figures are not mistaken for dates or demand", () => {
+  exact(parseCsv(long("Month,Medicine,Average monthly consumption,Quantity issued", (y, m, n, q) => [`${y}-${p(m)}`, n, 999, q])), "AMC first");
+  const rows = parseCsv(long("Date,Medicine,Monthly consumption", (y, m, n, q) => [`${y}-${p(m)}-05`, n, q + 40000]));
+  assert.equal(guessColumns(rows).quantity, 2);
+  assert.equal(rows[1][2], "40010");
+});

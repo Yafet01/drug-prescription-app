@@ -17,7 +17,13 @@ function unzip(bytes: Uint8Array) {
       const from = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
       const data = new Uint8Array(bytes.subarray(from, from + size));
       if (method === 0) return new TextDecoder().decode(data);
-      return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+      let inflate: DecompressionStream;
+      try {
+        inflate = new DecompressionStream("deflate-raw");
+      } catch {
+        throw new Error("This browser is too old to open Excel files. Save the file as CSV and choose that.");
+      }
+      return new Response(new Blob([data]).stream().pipeThrough(inflate)).text();
     });
     at += 46 + nameLength + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
   }
