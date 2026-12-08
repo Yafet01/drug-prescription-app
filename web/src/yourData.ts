@@ -411,7 +411,7 @@ function fit(q: number[], dates: string[], end: number, tests: Tests): Omit<Choi
   const ranked = [...usable].sort((a, b) => error[a] - error[b]);
   const scores = ranked.map((i) => ({ name: METHODS[i].name, error: error[i] / count }));
   const typical = mean(q.slice(first, end));
-  const noisy = scores[0].error > NOISY * typical;
+  const noisy = end >= 24 && scores[0].error > NOISY * typical; // under two years, the tests are too few to say
   const used = ranked.slice(0, noisy ? BLEND : 1);
   const parts = used.map((i) => METHODS[i].name);
   // test the forecast that will actually be shown, for its typical miss and its margin
