@@ -4,7 +4,7 @@
 
 export type DateOrder = "ymd" | "dmy" | "mdy";
 /** `wide` lists the medicine columns of a file laid out one column per medicine; empty for one row per medicine and date. */
-export type Columns = { date: number; medicine: number; quantity: number; wide: number[] };
+export type Columns = { date: number; medicine: number; quantity: number; wide: number[]; disease?: number };
 
 /** Text of a CSV as saved by Excel and others: UTF-8, UTF-16 ("Unicode text") or the older Windows encoding. */
 export function decode(bytes: Uint8Array): string {
@@ -68,6 +68,7 @@ function byName(header: string[]) {
     date: find(/^date$/i, /date|dispensed on|month|period/i),
     medicine: find(/^(medicine|drug|medication)( name)?$/i, /medicine|drug|medication|product|item/i),
     quantity: find(/quantity|qty/i, /packets|packs|units|boxes|count|\bitems\b/i, /amount|dispensed|sold/i),
+    disease: find(/^(disease|diagnosis|condition|indication)$/i),
   };
 }
 
@@ -84,7 +85,7 @@ export function guessColumns(rows: string[][]): Columns {
   };
   const isDate = (i: number) => share(i, (v) => !!(parseDate(v, "dmy") || parseDate(v, "mdy"))) >= 0.8;
   const isNumber = (i: number) => share(i, (v) => Number.isFinite(Number(cleanNumber(v)))) >= 0.8;
-  let { date, medicine, quantity } = byName(header);
+  let { date, medicine, quantity, disease } = byName(header);
   if (date < 0 || !isDate(date)) {
     const found = header.findIndex((_, i) => isDate(i));
     if (found >= 0) date = found;
@@ -94,7 +95,7 @@ export function guessColumns(rows: string[][]): Columns {
   const numbers = header.map((_, i) => i).filter((i) => i !== date && isNumber(i) && !NOT_A_MEDICINE.test(header[i].trim()));
   if (medicine < 0 && numbers.length >= 2) return { date, medicine: -1, quantity: -1, wide: numbers };
   if (quantity < 0 && numbers.length === 1) quantity = numbers[0];
-  return { date, medicine, quantity, wide: [] };
+  return { date, medicine, quantity, wide: [], ...(disease >= 0 && { disease }) };
 }
 
 const MONTH_NAMES = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -143,6 +144,7 @@ export type Monthly = {
   skipped: number[]; // file row numbers that could not be read
   partial: string | null; // last month, when its records stop well before it ends
   stray: { rows: number; months: string[] }; // dates more than a year away from the rest, almost always typos
+  diseases: Record<string, Record<string, number>>; // medicine -> disease -> total quantity, when the file names diseases
 };
 
 const ym = (n: number) => `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart(2, "0")}`;
@@ -153,6 +155,7 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
   const names = new Map<string, string>(); // lower case -> first spelling seen
   const skipped: number[] = [];
   const days = new Set<number>();
+  const ill: { key: string; disease: string; at: number; qty: number }[] = [];
   const found = new Map<number, { rows: number; lastDay: number }>(); // per month in the file
   rows.slice(1).forEach((r, i) => {
     const date = parseDate(r[cols.date] ?? "", order);
@@ -173,6 +176,8 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
       const per = totals.get(key) ?? new Map<number, number>();
       totals.set(key, per.set(at, (per.get(at) ?? 0) + qty));
       days.add(d);
+      const disease = cols.wide.length ? "" : (r[cols.disease ?? -1] ?? "").trim();
+      if (disease) ill.push({ key, disease, at, qty });
       const seen = found.get(at) ?? { rows: 0, lastDay: 0 };
       found.set(at, { rows: seen.rows + 1, lastDay: Math.max(seen.lastDay, d) });
     }
@@ -199,7 +204,14 @@ export function monthly(rows: string[][], cols: Columns, order: DateOrder, dropP
     if (![...per.keys()].some((at) => at >= first && at <= last)) continue; // only in stray rows
     series[names.get(key)!] = Array.from({ length }, (_, i) => per.get(first + i) ?? 0);
   }
-  return { months: Array.from({ length }, (_, i) => ym(first + i)), series, skipped, partial, stray: { rows: size(strays), months: strays.map(ym) } };
+  const diseases: Monthly["diseases"] = {};
+  for (const { key, disease, at, qty } of ill) {
+    const name = names.get(key)!;
+    if (at < first || at > end || !series[name]) continue;
+    const per = (diseases[name] ??= {});
+    per[disease] = (per[disease] ?? 0) + qty;
+  }
+  return { months: Array.from({ length }, (_, i) => ym(first + i)), series, skipped, partial, stray: { rows: size(strays), months: strays.map(ym) }, diseases };
 }
 
 const SHRINK = 2; // pulls a month's factor toward 1, so one odd year does not decide it

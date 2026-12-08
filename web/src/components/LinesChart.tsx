@@ -8,7 +8,7 @@ const H = 320;
 const PAD = { top: 16, right: 112, bottom: 32, left: 40 };
 
 /** Several medicines on one time axis. Forecast months are dashed; each line is labelled at its end. */
-export function LinesChart({ series, label }: { series: Series[]; label: string }) {
+export function LinesChart({ series, label, yearless = false }: { series: Series[]; label: string; yearless?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
@@ -73,7 +73,7 @@ export function LinesChart({ series, label }: { series: Series[]; label: string 
         {months.map((m, i) =>
           i % labelEvery === 0 ? (
             <text key={m} className="axis" x={x(m)} y={H - 10} textAnchor="middle">
-              {i < labelEvery || Number(m.slice(5, 7)) <= labelEvery ? `${shortMonth(m)} ${m.slice(2, 4)}` : shortMonth(m)}
+              {!yearless && (i < labelEvery || Number(m.slice(5, 7)) <= labelEvery) ? `${shortMonth(m)} ${m.slice(2, 4)}` : shortMonth(m)}
             </text>
           ) : null,
         )}
@@ -103,7 +103,7 @@ export function LinesChart({ series, label }: { series: Series[]; label: string 
       </svg>
       {hm && hover !== null && (
         <div className="tooltip wide" style={{ left: Math.min(x(hm) + 12, width - 220), top: PAD.top }}>
-          <div className="tt-month">{monthLabel(hm)}{rows[0]?.p?.forecast ? " · forecast" : ""}</div>
+          <div className="tt-month">{yearless ? shortMonth(hm) : monthLabel(hm)}{rows[0]?.p?.forecast ? " · forecast" : ""}</div>
           {rows.map(({ s, p }) => (
             <div key={s.name} className="tt-row">
               <i style={{ background: s.color }} />

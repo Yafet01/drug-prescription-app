@@ -12,8 +12,8 @@ export type Source = {
 
 export const sampleSource: Source = { own: false, unit: "packets", medicines: api.medicines, forecast: api.forecast };
 
-/** Monthly totals only: no rows, patient names or other columns are kept. */
-export type OwnFile = { file: string; months: string[]; series: Record<string, number[]> };
+/** Totals only (per month, and per disease): no rows, patient names or other columns are kept. */
+export type OwnFile = { file: string; months: string[]; series: Record<string, number[]>; diseases?: Record<string, Record<string, number>> };
 
 const KEY = "medicine-demand:own-file";
 /** Where the Order page keeps what was typed: one entry for the sample, one for the visitor's file. */
@@ -42,7 +42,7 @@ export function saveOwn(own: OwnFile | null) {
 export function ownSource(own: OwnFile, result: Result): Source {
   const total = (q: number[]) => q.reduce((a, b) => a + b, 0);
   const medicines = Object.entries(own.series)
-    .map(([name, q]) => ({ name, diseases: [], packets: Math.round(total(q)), records: 0, disease_packets: {} }))
+    .map(([name, q]) => ({ name, diseases: Object.keys(own.diseases?.[name] ?? {}), packets: Math.round(total(q)), records: 0, disease_packets: own.diseases?.[name] ?? {} }))
     .sort((a, b) => b.packets - a.packets);
   return {
     own: true,

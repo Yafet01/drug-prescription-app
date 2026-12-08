@@ -165,3 +165,10 @@ test("medicines with opposite seasons keep their own", () => {
   assert.deepEqual(busy("Antihistamine"), [6, 7]);
   assert.deepEqual(busy("Antibiotic"), [1, 12]);
 });
+
+test("diseases are totalled per medicine when the file names them", () => {
+  const rows = parseCsv("Date,Medicine,Disease,Quantity\n2024-01-01,A,Malaria,5\n2024-02-01,a,Fever,3\n2024-03-01,A,Malaria,2\n2024-03-01,B,,4\n");
+  const cols = guessColumns(rows);
+  assert.equal(cols.disease, 2);
+  assert.deepEqual(monthly(rows, cols, "ymd", true).diseases, { A: { Malaria: 7, Fever: 3 } });
+});

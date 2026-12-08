@@ -49,7 +49,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
   const usable = !!data && data.months.length >= MIN_MONTHS && Object.keys(data.series).length > 0;
 
   useEffect(() => {
-    if (usable) onLoad({ file: fileName, months: data!.months, series: data!.series });
+    if (usable) onLoad({ file: fileName, months: data!.months, series: data!.series, diseases: data!.diseases });
   }, [data]);
 
   const shown = own && result && (!rows || usable);

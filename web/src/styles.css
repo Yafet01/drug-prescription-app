@@ -217,6 +217,7 @@ td.rough { color: var(--danger); }
 .chip[aria-pressed="true"] { color: var(--text); border-color: rgba(28, 27, 24, 0.28); font-weight: 500; }
 .chip:disabled { opacity: 0.45; cursor: default; }
 .picker-hint { margin: 0 0 0 4px; }
+.picker-search { width: 220px; }
 .dot-label { display: inline-flex; align-items: center; gap: 8px; }
 .dot-label i { width: 8px; height: 8px; border-radius: 4px; flex: none; }
 

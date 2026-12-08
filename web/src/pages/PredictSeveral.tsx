@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { fmt, monthLabel, SERIES, type Forecast, type Medicine, type ModelInfo } from "../api";
+import { downloadCsv, fmt, monthLabel, SERIES, type Forecast, type Medicine, type ModelInfo } from "../api";
 import { LinesChart } from "../components/LinesChart";
 import { MedicinePicker, type Picked } from "../components/MedicinePicker";
 import type { Source } from "../source";
 import type { Result } from "../yourData";
+import { ExplorePage } from "./ExplorePage";
 
 /** Plan stock for several medicines at once: the forecast for one month, split by disease, and the months around it. */
 export function PredictSeveral({ model, source, result }: { model: ModelInfo | null; source: Source; result: Result | null }) {
@@ -32,8 +33,8 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
     : [];
   const chosen = months.includes(month) ? month : months[0] ?? "";
 
-  const rows = ready.flatMap(({ name, slot }) => {
-    const packets = forecasts[name].forecast.find((f) => f.month === chosen)?.packets ?? 0;
+  const rowsFor = (month: string) => ready.flatMap(({ name, slot }) => {
+    const packets = forecasts[name].forecast.find((f) => f.month === month)?.packets ?? 0;
     const split = meds.find((m) => m.name === name)?.disease_packets ?? {};
     const total = Object.values(split).reduce((a, b) => a + b, 0) || 1;
     if (!Object.keys(split).length) return [{ name, slot, disease: "", packets, first: true, share: 1 }]; // a file with no diseases
@@ -41,7 +42,13 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
       .sort((a, b) => b[1] - a[1])
       .map(([disease, n], i) => ({ name, slot, disease, packets: (packets * n) / total, first: i === 0, share: n / total }));
   });
+  const rows = rowsFor(chosen);
+  const diseases = rows.some((r) => r.disease);
   const sum = rows.reduce((a, r) => a + r.packets, 0);
+
+  const download = () =>
+    downloadCsv("predictions.csv", [["month", "medicine", "disease", source.unit],
+      ...months.flatMap((m) => rowsFor(m).map((r) => [m, r.name, r.disease, Math.round(r.packets * 10) / 10]))]);
 
   return (
     <>
@@ -58,26 +65,30 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
                 {months.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
               </select>
             </label>
+            <button type="button" className="btn" onClick={download} disabled={!rows.length}>Download CSV</button>
           </div>
           {rows.length ? (
             <table className="table">
               <thead>
-                <tr><th>Medicine</th><th>{result ? "Typical miss" : "Disease"}</th><th className="num">{source.unit[0].toUpperCase() + source.unit.slice(1)}</th></tr>
+                <tr><th>Medicine</th>{diseases && <th>Disease</th>}{result && <th>Typical miss</th>}<th className="num">{source.unit[0].toUpperCase() + source.unit.slice(1)}</th></tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.name + r.disease}>
                     <td>{r.first && <span className="dot-label"><i style={{ background: SERIES[r.slot] }} />{r.name}</span>}</td>
-                    <td>
-                      {result ? `±${fmt(result.medicines[r.name].scores[0].error)}` : r.disease}
-                      {r.share < 1 && <span className="muted"> · {Math.round(r.share * 100)}% of its use</span>}
-                    </td>
+                    {diseases && (
+                      <td>
+                        {r.disease}
+                        {r.share < 1 && <span className="muted"> · {Math.round(r.share * 100)}% of its use</span>}
+                      </td>
+                    )}
+                    {result && <td>{r.first && `±${fmt(result.medicines[r.name].scores[0].error)}`}</td>}
                     <td className="num">{fmt(Math.round(r.packets * 10) / 10)}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
-                <tr><td colSpan={2}>Total</td><td className="num">{fmt(Math.round(sum * 10) / 10)}</td></tr>
+                <tr><td colSpan={1 + Number(diseases) + Number(!!result)}>Total</td><td className="num">{fmt(Math.round(sum * 10) / 10)}</td></tr>
               </tfoot>
             </table>
           ) : (
@@ -85,7 +96,7 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
           )}
           <p className="hint">
             {result
-              ? "Each medicine uses the method that missed least when tested on your file."
+              ? `Each medicine uses the method that missed least when tested on your file.${diseases ? " A medicine used for more than one disease is split by its past share of each." : ""}`
               : <>
                   Forecast by {model?.chosen.toLowerCase() ?? "the chosen method"}, typically within ±{model?.mae[model.chosen] ?? "–"} packets per medicine.
                   A medicine used for more than one disease is split by its past share of each.
@@ -109,6 +120,8 @@ export function PredictSeveral({ model, source, result }: { model: ModelInfo | n
           </div>
         </div>
       </div>
+
+      {ready.length > 0 && <ExplorePage model={model} source={source} shared={picked} />}
     </>
   );
 }

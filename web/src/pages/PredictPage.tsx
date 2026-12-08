@@ -21,7 +21,7 @@ export function PredictPage({ model, source, result: analysis }: { model: ModelI
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [several, setSeveral] = useState(() => location.hash.endsWith("?several"));
+  const [several, setSeveral] = useState(() => !location.hash.endsWith("?one"));
 
   useEffect(() => {
     if (source.own) return; // a visitor's file is predicted by PredictOwn, in the browser
@@ -83,8 +83,8 @@ export function PredictPage({ model, source, result: analysis }: { model: ModelI
           </p>
         </div>
         <div className="segmented" role="group" aria-label="Predict for">
-          <button type="button" aria-pressed={!several} onClick={() => setSeveral(false)}>One medicine</button>
           <button type="button" aria-pressed={several} onClick={() => setSeveral(true)}>Several medicines</button>
+          <button type="button" aria-pressed={!several} onClick={() => setSeveral(false)}>One medicine, what if</button>
         </div>
       </header>
       {several ? <PredictSeveral model={model} source={source} result={analysis} /> : analysis ? <PredictOwn source={source} result={analysis} /> : <>

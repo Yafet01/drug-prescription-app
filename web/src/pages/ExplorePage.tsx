@@ -1,21 +1,24 @@
 import { useEffect, useState } from "react";
-import { fmt, monthLabel, SERIES, type Medicine, type ModelInfo, type Point } from "../api";
+import { fmt, monthLabel, MONTHS, SERIES, type Medicine, type ModelInfo, type Point } from "../api";
 import { LinesChart } from "../components/LinesChart";
 import { MedicinePicker, type Picked } from "../components/MedicinePicker";
 import type { Source } from "../source";
 
-type View = "time" | "totals" | "spread" | "season";
-const VIEWS: [View, string][] = [["time", "Over time"], ["totals", "Totals"], ["spread", "Monthly spread"], ["season", "Wet vs dry"]];
+type View = "time" | "year" | "totals" | "spread" | "season";
+const VIEWS: [View, string][] = [["time", "Over time"], ["year", "Time of year"], ["totals", "Totals"], ["spread", "Monthly spread"], ["season", "Wet vs dry"]];
+const SPANS: [number, string][] = [[12, "1 year"], [24, "2 years"], [0, "All"]];
 
 type Stats = { name: string; color: string; total: number; records: number; months: number[]; wet: number; dry: number; q: number[] };
 
-/** Compare recorded demand for several medicines: the Streamlit app's Explore page. */
-export function ExplorePage({ model, source }: { model: ModelInfo | null; source: Source }) {
+/** Compare recorded demand for several medicines: the Streamlit app's Explore page. With `shared`, the charts sit under another page's picker. */
+export function ExplorePage({ model, source, shared }: { model: ModelInfo | null; source: Source; shared?: Picked }) {
   const wetMonths = source.own ? [] : model?.wet_months ?? [];
   const seasons = wetMonths.length > 0;
   const unit = source.unit;
   const [meds, setMeds] = useState<Medicine[]>([]);
-  const [picked, setPicked] = useState<Picked>([]);
+  const [own, setPicked] = useState<Picked>([]);
+  const picked = shared ?? own;
+  const [span, setSpan] = useState(0);
   const [history, setHistory] = useState<Record<string, Point[]>>({});
   const [view, setView] = useState<View>("time");
   const [error, setError] = useState("");
@@ -32,7 +35,8 @@ export function ExplorePage({ model, source }: { model: ModelInfo | null; source
       if (!history[name]) source.forecast(name, 1).then((f) => setHistory((h) => ({ ...h, [name]: f.history })), (e) => setError(e.message));
   }, [picked, source]);
 
-  const ready = picked.filter((p) => history[p.name]);
+  // under a shared picker, figures can arrive before this component's own medicine list
+  const ready = picked.filter((p) => history[p.name] && meds.some((m) => m.name === p.name));
   const stats: Stats[] = ready.map(({ name, slot }) => {
     const pts = history[name];
     const m = meds.find((x) => x.name === name)!;
@@ -45,14 +49,19 @@ export function ExplorePage({ model, source }: { model: ModelInfo | null; source
       q: quartiles(months),
     };
   });
+  // average of each calendar month, drawn on a stand-in year
+  const byMonthOfYear = (pts: Point[]) =>
+    MONTHS.map((_, i) => ({ i, values: pts.filter((p) => Number(p.month.slice(5, 7)) === i + 1).map((p) => p.packets) }))
+      .filter((m) => m.values.length)
+      .map((m) => ({ month: `2000-${String(m.i + 1).padStart(2, "0")}`, packets: Math.round(mean(m.values) * 10) / 10 }));
   const range = ready.length ? `${monthLabel(history[ready[0].name][0].month)} to ${monthLabel(history[ready[0].name].at(-1)!.month)}` : "";
 
   return (
     <div>
       <header className="page-head">
         <div>
-          <h1>Explore</h1>
-          <p className="sub">Compare recorded demand for up to five medicines{range && `, ${range}`}{meds.length > 30 && ". The 30 largest are listed"}</p>
+          {shared ? <h2>Explore these medicines</h2> : <h1>Explore</h1>}
+          <p className="sub">{shared ? "Recorded demand" : "Compare recorded demand for up to five medicines"}{range && `, ${range}`}</p>
         </div>
         <div className="segmented" role="group" aria-label="View">
           {VIEWS.filter(([v]) => seasons || v !== "season").map(([v, label]) => (
@@ -61,15 +70,25 @@ export function ExplorePage({ model, source }: { model: ModelInfo | null; source
         </div>
       </header>
       {error && <p className="error" role="alert">{error}</p>}
-      <MedicinePicker medicines={meds.slice(0, 30)} picked={picked} onChange={setPicked} />
+      {!shared && <MedicinePicker medicines={meds} picked={picked} onChange={setPicked} />}
 
       <div className="panel chart-panel explore-chart">
         {!stats.length ? (
           <p className="muted">Choose at least one medicine</p>
         ) : view === "time" ? (
           <>
-            <div className="panel-title">{unit[0].toUpperCase() + unit.slice(1)} each month</div>
-            <LinesChart label={`Monthly ${unit} for the selected medicines`} series={ready.map((p) => ({ name: p.name, color: SERIES[p.slot], points: history[p.name] }))} />
+            <div className="plan-head">
+              <div className="panel-title">{unit[0].toUpperCase() + unit.slice(1)} each month</div>
+              <div className="segmented" role="group" aria-label="How far back">
+                {SPANS.map(([n, label]) => <button key={n} type="button" aria-pressed={span === n} onClick={() => setSpan(n)}>{label}</button>)}
+              </div>
+            </div>
+            <LinesChart label={`Monthly ${unit} for the selected medicines`} series={ready.map((p) => ({ name: p.name, color: SERIES[p.slot], points: history[p.name].slice(-span) }))} />
+          </>
+        ) : view === "year" ? (
+          <>
+            <div className="panel-title">Average {unit} in each month of the year</div>
+            <LinesChart yearless label={`Average ${unit} by month of the year`} series={ready.map((p) => ({ name: p.name, color: SERIES[p.slot], points: byMonthOfYear(history[p.name]) }))} />
           </>
         ) : view === "totals" ? (
           <>
