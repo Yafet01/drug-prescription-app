@@ -15,7 +15,7 @@ export function DemandChart({ points, wetMonths }: Props) {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setWidth(Math.max(320, e.contentRect.width)));
+    const ro = new ResizeObserver(([e]) => setWidth(Math.max(240, e.contentRect.width)));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);

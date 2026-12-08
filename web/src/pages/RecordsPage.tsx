@@ -3,7 +3,7 @@ import { api, type Medicine, type Rec } from "../api";
 
 const PAGE = 25;
 type Draft = Omit<Rec, "id"> & { id?: number };
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Date().toLocaleDateString("en-CA"); // local YYYY-MM-DD; toISOString gives the UTC date
 const blank = (wet: boolean): Draft => ({ patient: "", medicine: "", disease: "", variety: "", packets: 1, date: today(), season: wet ? "Wet" : "Dry" });
 
 export function RecordsPage({ wetMonths }: { wetMonths: number[] }) {
@@ -18,6 +18,8 @@ export function RecordsPage({ wetMonths }: { wetMonths: number[] }) {
 
   const load = useCallback(() => {
     api.records(filter, PAGE, page * PAGE).then((r) => {
+      // deleting the last row of the last page leaves it empty: step back a page
+      if (!r.records.length && page > 0) return setPage(page - 1);
       setRows(r.records);
       setTotal(r.total);
     }, (e) => setError(e.message));
@@ -55,6 +57,7 @@ export function RecordsPage({ wetMonths }: { wetMonths: number[] }) {
 
   const remove = async (r: Rec) => {
     if (!confirm(`Delete the ${r.medicine} record for ${r.patient} on ${r.date}?`)) return;
+    setError("");
     try {
       await api.deleteRecord(r.id);
       setNotice("Record deleted");

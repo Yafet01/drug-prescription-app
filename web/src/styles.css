@@ -235,12 +235,20 @@ label input, label select { color: var(--text); font-size: 14px; }
   .page { padding: 20px 16px; }
   .split { grid-template-columns: minmax(0, 1fr); }
   .med-list { position: static; }
-  .med-list ul { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   .stats { grid-template-columns: 1fr; }
-  .topbar { gap: 16px; padding: 0 16px; overflow-x: auto; }
+  /* phones: brand and account on the first row, the menu below it scrolls sideways */
+  .topbar { flex-wrap: wrap; height: auto; gap: 0 16px; padding: 8px 16px 0; }
+  .brand { height: 40px; }
+  .account { margin-left: auto; }
+  .topbar nav { order: 1; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 8px; }
+  .topbar nav a { white-space: nowrap; }
+  /* medicines in one sideways row, so the forecast is on the first screen */
+  .med-list ul { display: flex; overflow-x: auto; padding-bottom: 4px; }
+  .med-list li { flex: 0 0 168px; }
+  .segmented { max-width: 100%; overflow-x: auto; }
+  .segmented button { white-space: nowrap; }
   .ranked li { grid-template-columns: 140px 1fr 48px; gap: 8px; }
 }
 @media (max-width: 600px) {
-  .brand-text { display: none; }
   .topbar nav a { padding: 6px 8px; }
 }

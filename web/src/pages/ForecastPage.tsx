@@ -40,7 +40,7 @@ export function ForecastPage({ model }: { model: ModelInfo | null }) {
     const url = URL.createObjectURL(new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" }));
     const a = Object.assign(document.createElement("a"), { href: url, download: `${data.medicine.toLowerCase()}-forecast.csv` });
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000); // revoking at once can cancel the download in some browsers
   };
 
   return (

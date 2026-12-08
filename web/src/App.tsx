@@ -11,6 +11,10 @@ import { UsersPage } from "./pages/UsersPage";
 
 type Route = "forecast" | "predict" | "explore" | "model" | "records" | "users" | "about" | "signin";
 const ROUTES: Route[] = ["forecast", "predict", "explore", "model", "records", "users", "about", "signin"];
+const TITLES: Record<Route, string> = {
+  forecast: "Forecast", predict: "Predict", explore: "Explore", model: "Model",
+  records: "Records", users: "Users", about: "Help", signin: "Sign in",
+};
 const current = (): Route => {
   const r = location.hash.replace("#/", "").split("?")[0] as Route;
   return ROUTES.includes(r) ? r : "forecast";
@@ -29,6 +33,10 @@ export function App() {
     api.model().then(setModel, () => {});
     return () => removeEventListener("hashchange", onHash);
   }, []);
+
+  useEffect(() => {
+    document.title = `${TITLES[route]} · Medicine demand forecast`;
+  }, [route]);
 
   const go = (r: Route) => (location.hash = `#/${r}`);
   const signOut = async () => {

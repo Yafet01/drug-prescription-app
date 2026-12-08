@@ -69,7 +69,7 @@ export function ModelPage({ model }: { model: ModelInfo | null }) {
       </div>
 
       {byH && (
-        <div className="panel">
+        <div className="panel table-wrap">
           <table className="table">
             <caption className="panel-title">Error by how far ahead, {model.chosen.toLowerCase()}</caption>
             <thead>
