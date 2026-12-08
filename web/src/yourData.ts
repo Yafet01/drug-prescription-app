@@ -132,9 +132,12 @@ function withDate(rows: string[][]): string[][] {
 }
 
 // headings in English, French, Spanish, Portuguese and Swahili, accents removed
-const MEDICINE = [/^(medicine|drug|medication)( name)?$/, /medicine|drug|medication|product|item|data ?element|medicament|medicamento|produit|producto|dawa/, /^data( name)?$/];
-const FACILITY = /facility|health unit|org(anisation|anization)? ?unit|orgunit|clinic|\bsite\b|hospital|branch|practice|district|etablissement|establecimiento|kituo/;
+const MEDICINE = [/^(medicine|drug|medication)( name)?$/, /medicine|drug|medication|product|item|data ?element|medicament|medicamento|produit|producto|dawa/, /^data( name)?$/, /^name[ _]?\d*$/];
+const FACILITY = /^hf([ _]|$)|facility|health unit|org(anisation|anization)? ?unit|orgunit|clinic|\bsite\b|hospital|branch|practice|district|etablissement|establecimiento|kituo/;
 const IDENTIFIER = /(id|uid|code)$/; // "dataelementid" beside "dataelementname"
+// columns that are never a medicine in a one-column-per-medicine file ("folic acid" must stay)
+const NOT_A_COLUMN = /(^|[ _-])(id|uid|pk|code|lat|lon|long|latitude|longitude)$|[a-z](ID|Id)$/;
+const ONLY_QUANTITY = /^(quantity|qty|consumption|consumed|issued|dispensed|sold|value|(quantity|qty)[ _](issued|dispensed|consumed|sold|used))$/;
 const DATE = [/^date$/, /date|dispensed on|month|period|week|fecha|periodo|mois|semaine|semana|tarehe|mwezi|^data$/];
 // what went out to patients comes first; "quantity received" or a balance must never be read as demand
 const QUANTITY = [/issued|consum|dispensed|sold|dispense|vendu|distribue|entregado|zilizotolewa/, /quantity|qty|quantite|cantidad|quantidade|idadi|kiasi/, /packets|packs|units|boxes|count|\bitems\b|^value$|^total$|valeur|valor/, /amount|used/];
@@ -177,8 +180,10 @@ export function guessColumns(rows: string[][]): Columns {
   if (date < 0) date = header.findIndex((_, i) => isDate(i));
   // no column holds readable dates: keep the likely one, so the page can say what is wrong with it
   if (date < 0) date = header.findIndex((h, i) => i !== medicine && i !== quantity && DATE.some((re) => re.test(bare(h))));
-  const numbers = header.map((_, i) => i).filter((i) => i !== date && isNumber(i) && !NOT_A_MEDICINE.test(header[i].trim()));
-  if (medicine < 0 && numbers.length >= 2) return { date, medicine: -1, quantity: -1, wide: numbers };
+  const numbers = header.map((_, i) => i).filter((i) => i !== date && isNumber(i) && !NOT_A_MEDICINE.test(header[i].trim()) && !NOT_A_COLUMN.test(header[i].trim()));
+  // a plain "consumption" or "quantity" column means one row per medicine: ask which column names them
+  const long = quantity >= 0 && ONLY_QUANTITY.test(bare(header[quantity]));
+  if (medicine < 0 && !long && numbers.length >= 2) return { date, medicine: -1, quantity: -1, wide: numbers };
   if (quantity < 0 && numbers.length === 1 && !NOT_DEMAND.test(bare(header[numbers[0]]))) quantity = numbers[0];
   // a log with one line each time something was given out, and no numbers at all
   if (quantity < 0 && !numbers.length && date >= 0 && medicine >= 0) quantity = COUNT_ROWS;
@@ -685,8 +690,8 @@ export function renamed(months: string[], series: Record<string, number[]>) {
 /** A column naming several facilities, when the file has one, so one can be forecast on its own. */
 export function facilities(rows: string[][], cols: Columns): { column: number; names: string[] } | null {
   const column = rows[0].findIndex((h, i) => i !== cols.date && i !== cols.medicine && i !== cols.quantity && !cols.wide.includes(i)
-    && FACILITY.test(bare(h)) && !IDENTIFIER.test(bare(h)));
+    && FACILITY.test(bare(h)) && !IDENTIFIER.test(bare(h)) && !/type|level|category|owner/.test(bare(h)));
   if (column < 0) return null;
   const names = [...new Set(rows.slice(1).map((r) => (r[column] ?? "").trim()).filter(Boolean))].sort();
-  return names.length > 1 && names.length <= 500 ? { column, names } : null;
+  return names.length > 1 && names.length <= 5000 ? { column, names } : null;
 }

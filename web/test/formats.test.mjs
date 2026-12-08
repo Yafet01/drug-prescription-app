@@ -146,3 +146,20 @@ test("averages and monthly figures are not mistaken for dates or demand", () => 
   assert.equal(guessColumns(rows).quantity, 2);
   assert.equal(rows[1][2], "40010");
 });
+
+test("a facility table with ids, flags, balances and coordinates", () => {
+  const head = "hf_pk,name1,date,stockout,received,consumption,openBalance,closeBalance,facility_type,lat,long,district,productID,normAvg";
+  const rows = parseCsv(long(head, (y, m, n, q) => [101, n, `${y}-${p(m)}-01`, 0, 900, q, 50, 60, "Clinic", 8.4, -13.2, "Bo", 1, 0.1]));
+  exact(rows, "facility table");
+  const two = parseCsv(`${head}
+101,Zinc,2024-01-01,0,1,2,3,4,Clinic,8,-13,Bo,1,1
+102,Zinc,2024-01-01,0,1,2,3,4,Post,8,-13,Bo,1,1`);
+  assert.deepEqual(facilities(two, guessColumns(two)).names, ["101", "102"]);
+  // with the names under an unknown heading, it asks rather than reading numbers as medicines
+  const unknown = parseCsv(`ref,thing,date,received,consumption
+1,Zinc,2024-01-01,5,2
+2,Zinc,2024-02-01,5,2`);
+  const cols = guessColumns(unknown);
+  assert.equal(cols.medicine, -1);
+  assert.deepEqual(cols.wide, []);
+});
