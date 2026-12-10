@@ -174,5 +174,6 @@ cd .. && node --test web/test/*.test.mjs          # the "Your data" CSV reader a
 | `web/src/xlsx.ts` | Reads Excel workbooks in the browser |
 | `web/src/` | React pages (forecast, predict, model, records, users) and the SVG chart |
 | `data/prescriptions.csv` | Sample dispensing records, Jan 2021 to Apr 2024 |
+| `web/public/example-sierra-leone.csv` | The Your data page's real example: monthly issues of six medicines at 10 clinics in Bo district, Oct 2019 to Nov 2023, cut from the Sierra Leone DHIS2 records (CC0) |
 
 The first version of this project was a Streamlit app. It is still in the git history.

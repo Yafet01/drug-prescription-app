@@ -35,6 +35,21 @@ export function YourDataPage({ own, result, onLoad }: Props) {
     setAnyway(false);
   };
 
+  // An extract of Sierra Leone's public DHIS2 stock reports (CC0): Bo district, six medicines, monthly, 2019 to 2023
+  const realExample = async () => {
+    setError("");
+    setBusy(true);
+    try {
+      const r = await fetch("/example-sierra-leone.csv");
+      if (!r.ok) throw new Error();
+      read(parseCsv(await r.text()), "Sierra Leone, Bo district, 10 clinics (DHIS2)");
+    } catch {
+      setError("The example could not be loaded. Check the connection and try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const open = async (file: File | undefined) => {
     if (!file) return;
     setRows(null);
@@ -116,7 +131,7 @@ export function YourDataPage({ own, result, onLoad }: Props) {
 
       {!shown && !rows && (
         <p className="muted">
-          No file to hand? <button className="link" onClick={() => { setError(""); read(parseCsv(exampleCsv()), "Made-up example"); }}>Try a made-up example</button>
+          No file to hand? <button className="link" onClick={() => { setError(""); read(parseCsv(exampleCsv()), "Made-up example"); }}>Try a made-up example</button> or <button className="link" onClick={realExample}>real records from 10 clinics in Sierra Leone</button>
         </p>
       )}
       {busy && <p className="muted" role="status">Reading the file…</p>}

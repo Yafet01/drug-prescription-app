@@ -1,0 +1,2459 @@
+Month,Facility,Medicine,Issued
+2019-10,CHC 325,"Folic Acid 5mg, Tab",500
+2019-10,CHC 325,"Methyldopa 250mg, Tab",0
+2019-10,CHC 325,"Oral Rehydration Salts (ORS), Sachet",145
+2019-10,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",1300
+2019-10,CHC 352,"Folic Acid 5mg, Tab",666
+2019-10,CHC 352,"Methyldopa 250mg, Tab",60
+2019-10,CHC 352,"Oral Rehydration Salts (ORS), Sachet",151
+2019-10,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2019-10,CHC 399,"Albendazole 400mg, Tab",104
+2019-10,CHC 399,"Folic Acid 5mg, Tab",756
+2019-10,CHC 399,"Methyldopa 250mg, Tab",100
+2019-10,CHC 399,"Oral Rehydration Salts (ORS), Sachet",102
+2019-10,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",103
+2019-10,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2019-10,CHC 412,"Albendazole 400mg, Tab",62
+2019-10,CHC 412,"Folic Acid 5mg, Tab",1000
+2019-10,CHC 412,"Methyldopa 250mg, Tab",30
+2019-10,CHC 412,"Oral Rehydration Salts (ORS), Sachet",54
+2019-10,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",390
+2019-10,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",30
+2019-10,CHC 419,"Folic Acid 5mg, Tab",500
+2019-10,CHC 419,"Methyldopa 250mg, Tab",100
+2019-10,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2019-10,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2019-10,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2019-10,CHC 432,"Folic Acid 5mg, Tab",116
+2019-10,CHC 432,"Oral Rehydration Salts (ORS), Sachet",33
+2019-10,CHP 371,"Albendazole 400mg, Tab",23
+2019-10,CHP 371,"Folic Acid 5mg, Tab",200
+2019-10,CHP 371,"Methyldopa 250mg, Tab",30
+2019-10,CHP 371,"Oral Rehydration Salts (ORS), Sachet",30
+2019-10,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",430
+2019-10,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",340
+2019-10,CHP 395,"Albendazole 400mg, Tab",500
+2019-10,CHP 395,"Folic Acid 5mg, Tab",300
+2019-10,CHP 395,"Methyldopa 250mg, Tab",120
+2019-10,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2019-10,MCHP 364,"Albendazole 400mg, Tab",44
+2019-10,MCHP 364,"Folic Acid 5mg, Tab",308
+2019-10,MCHP 364,"Methyldopa 250mg, Tab",182
+2019-10,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",132
+2019-10,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",180
+2019-10,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",202
+2019-10,MCHP 389,"Albendazole 400mg, Tab",35
+2019-10,MCHP 389,"Folic Acid 5mg, Tab",56
+2019-10,MCHP 389,"Methyldopa 250mg, Tab",40
+2019-10,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",50
+2019-10,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",280
+2019-10,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2019-11,CHC 325,"Albendazole 400mg, Tab",91
+2019-11,CHC 325,"Folic Acid 5mg, Tab",1000
+2019-11,CHC 325,"Methyldopa 250mg, Tab",100
+2019-11,CHC 325,"Oral Rehydration Salts (ORS), Sachet",145
+2019-11,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",800
+2019-11,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2019-11,CHC 352,"Albendazole 400mg, Tab",0
+2019-11,CHC 352,"Folic Acid 5mg, Tab",504
+2019-11,CHC 352,"Methyldopa 250mg, Tab",0
+2019-11,CHC 352,"Oral Rehydration Salts (ORS), Sachet",89
+2019-11,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",0
+2019-11,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",240
+2019-11,CHC 399,"Albendazole 400mg, Tab",60
+2019-11,CHC 399,"Methyldopa 250mg, Tab",200
+2019-11,CHC 399,"Oral Rehydration Salts (ORS), Sachet",65
+2019-11,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",70
+2019-11,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",130
+2019-11,CHC 412,"Albendazole 400mg, Tab",3
+2019-11,CHC 412,"Methyldopa 250mg, Tab",60
+2019-11,CHC 412,"Oral Rehydration Salts (ORS), Sachet",117
+2019-11,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",70
+2019-11,CHC 432,"Albendazole 400mg, Tab",10
+2019-11,CHC 432,"Folic Acid 5mg, Tab",450
+2019-11,CHC 432,"Methyldopa 250mg, Tab",100
+2019-11,CHC 432,"Oral Rehydration Salts (ORS), Sachet",125
+2019-11,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2019-11,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2019-11,CHP 371,"Albendazole 400mg, Tab",0
+2019-11,CHP 371,"Folic Acid 5mg, Tab",77
+2019-11,CHP 371,"Methyldopa 250mg, Tab",0
+2019-11,CHP 371,"Oral Rehydration Salts (ORS), Sachet",15
+2019-11,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2019-11,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2019-11,CHP 395,"Albendazole 400mg, Tab",100
+2019-11,CHP 395,"Folic Acid 5mg, Tab",240
+2019-11,CHP 395,"Methyldopa 250mg, Tab",60
+2019-11,CHP 395,"Oral Rehydration Salts (ORS), Sachet",133
+2019-11,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",155
+2019-11,MCHP 364,"Folic Acid 5mg, Tab",110
+2019-11,MCHP 364,"Methyldopa 250mg, Tab",100
+2019-11,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",80
+2019-11,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",75
+2019-11,MCHP 389,"Albendazole 400mg, Tab",37
+2019-11,MCHP 389,"Folic Acid 5mg, Tab",356
+2019-11,MCHP 389,"Methyldopa 250mg, Tab",60
+2019-11,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2019-11,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2019-12,CHC 325,"Albendazole 400mg, Tab",100
+2019-12,CHC 325,"Folic Acid 5mg, Tab",1000
+2019-12,CHC 325,"Methyldopa 250mg, Tab",20
+2019-12,CHC 325,"Oral Rehydration Salts (ORS), Sachet",230
+2019-12,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2019-12,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",700
+2019-12,CHC 352,"Albendazole 400mg, Tab",36
+2019-12,CHC 352,"Folic Acid 5mg, Tab",980
+2019-12,CHC 352,"Oral Rehydration Salts (ORS), Sachet",93
+2019-12,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",730
+2019-12,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",275
+2019-12,CHC 399,"Albendazole 400mg, Tab",89
+2019-12,CHC 399,"Methyldopa 250mg, Tab",80
+2019-12,CHC 399,"Oral Rehydration Salts (ORS), Sachet",137
+2019-12,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",581
+2019-12,CHC 412,"Albendazole 400mg, Tab",49
+2019-12,CHC 412,"Folic Acid 5mg, Tab",200
+2019-12,CHC 412,"Methyldopa 250mg, Tab",178
+2019-12,CHC 412,"Oral Rehydration Salts (ORS), Sachet",141
+2019-12,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2019-12,CHC 419,"Albendazole 400mg, Tab",60
+2019-12,CHC 419,"Folic Acid 5mg, Tab",300
+2019-12,CHC 419,"Methyldopa 250mg, Tab",200
+2019-12,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2019-12,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",400
+2019-12,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2019-12,CHC 432,"Albendazole 400mg, Tab",50
+2019-12,CHC 432,"Folic Acid 5mg, Tab",1000
+2019-12,CHC 432,"Methyldopa 250mg, Tab",50
+2019-12,CHC 432,"Oral Rehydration Salts (ORS), Sachet",75
+2019-12,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",600
+2019-12,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2019-12,CHP 371,"Folic Acid 5mg, Tab",516
+2019-12,CHP 371,"Methyldopa 250mg, Tab",100
+2019-12,CHP 371,"Oral Rehydration Salts (ORS), Sachet",206
+2019-12,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",182
+2019-12,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",215
+2019-12,CHP 395,"Folic Acid 5mg, Tab",1000
+2019-12,CHP 395,"Methyldopa 250mg, Tab",150
+2019-12,CHP 395,"Oral Rehydration Salts (ORS), Sachet",110
+2019-12,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",1000
+2019-12,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",55
+2019-12,MCHP 364,"Albendazole 400mg, Tab",47
+2019-12,MCHP 364,"Folic Acid 5mg, Tab",100
+2019-12,MCHP 364,"Methyldopa 250mg, Tab",100
+2019-12,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",65
+2019-12,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",320
+2019-12,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",80
+2019-12,MCHP 389,"Albendazole 400mg, Tab",25
+2019-12,MCHP 389,"Folic Acid 5mg, Tab",588
+2019-12,MCHP 389,"Methyldopa 250mg, Tab",40
+2019-12,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-01,CHC 325,"Albendazole 400mg, Tab",150
+2020-01,CHC 325,"Folic Acid 5mg, Tab",600
+2020-01,CHC 325,"Methyldopa 250mg, Tab",80
+2020-01,CHC 325,"Oral Rehydration Salts (ORS), Sachet",570
+2020-01,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",700
+2020-01,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2020-01,CHC 352,"Albendazole 400mg, Tab",64
+2020-01,CHC 352,"Folic Acid 5mg, Tab",884
+2020-01,CHC 352,"Oral Rehydration Salts (ORS), Sachet",146
+2020-01,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",270
+2020-01,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",360
+2020-01,CHC 399,"Folic Acid 5mg, Tab",510
+2020-01,CHC 399,"Methyldopa 250mg, Tab",80
+2020-01,CHC 399,"Oral Rehydration Salts (ORS), Sachet",188
+2020-01,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",349
+2020-01,CHC 412,"Albendazole 400mg, Tab",51
+2020-01,CHC 412,"Folic Acid 5mg, Tab",1000
+2020-01,CHC 412,"Methyldopa 250mg, Tab",92
+2020-01,CHC 412,"Oral Rehydration Salts (ORS), Sachet",172
+2020-01,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2020-01,CHC 432,"Albendazole 400mg, Tab",30
+2020-01,CHC 432,"Methyldopa 250mg, Tab",10
+2020-01,CHC 432,"Oral Rehydration Salts (ORS), Sachet",49
+2020-01,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",230
+2020-01,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-01,CHP 371,"Folic Acid 5mg, Tab",207
+2020-01,CHP 371,"Methyldopa 250mg, Tab",80
+2020-01,CHP 371,"Oral Rehydration Salts (ORS), Sachet",71
+2020-01,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",318
+2020-01,CHP 395,"Folic Acid 5mg, Tab",150
+2020-01,CHP 395,"Methyldopa 250mg, Tab",30
+2020-01,CHP 395,"Oral Rehydration Salts (ORS), Sachet",226
+2020-01,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2020-01,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",130
+2020-01,MCHP 364,"Albendazole 400mg, Tab",45
+2020-01,MCHP 364,"Methyldopa 250mg, Tab",20
+2020-01,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",100
+2020-01,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",380
+2020-01,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",21
+2020-01,MCHP 389,"Albendazole 400mg, Tab",35
+2020-01,MCHP 389,"Folic Acid 5mg, Tab",260
+2020-01,MCHP 389,"Methyldopa 250mg, Tab",0
+2020-01,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-02,CHC 325,"Albendazole 400mg, Tab",100
+2020-02,CHC 325,"Folic Acid 5mg, Tab",200
+2020-02,CHC 325,"Methyldopa 250mg, Tab",20
+2020-02,CHC 325,"Oral Rehydration Salts (ORS), Sachet",190
+2020-02,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2020-02,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",400
+2020-02,CHC 352,"Folic Acid 5mg, Tab",632
+2020-02,CHC 352,"Methyldopa 250mg, Tab",160
+2020-02,CHC 352,"Oral Rehydration Salts (ORS), Sachet",160
+2020-02,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",360
+2020-02,CHC 399,"Folic Acid 5mg, Tab",600
+2020-02,CHC 399,"Methyldopa 250mg, Tab",100
+2020-02,CHC 399,"Oral Rehydration Salts (ORS), Sachet",151
+2020-02,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",175
+2020-02,CHC 412,"Folic Acid 5mg, Tab",800
+2020-02,CHC 412,"Methyldopa 250mg, Tab",160
+2020-02,CHC 412,"Oral Rehydration Salts (ORS), Sachet",0
+2020-02,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2020-02,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2020-02,CHC 419,"Albendazole 400mg, Tab",50
+2020-02,CHC 419,"Methyldopa 250mg, Tab",300
+2020-02,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2020-02,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2020-02,CHC 432,"Albendazole 400mg, Tab",10
+2020-02,CHC 432,"Methyldopa 250mg, Tab",100
+2020-02,CHC 432,"Oral Rehydration Salts (ORS), Sachet",51
+2020-02,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",70
+2020-02,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-02,CHP 371,"Albendazole 400mg, Tab",38
+2020-02,CHP 371,"Folic Acid 5mg, Tab",200
+2020-02,MCHP 364,"Methyldopa 250mg, Tab",60
+2020-02,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",130
+2020-02,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",300
+2020-02,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",325
+2020-02,MCHP 389,"Methyldopa 250mg, Tab",60
+2020-02,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-02,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-03,CHC 352,"Folic Acid 5mg, Tab",450
+2020-03,CHC 352,"Methyldopa 250mg, Tab",140
+2020-03,CHC 352,"Oral Rehydration Salts (ORS), Sachet",98
+2020-03,CHC 399,"Albendazole 400mg, Tab",132
+2020-03,CHC 399,"Folic Acid 5mg, Tab",370
+2020-03,CHC 399,"Methyldopa 250mg, Tab",80
+2020-03,CHC 399,"Oral Rehydration Salts (ORS), Sachet",232
+2020-03,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",180
+2020-03,CHC 412,"Methyldopa 250mg, Tab",20
+2020-03,CHC 412,"Oral Rehydration Salts (ORS), Sachet",238
+2020-03,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-03,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2020-03,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2020-03,CHC 432,"Folic Acid 5mg, Tab",800
+2020-03,CHC 432,"Methyldopa 250mg, Tab",40
+2020-03,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-03,CHP 371,"Albendazole 400mg, Tab",73
+2020-03,CHP 371,"Folic Acid 5mg, Tab",300
+2020-03,CHP 371,"Methyldopa 250mg, Tab",130
+2020-03,CHP 371,"Oral Rehydration Salts (ORS), Sachet",107
+2020-03,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",130
+2020-03,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",66
+2020-03,MCHP 364,"Folic Acid 5mg, Tab",220
+2020-03,MCHP 364,"Methyldopa 250mg, Tab",60
+2020-03,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",74
+2020-03,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",75
+2020-03,MCHP 389,"Albendazole 400mg, Tab",45
+2020-03,MCHP 389,"Methyldopa 250mg, Tab",40
+2020-03,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-03,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-04,CHC 325,"Albendazole 400mg, Tab",100
+2020-04,CHC 325,"Folic Acid 5mg, Tab",1000
+2020-04,CHC 325,"Methyldopa 250mg, Tab",60
+2020-04,CHC 325,"Oral Rehydration Salts (ORS), Sachet",120
+2020-04,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2020-04,CHC 352,"Albendazole 400mg, Tab",50
+2020-04,CHC 352,"Folic Acid 5mg, Tab",544
+2020-04,CHC 352,"Methyldopa 250mg, Tab",100
+2020-04,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1350
+2020-04,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",190
+2020-04,CHC 399,"Albendazole 400mg, Tab",142
+2020-04,CHC 399,"Folic Acid 5mg, Tab",230
+2020-04,CHC 399,"Methyldopa 250mg, Tab",160
+2020-04,CHC 399,"Oral Rehydration Salts (ORS), Sachet",167
+2020-04,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",160
+2020-04,CHC 412,"Albendazole 400mg, Tab",21
+2020-04,CHC 412,"Methyldopa 250mg, Tab",40
+2020-04,CHC 412,"Oral Rehydration Salts (ORS), Sachet",144
+2020-04,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",530
+2020-04,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-04,CHP 371,"Folic Acid 5mg, Tab",300
+2020-04,CHP 371,"Methyldopa 250mg, Tab",30
+2020-04,CHP 371,"Oral Rehydration Salts (ORS), Sachet",100
+2020-04,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2020-04,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-04,CHP 395,"Albendazole 400mg, Tab",50
+2020-04,CHP 395,"Folic Acid 5mg, Tab",500
+2020-04,CHP 395,"Oral Rehydration Salts (ORS), Sachet",91
+2020-04,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",1000
+2020-04,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2020-04,MCHP 364,"Albendazole 400mg, Tab",21
+2020-04,MCHP 364,"Folic Acid 5mg, Tab",494
+2020-04,MCHP 364,"Methyldopa 250mg, Tab",40
+2020-04,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",85
+2020-04,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2020-04,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",15
+2020-04,MCHP 389,"Albendazole 400mg, Tab",35
+2020-04,MCHP 389,"Methyldopa 250mg, Tab",40
+2020-04,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-04,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",480
+2020-04,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-05,CHC 325,"Albendazole 400mg, Tab",50
+2020-05,CHC 325,"Folic Acid 5mg, Tab",500
+2020-05,CHC 325,"Methyldopa 250mg, Tab",100
+2020-05,CHC 325,"Oral Rehydration Salts (ORS), Sachet",200
+2020-05,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",1100
+2020-05,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",1500
+2020-05,CHC 352,"Albendazole 400mg, Tab",58
+2020-05,CHC 352,"Folic Acid 5mg, Tab",1177
+2020-05,CHC 352,"Methyldopa 250mg, Tab",120
+2020-05,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1427
+2020-05,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",220
+2020-05,CHC 399,"Albendazole 400mg, Tab",71
+2020-05,CHC 399,"Folic Acid 5mg, Tab",520
+2020-05,CHC 399,"Methyldopa 250mg, Tab",80
+2020-05,CHC 399,"Oral Rehydration Salts (ORS), Sachet",140
+2020-05,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",1394
+2020-05,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",310
+2020-05,CHC 412,"Albendazole 400mg, Tab",99
+2020-05,CHC 412,"Folic Acid 5mg, Tab",0
+2020-05,CHC 412,"Methyldopa 250mg, Tab",280
+2020-05,CHC 412,"Oral Rehydration Salts (ORS), Sachet",126
+2020-05,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",1020
+2020-05,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",250
+2020-05,CHC 419,"Folic Acid 5mg, Tab",500
+2020-05,CHC 419,"Methyldopa 250mg, Tab",200
+2020-05,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2020-05,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",600
+2020-05,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",20
+2020-05,CHC 432,"Albendazole 400mg, Tab",78
+2020-05,CHC 432,"Folic Acid 5mg, Tab",68
+2020-05,CHC 432,"Methyldopa 250mg, Tab",10
+2020-05,CHP 371,"Folic Acid 5mg, Tab",100
+2020-05,CHP 371,"Methyldopa 250mg, Tab",200
+2020-05,CHP 371,"Oral Rehydration Salts (ORS), Sachet",20
+2020-05,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",59
+2020-05,CHP 395,"Albendazole 400mg, Tab",50
+2020-05,CHP 395,"Folic Acid 5mg, Tab",535
+2020-05,CHP 395,"Methyldopa 250mg, Tab",110
+2020-05,CHP 395,"Oral Rehydration Salts (ORS), Sachet",139
+2020-05,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",2000
+2020-05,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2020-05,MCHP 364,"Albendazole 400mg, Tab",38
+2020-05,MCHP 364,"Folic Acid 5mg, Tab",314
+2020-05,MCHP 364,"Methyldopa 250mg, Tab",100
+2020-05,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",121
+2020-05,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2020-05,MCHP 389,"Albendazole 400mg, Tab",46
+2020-05,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-05,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",520
+2020-05,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-06,CHC 325,"Albendazole 400mg, Tab",50
+2020-06,CHC 325,"Folic Acid 5mg, Tab",500
+2020-06,CHC 325,"Methyldopa 250mg, Tab",0
+2020-06,CHC 325,"Oral Rehydration Salts (ORS), Sachet",104
+2020-06,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",1000
+2020-06,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",302
+2020-06,CHC 352,"Albendazole 400mg, Tab",60
+2020-06,CHC 352,"Folic Acid 5mg, Tab",698
+2020-06,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1880
+2020-06,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2020-06,CHC 399,"Albendazole 400mg, Tab",123
+2020-06,CHC 399,"Folic Acid 5mg, Tab",340
+2020-06,CHC 399,"Methyldopa 250mg, Tab",130
+2020-06,CHC 399,"Oral Rehydration Salts (ORS), Sachet",111
+2020-06,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",737
+2020-06,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",170
+2020-06,CHC 412,"Albendazole 400mg, Tab",10
+2020-06,CHC 412,"Folic Acid 5mg, Tab",0
+2020-06,CHC 412,"Methyldopa 250mg, Tab",150
+2020-06,CHC 412,"Oral Rehydration Salts (ORS), Sachet",160
+2020-06,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2020-06,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",160
+2020-06,CHC 419,"Folic Acid 5mg, Tab",200
+2020-06,CHC 419,"Methyldopa 250mg, Tab",100
+2020-06,CHC 419,"Oral Rehydration Salts (ORS), Sachet",0
+2020-06,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2020-06,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-06,CHC 432,"Folic Acid 5mg, Tab",500
+2020-06,CHC 432,"Methyldopa 250mg, Tab",200
+2020-06,CHC 432,"Oral Rehydration Salts (ORS), Sachet",132
+2020-06,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",1097
+2020-06,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",264
+2020-06,CHP 371,"Albendazole 400mg, Tab",30
+2020-06,CHP 371,"Methyldopa 250mg, Tab",108
+2020-06,CHP 371,"Oral Rehydration Salts (ORS), Sachet",135
+2020-06,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",427
+2020-06,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",160
+2020-06,CHP 395,"Albendazole 400mg, Tab",15
+2020-06,CHP 395,"Folic Acid 5mg, Tab",480
+2020-06,CHP 395,"Methyldopa 250mg, Tab",30
+2020-06,CHP 395,"Oral Rehydration Salts (ORS), Sachet",110
+2020-06,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2020-06,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2020-06,MCHP 364,"Albendazole 400mg, Tab",70
+2020-06,MCHP 364,"Folic Acid 5mg, Tab",402
+2020-06,MCHP 364,"Methyldopa 250mg, Tab",125
+2020-06,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",170
+2020-06,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2020-06,MCHP 389,"Albendazole 400mg, Tab",31
+2020-06,MCHP 389,"Methyldopa 250mg, Tab",30
+2020-06,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-06,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-07,CHC 325,"Albendazole 400mg, Tab",72
+2020-07,CHC 325,"Methyldopa 250mg, Tab",100
+2020-07,CHC 325,"Oral Rehydration Salts (ORS), Sachet",104
+2020-07,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",400
+2020-07,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",106
+2020-07,CHC 352,"Albendazole 400mg, Tab",32
+2020-07,CHC 352,"Folic Acid 5mg, Tab",714
+2020-07,CHC 352,"Methyldopa 250mg, Tab",100
+2020-07,CHC 352,"Oral Rehydration Salts (ORS), Sachet",109
+2020-07,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1316
+2020-07,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",180
+2020-07,CHC 399,"Albendazole 400mg, Tab",127
+2020-07,CHC 399,"Folic Acid 5mg, Tab",71
+2020-07,CHC 399,"Methyldopa 250mg, Tab",100
+2020-07,CHC 399,"Oral Rehydration Salts (ORS), Sachet",105
+2020-07,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",680
+2020-07,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-07,CHC 412,"Albendazole 400mg, Tab",70
+2020-07,CHC 412,"Folic Acid 5mg, Tab",900
+2020-07,CHC 412,"Methyldopa 250mg, Tab",50
+2020-07,CHC 412,"Oral Rehydration Salts (ORS), Sachet",60
+2020-07,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",450
+2020-07,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",190
+2020-07,CHC 419,"Albendazole 400mg, Tab",100
+2020-07,CHC 419,"Folic Acid 5mg, Tab",300
+2020-07,CHC 419,"Methyldopa 250mg, Tab",100
+2020-07,CHC 419,"Oral Rehydration Salts (ORS), Sachet",50
+2020-07,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2020-07,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-07,CHC 432,"Albendazole 400mg, Tab",40
+2020-07,CHC 432,"Folic Acid 5mg, Tab",300
+2020-07,CHC 432,"Methyldopa 250mg, Tab",110
+2020-07,CHC 432,"Oral Rehydration Salts (ORS), Sachet",100
+2020-07,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",400
+2020-07,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",260
+2020-07,CHP 371,"Albendazole 400mg, Tab",48
+2020-07,CHP 371,"Methyldopa 250mg, Tab",106
+2020-07,CHP 371,"Oral Rehydration Salts (ORS), Sachet",45
+2020-07,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",274
+2020-07,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2020-07,CHP 395,"Albendazole 400mg, Tab",19
+2020-07,CHP 395,"Folic Acid 5mg, Tab",55
+2020-07,CHP 395,"Methyldopa 250mg, Tab",20
+2020-07,CHP 395,"Oral Rehydration Salts (ORS), Sachet",370
+2020-07,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",400
+2020-07,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2020-07,MCHP 364,"Albendazole 400mg, Tab",19
+2020-07,MCHP 364,"Folic Acid 5mg, Tab",275
+2020-07,MCHP 364,"Methyldopa 250mg, Tab",180
+2020-07,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",74
+2020-07,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",307
+2020-07,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",92
+2020-07,MCHP 389,"Albendazole 400mg, Tab",30
+2020-07,MCHP 389,"Methyldopa 250mg, Tab",70
+2020-07,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-07,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2020-07,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-08,CHC 325,"Folic Acid 5mg, Tab",0
+2020-08,CHC 325,"Oral Rehydration Salts (ORS), Sachet",100
+2020-08,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",1600
+2020-08,CHC 352,"Albendazole 400mg, Tab",0
+2020-08,CHC 352,"Folic Acid 5mg, Tab",496
+2020-08,CHC 352,"Methyldopa 250mg, Tab",90
+2020-08,CHC 352,"Oral Rehydration Salts (ORS), Sachet",83
+2020-08,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",885
+2020-08,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",80
+2020-08,CHC 399,"Albendazole 400mg, Tab",117
+2020-08,CHC 399,"Methyldopa 250mg, Tab",100
+2020-08,CHC 399,"Oral Rehydration Salts (ORS), Sachet",154
+2020-08,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",466
+2020-08,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",230
+2020-08,CHC 412,"Albendazole 400mg, Tab",0
+2020-08,CHC 412,"Folic Acid 5mg, Tab",100
+2020-08,CHC 412,"Methyldopa 250mg, Tab",170
+2020-08,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2020-08,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",300
+2020-08,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2020-08,CHC 419,"Albendazole 400mg, Tab",30
+2020-08,CHC 419,"Methyldopa 250mg, Tab",100
+2020-08,CHC 419,"Oral Rehydration Salts (ORS), Sachet",30
+2020-08,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",400
+2020-08,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-08,CHC 432,"Albendazole 400mg, Tab",175
+2020-08,CHC 432,"Oral Rehydration Salts (ORS), Sachet",172
+2020-08,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",800
+2020-08,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",340
+2020-08,CHP 371,"Albendazole 400mg, Tab",35
+2020-08,CHP 371,"Folic Acid 5mg, Tab",0
+2020-08,CHP 371,"Methyldopa 250mg, Tab",35
+2020-08,CHP 371,"Oral Rehydration Salts (ORS), Sachet",60
+2020-08,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",140
+2020-08,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",85
+2020-08,CHP 395,"Albendazole 400mg, Tab",20
+2020-08,CHP 395,"Folic Acid 5mg, Tab",250
+2020-08,CHP 395,"Methyldopa 250mg, Tab",20
+2020-08,CHP 395,"Oral Rehydration Salts (ORS), Sachet",55
+2020-08,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2020-08,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",70
+2020-08,MCHP 364,"Albendazole 400mg, Tab",50
+2020-08,MCHP 364,"Folic Acid 5mg, Tab",394
+2020-08,MCHP 364,"Methyldopa 250mg, Tab",290
+2020-08,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",193
+2020-08,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",75
+2020-08,MCHP 389,"Folic Acid 5mg, Tab",0
+2020-08,MCHP 389,"Methyldopa 250mg, Tab",100
+2020-08,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-08,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2020-08,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-09,CHC 325,"Albendazole 400mg, Tab",261
+2020-09,CHC 325,"Folic Acid 5mg, Tab",246
+2020-09,CHC 325,"Methyldopa 250mg, Tab",6030
+2020-09,CHC 325,"Oral Rehydration Salts (ORS), Sachet",82
+2020-09,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",540
+2020-09,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",2550
+2020-09,CHC 352,"Albendazole 400mg, Tab",54
+2020-09,CHC 352,"Folic Acid 5mg, Tab",484
+2020-09,CHC 352,"Methyldopa 250mg, Tab",170
+2020-09,CHC 352,"Oral Rehydration Salts (ORS), Sachet",38
+2020-09,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1267
+2020-09,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2020-09,CHC 399,"Albendazole 400mg, Tab",115
+2020-09,CHC 399,"Folic Acid 5mg, Tab",230
+2020-09,CHC 399,"Methyldopa 250mg, Tab",0
+2020-09,CHC 399,"Oral Rehydration Salts (ORS), Sachet",109
+2020-09,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",515
+2020-09,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2020-09,CHC 412,"Albendazole 400mg, Tab",179
+2020-09,CHC 412,"Folic Acid 5mg, Tab",0
+2020-09,CHC 412,"Oral Rehydration Salts (ORS), Sachet",168
+2020-09,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",600
+2020-09,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",0
+2020-09,CHC 419,"Albendazole 400mg, Tab",100
+2020-09,CHC 419,"Folic Acid 5mg, Tab",1000
+2020-09,CHC 419,"Methyldopa 250mg, Tab",300
+2020-09,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2020-09,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",800
+2020-09,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-09,CHC 432,"Folic Acid 5mg, Tab",440
+2020-09,CHC 432,"Methyldopa 250mg, Tab",200
+2020-09,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",750
+2020-09,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2020-09,CHP 371,"Albendazole 400mg, Tab",94
+2020-09,CHP 371,"Folic Acid 5mg, Tab",100
+2020-09,CHP 371,"Methyldopa 250mg, Tab",101
+2020-09,CHP 371,"Oral Rehydration Salts (ORS), Sachet",164
+2020-09,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",75
+2020-09,CHP 395,"Albendazole 400mg, Tab",51
+2020-09,CHP 395,"Folic Acid 5mg, Tab",0
+2020-09,CHP 395,"Methyldopa 250mg, Tab",40
+2020-09,CHP 395,"Oral Rehydration Salts (ORS), Sachet",34
+2020-09,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",900
+2020-09,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-09,MCHP 364,"Albendazole 400mg, Tab",49
+2020-09,MCHP 364,"Folic Acid 5mg, Tab",520
+2020-09,MCHP 364,"Methyldopa 250mg, Tab",70
+2020-09,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",280
+2020-09,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",20
+2020-09,MCHP 389,"Albendazole 400mg, Tab",0
+2020-09,MCHP 389,"Folic Acid 5mg, Tab",320
+2020-09,MCHP 389,"Methyldopa 250mg, Tab",40
+2020-09,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-09,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",310
+2020-09,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2020-10,CHC 325,"Albendazole 400mg, Tab",72
+2020-10,CHC 325,"Folic Acid 5mg, Tab",306
+2020-10,CHC 325,"Methyldopa 250mg, Tab",50
+2020-10,CHC 325,"Oral Rehydration Salts (ORS), Sachet",56
+2020-10,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",586
+2020-10,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",80
+2020-10,CHC 352,"Albendazole 400mg, Tab",172
+2020-10,CHC 352,"Folic Acid 5mg, Tab",1074
+2020-10,CHC 352,"Methyldopa 250mg, Tab",160
+2020-10,CHC 352,"Oral Rehydration Salts (ORS), Sachet",140
+2020-10,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1875
+2020-10,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",180
+2020-10,CHC 399,"Albendazole 400mg, Tab",71
+2020-10,CHC 399,"Folic Acid 5mg, Tab",190
+2020-10,CHC 399,"Methyldopa 250mg, Tab",60
+2020-10,CHC 399,"Oral Rehydration Salts (ORS), Sachet",121
+2020-10,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",406
+2020-10,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",30
+2020-10,CHC 412,"Albendazole 400mg, Tab",70
+2020-10,CHC 412,"Folic Acid 5mg, Tab",0
+2020-10,CHC 412,"Methyldopa 250mg, Tab",80
+2020-10,CHC 412,"Oral Rehydration Salts (ORS), Sachet",72
+2020-10,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",270
+2020-10,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",20
+2020-10,CHC 419,"Albendazole 400mg, Tab",200
+2020-10,CHC 419,"Folic Acid 5mg, Tab",300
+2020-10,CHC 419,"Methyldopa 250mg, Tab",200
+2020-10,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2020-10,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",600
+2020-10,CHC 432,"Albendazole 400mg, Tab",40
+2020-10,CHC 432,"Folic Acid 5mg, Tab",390
+2020-10,CHC 432,"Methyldopa 250mg, Tab",140
+2020-10,CHC 432,"Oral Rehydration Salts (ORS), Sachet",155
+2020-10,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",900
+2020-10,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-10,CHP 371,"Albendazole 400mg, Tab",223
+2020-10,CHP 371,"Folic Acid 5mg, Tab",200
+2020-10,CHP 371,"Methyldopa 250mg, Tab",62
+2020-10,CHP 371,"Oral Rehydration Salts (ORS), Sachet",143
+2020-10,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",260
+2020-10,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",25
+2020-10,CHP 395,"Albendazole 400mg, Tab",95
+2020-10,CHP 395,"Folic Acid 5mg, Tab",1046
+2020-10,CHP 395,"Methyldopa 250mg, Tab",80
+2020-10,CHP 395,"Oral Rehydration Salts (ORS), Sachet",58
+2020-10,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2020-10,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",140
+2020-10,MCHP 364,"Albendazole 400mg, Tab",40
+2020-10,MCHP 364,"Folic Acid 5mg, Tab",80
+2020-10,MCHP 364,"Methyldopa 250mg, Tab",90
+2020-10,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",38
+2020-10,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",220
+2020-10,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",0
+2020-10,MCHP 389,"Albendazole 400mg, Tab",38
+2020-10,MCHP 389,"Folic Acid 5mg, Tab",180
+2020-10,MCHP 389,"Methyldopa 250mg, Tab",60
+2020-10,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",46
+2020-10,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",90
+2020-10,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-11,CHC 325,"Albendazole 400mg, Tab",77
+2020-11,CHC 325,"Folic Acid 5mg, Tab",282
+2020-11,CHC 325,"Methyldopa 250mg, Tab",20
+2020-11,CHC 325,"Oral Rehydration Salts (ORS), Sachet",107
+2020-11,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",659
+2020-11,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",30
+2020-11,CHC 352,"Albendazole 400mg, Tab",139
+2020-11,CHC 352,"Folic Acid 5mg, Tab",2091
+2020-11,CHC 352,"Methyldopa 250mg, Tab",280
+2020-11,CHC 352,"Oral Rehydration Salts (ORS), Sachet",220
+2020-11,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1000
+2020-11,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2020-11,CHC 399,"Albendazole 400mg, Tab",67
+2020-11,CHC 399,"Folic Acid 5mg, Tab",140
+2020-11,CHC 399,"Methyldopa 250mg, Tab",140
+2020-11,CHC 399,"Oral Rehydration Salts (ORS), Sachet",107
+2020-11,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",130
+2020-11,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-11,CHC 412,"Albendazole 400mg, Tab",30
+2020-11,CHC 412,"Folic Acid 5mg, Tab",40
+2020-11,CHC 412,"Methyldopa 250mg, Tab",80
+2020-11,CHC 412,"Oral Rehydration Salts (ORS), Sachet",60
+2020-11,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",70
+2020-11,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",1080
+2020-11,CHC 419,"Albendazole 400mg, Tab",400
+2020-11,CHC 419,"Folic Acid 5mg, Tab",1000
+2020-11,CHC 419,"Methyldopa 250mg, Tab",200
+2020-11,CHC 419,"Oral Rehydration Salts (ORS), Sachet",220
+2020-11,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",400
+2020-11,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2020-11,CHC 432,"Albendazole 400mg, Tab",100
+2020-11,CHC 432,"Folic Acid 5mg, Tab",600
+2020-11,CHC 432,"Methyldopa 250mg, Tab",60
+2020-11,CHC 432,"Oral Rehydration Salts (ORS), Sachet",20
+2020-11,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2020-11,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-11,CHP 371,"Albendazole 400mg, Tab",25
+2020-11,CHP 371,"Folic Acid 5mg, Tab",119
+2020-11,CHP 371,"Methyldopa 250mg, Tab",188
+2020-11,CHP 371,"Oral Rehydration Salts (ORS), Sachet",60
+2020-11,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",166
+2020-11,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",65
+2020-11,CHP 395,"Albendazole 400mg, Tab",63
+2020-11,CHP 395,"Folic Acid 5mg, Tab",214
+2020-11,CHP 395,"Methyldopa 250mg, Tab",15
+2020-11,CHP 395,"Oral Rehydration Salts (ORS), Sachet",57
+2020-11,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2020-11,MCHP 364,"Albendazole 400mg, Tab",66
+2020-11,MCHP 364,"Folic Acid 5mg, Tab",31
+2020-11,MCHP 364,"Methyldopa 250mg, Tab",51
+2020-11,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",33
+2020-11,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",260
+2020-11,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",20
+2020-11,MCHP 389,"Albendazole 400mg, Tab",30
+2020-11,MCHP 389,"Folic Acid 5mg, Tab",56
+2020-11,MCHP 389,"Methyldopa 250mg, Tab",20
+2020-11,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",54
+2020-11,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",260
+2020-11,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2020-12,CHC 325,"Albendazole 400mg, Tab",76
+2020-12,CHC 325,"Folic Acid 5mg, Tab",400
+2020-12,CHC 325,"Methyldopa 250mg, Tab",30
+2020-12,CHC 325,"Oral Rehydration Salts (ORS), Sachet",67
+2020-12,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",452
+2020-12,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",146
+2020-12,CHC 352,"Albendazole 400mg, Tab",140
+2020-12,CHC 352,"Folic Acid 5mg, Tab",1469
+2020-12,CHC 352,"Methyldopa 250mg, Tab",140
+2020-12,CHC 352,"Oral Rehydration Salts (ORS), Sachet",181
+2020-12,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",950
+2020-12,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2020-12,CHC 399,"Albendazole 400mg, Tab",53
+2020-12,CHC 399,"Folic Acid 5mg, Tab",630
+2020-12,CHC 399,"Methyldopa 250mg, Tab",100
+2020-12,CHC 399,"Oral Rehydration Salts (ORS), Sachet",147
+2020-12,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",530
+2020-12,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",160
+2020-12,CHC 412,"Albendazole 400mg, Tab",52
+2020-12,CHC 412,"Folic Acid 5mg, Tab",0
+2020-12,CHC 412,"Methyldopa 250mg, Tab",110
+2020-12,CHC 412,"Oral Rehydration Salts (ORS), Sachet",35
+2020-12,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",470
+2020-12,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",95
+2020-12,CHC 419,"Albendazole 400mg, Tab",100
+2020-12,CHC 419,"Folic Acid 5mg, Tab",1000
+2020-12,CHC 419,"Methyldopa 250mg, Tab",200
+2020-12,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2020-12,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",1000
+2020-12,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",600
+2020-12,CHC 432,"Albendazole 400mg, Tab",200
+2020-12,CHC 432,"Folic Acid 5mg, Tab",500
+2020-12,CHC 432,"Methyldopa 250mg, Tab",100
+2020-12,CHC 432,"Oral Rehydration Salts (ORS), Sachet",140
+2020-12,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",900
+2020-12,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2020-12,CHP 371,"Albendazole 400mg, Tab",69
+2020-12,CHP 371,"Folic Acid 5mg, Tab",581
+2020-12,CHP 371,"Methyldopa 250mg, Tab",72
+2020-12,CHP 371,"Oral Rehydration Salts (ORS), Sachet",127
+2020-12,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",654
+2020-12,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2020-12,CHP 395,"Folic Acid 5mg, Tab",210
+2020-12,CHP 395,"Oral Rehydration Salts (ORS), Sachet",8
+2020-12,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",850
+2020-12,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",230
+2020-12,MCHP 364,"Albendazole 400mg, Tab",22
+2020-12,MCHP 364,"Folic Acid 5mg, Tab",0
+2020-12,MCHP 364,"Methyldopa 250mg, Tab",80
+2020-12,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",61
+2020-12,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",300
+2020-12,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",20
+2020-12,MCHP 389,"Albendazole 400mg, Tab",50
+2020-12,MCHP 389,"Folic Acid 5mg, Tab",444
+2020-12,MCHP 389,"Methyldopa 250mg, Tab",60
+2020-12,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2020-12,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",440
+2020-12,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-01,CHC 325,"Albendazole 400mg, Tab",103
+2021-01,CHC 325,"Folic Acid 5mg, Tab",394
+2021-01,CHC 325,"Methyldopa 250mg, Tab",20
+2021-01,CHC 325,"Oral Rehydration Salts (ORS), Sachet",133
+2021-01,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",588
+2021-01,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",148
+2021-01,CHC 352,"Albendazole 400mg, Tab",24
+2021-01,CHC 352,"Folic Acid 5mg, Tab",1504
+2021-01,CHC 352,"Methyldopa 250mg, Tab",140
+2021-01,CHC 352,"Oral Rehydration Salts (ORS), Sachet",157
+2021-01,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1500
+2021-01,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2021-01,CHC 399,"Albendazole 400mg, Tab",74
+2021-01,CHC 399,"Folic Acid 5mg, Tab",460
+2021-01,CHC 399,"Methyldopa 250mg, Tab",60
+2021-01,CHC 399,"Oral Rehydration Salts (ORS), Sachet",122
+2021-01,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",678
+2021-01,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",125
+2021-01,CHC 412,"Albendazole 400mg, Tab",96
+2021-01,CHC 412,"Folic Acid 5mg, Tab",0
+2021-01,CHC 412,"Oral Rehydration Salts (ORS), Sachet",45
+2021-01,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",390
+2021-01,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",105
+2021-01,CHC 419,"Folic Acid 5mg, Tab",800
+2021-01,CHC 419,"Methyldopa 250mg, Tab",200
+2021-01,CHC 419,"Oral Rehydration Salts (ORS), Sachet",150
+2021-01,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",1000
+2021-01,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",600
+2021-01,CHC 432,"Albendazole 400mg, Tab",115
+2021-01,CHC 432,"Folic Acid 5mg, Tab",800
+2021-01,CHC 432,"Methyldopa 250mg, Tab",100
+2021-01,CHC 432,"Oral Rehydration Salts (ORS), Sachet",60
+2021-01,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",1100
+2021-01,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",3000
+2021-01,CHP 371,"Albendazole 400mg, Tab",69
+2021-01,CHP 371,"Folic Acid 5mg, Tab",300
+2021-01,CHP 371,"Methyldopa 250mg, Tab",31
+2021-01,CHP 371,"Oral Rehydration Salts (ORS), Sachet",177
+2021-01,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",666
+2021-01,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",380
+2021-01,CHP 395,"Folic Acid 5mg, Tab",898
+2021-01,CHP 395,"Methyldopa 250mg, Tab",60
+2021-01,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",860
+2021-01,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",245
+2021-01,MCHP 364,"Albendazole 400mg, Tab",110
+2021-01,MCHP 364,"Folic Acid 5mg, Tab",120
+2021-01,MCHP 364,"Methyldopa 250mg, Tab",60
+2021-01,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",68
+2021-01,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",356
+2021-01,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2021-01,MCHP 389,"Folic Acid 5mg, Tab",220
+2021-01,MCHP 389,"Methyldopa 250mg, Tab",20
+2021-01,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",70
+2021-01,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2021-02,CHC 325,"Albendazole 400mg, Tab",131
+2021-02,CHC 325,"Folic Acid 5mg, Tab",172
+2021-02,CHC 325,"Methyldopa 250mg, Tab",20
+2021-02,CHC 325,"Oral Rehydration Salts (ORS), Sachet",62
+2021-02,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",541
+2021-02,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",166
+2021-02,CHC 352,"Folic Acid 5mg, Tab",600
+2021-02,CHC 352,"Methyldopa 250mg, Tab",100
+2021-02,CHC 352,"Oral Rehydration Salts (ORS), Sachet",135
+2021-02,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1201
+2021-02,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",220
+2021-02,CHC 399,"Albendazole 400mg, Tab",21
+2021-02,CHC 399,"Folic Acid 5mg, Tab",2500
+2021-02,CHC 399,"Methyldopa 250mg, Tab",100
+2021-02,CHC 399,"Oral Rehydration Salts (ORS), Sachet",98
+2021-02,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",692
+2021-02,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2021-02,CHC 412,"Albendazole 400mg, Tab",62
+2021-02,CHC 412,"Folic Acid 5mg, Tab",0
+2021-02,CHC 412,"Methyldopa 250mg, Tab",40
+2021-02,CHC 412,"Oral Rehydration Salts (ORS), Sachet",40
+2021-02,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2021-02,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-02,CHC 419,"Methyldopa 250mg, Tab",30
+2021-02,CHC 419,"Oral Rehydration Salts (ORS), Sachet",0
+2021-02,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",105
+2021-02,CHC 432,"Albendazole 400mg, Tab",95
+2021-02,CHC 432,"Folic Acid 5mg, Tab",100
+2021-02,CHC 432,"Methyldopa 250mg, Tab",50
+2021-02,CHC 432,"Oral Rehydration Salts (ORS), Sachet",72
+2021-02,CHP 395,"Folic Acid 5mg, Tab",292
+2021-02,CHP 395,"Methyldopa 250mg, Tab",85
+2021-02,CHP 395,"Oral Rehydration Salts (ORS), Sachet",57
+2021-02,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",480
+2021-02,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",370
+2021-02,MCHP 364,"Albendazole 400mg, Tab",10
+2021-02,MCHP 364,"Folic Acid 5mg, Tab",220
+2021-02,MCHP 364,"Methyldopa 250mg, Tab",70
+2021-02,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",77
+2021-02,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",382
+2021-02,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",116
+2021-02,MCHP 389,"Albendazole 400mg, Tab",50
+2021-02,MCHP 389,"Folic Acid 5mg, Tab",280
+2021-02,MCHP 389,"Methyldopa 250mg, Tab",80
+2021-02,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",30
+2021-02,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",220
+2021-02,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-03,CHC 325,"Folic Acid 5mg, Tab",320
+2021-03,CHC 325,"Methyldopa 250mg, Tab",20
+2021-03,CHC 325,"Oral Rehydration Salts (ORS), Sachet",81
+2021-03,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",640
+2021-03,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",238
+2021-03,CHC 352,"Folic Acid 5mg, Tab",1184
+2021-03,CHC 352,"Methyldopa 250mg, Tab",100
+2021-03,CHC 352,"Oral Rehydration Salts (ORS), Sachet",145
+2021-03,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1349
+2021-03,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",190
+2021-03,CHC 399,"Albendazole 400mg, Tab",67
+2021-03,CHC 399,"Folic Acid 5mg, Tab",440
+2021-03,CHC 399,"Methyldopa 250mg, Tab",120
+2021-03,CHC 399,"Oral Rehydration Salts (ORS), Sachet",200
+2021-03,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",954
+2021-03,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2021-03,CHC 412,"Albendazole 400mg, Tab",111
+2021-03,CHC 412,"Folic Acid 5mg, Tab",256
+2021-03,CHC 412,"Methyldopa 250mg, Tab",140
+2021-03,CHC 412,"Oral Rehydration Salts (ORS), Sachet",80
+2021-03,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",560
+2021-03,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-03,CHC 419,"Albendazole 400mg, Tab",300
+2021-03,CHC 419,"Folic Acid 5mg, Tab",700
+2021-03,CHC 419,"Methyldopa 250mg, Tab",400
+2021-03,CHC 419,"Oral Rehydration Salts (ORS), Sachet",200
+2021-03,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",800
+2021-03,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",800
+2021-03,CHC 432,"Albendazole 400mg, Tab",110
+2021-03,CHC 432,"Folic Acid 5mg, Tab",600
+2021-03,CHC 432,"Methyldopa 250mg, Tab",50
+2021-03,CHC 432,"Oral Rehydration Salts (ORS), Sachet",78
+2021-03,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",360
+2021-03,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2021-03,CHP 371,"Albendazole 400mg, Tab",50
+2021-03,CHP 371,"Folic Acid 5mg, Tab",500
+2021-03,CHP 371,"Methyldopa 250mg, Tab",60
+2021-03,CHP 371,"Oral Rehydration Salts (ORS), Sachet",90
+2021-03,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",422
+2021-03,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",380
+2021-03,CHP 395,"Folic Acid 5mg, Tab",176
+2021-03,CHP 395,"Methyldopa 250mg, Tab",30
+2021-03,CHP 395,"Oral Rehydration Salts (ORS), Sachet",25
+2021-03,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",810
+2021-03,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",115
+2021-03,MCHP 364,"Albendazole 400mg, Tab",64
+2021-03,MCHP 364,"Folic Acid 5mg, Tab",300
+2021-03,MCHP 364,"Methyldopa 250mg, Tab",40
+2021-03,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",148
+2021-03,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",582
+2021-03,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2021-03,MCHP 389,"Albendazole 400mg, Tab",35
+2021-03,MCHP 389,"Folic Acid 5mg, Tab",500
+2021-03,MCHP 389,"Methyldopa 250mg, Tab",20
+2021-03,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2021-03,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",210
+2021-03,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-04,CHC 325,"Albendazole 400mg, Tab",63
+2021-04,CHC 325,"Folic Acid 5mg, Tab",602
+2021-04,CHC 325,"Methyldopa 250mg, Tab",80
+2021-04,CHC 325,"Oral Rehydration Salts (ORS), Sachet",90
+2021-04,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",626
+2021-04,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2021-04,CHC 352,"Albendazole 400mg, Tab",61
+2021-04,CHC 352,"Folic Acid 5mg, Tab",1092
+2021-04,CHC 352,"Methyldopa 250mg, Tab",90
+2021-04,CHC 352,"Oral Rehydration Salts (ORS), Sachet",193
+2021-04,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1400
+2021-04,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2021-04,CHC 399,"Albendazole 400mg, Tab",77
+2021-04,CHC 399,"Folic Acid 5mg, Tab",667
+2021-04,CHC 399,"Methyldopa 250mg, Tab",140
+2021-04,CHC 399,"Oral Rehydration Salts (ORS), Sachet",127
+2021-04,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",828
+2021-04,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",165
+2021-04,CHC 412,"Albendazole 400mg, Tab",25
+2021-04,CHC 412,"Folic Acid 5mg, Tab",344
+2021-04,CHC 412,"Methyldopa 250mg, Tab",20
+2021-04,CHC 412,"Oral Rehydration Salts (ORS), Sachet",85
+2021-04,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",640
+2021-04,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",140
+2021-04,CHC 419,"Albendazole 400mg, Tab",100
+2021-04,CHC 419,"Folic Acid 5mg, Tab",500
+2021-04,CHC 419,"Methyldopa 250mg, Tab",300
+2021-04,CHC 419,"Oral Rehydration Salts (ORS), Sachet",200
+2021-04,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",700
+2021-04,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",1000
+2021-04,CHC 432,"Albendazole 400mg, Tab",100
+2021-04,CHC 432,"Folic Acid 5mg, Tab",700
+2021-04,CHC 432,"Methyldopa 250mg, Tab",100
+2021-04,CHC 432,"Oral Rehydration Salts (ORS), Sachet",100
+2021-04,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",600
+2021-04,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",800
+2021-04,CHP 371,"Albendazole 400mg, Tab",24
+2021-04,CHP 371,"Folic Acid 5mg, Tab",500
+2021-04,CHP 371,"Methyldopa 250mg, Tab",126
+2021-04,CHP 371,"Oral Rehydration Salts (ORS), Sachet",81
+2021-04,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",361
+2021-04,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",95
+2021-04,CHP 395,"Albendazole 400mg, Tab",73
+2021-04,CHP 395,"Folic Acid 5mg, Tab",1000
+2021-04,CHP 395,"Methyldopa 250mg, Tab",45
+2021-04,CHP 395,"Oral Rehydration Salts (ORS), Sachet",70
+2021-04,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",530
+2021-04,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2021-04,MCHP 364,"Albendazole 400mg, Tab",60
+2021-04,MCHP 364,"Folic Acid 5mg, Tab",60
+2021-04,MCHP 364,"Methyldopa 250mg, Tab",100
+2021-04,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",70
+2021-04,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",600
+2021-04,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",70
+2021-04,MCHP 389,"Albendazole 400mg, Tab",40
+2021-04,MCHP 389,"Folic Acid 5mg, Tab",300
+2021-04,MCHP 389,"Methyldopa 250mg, Tab",50
+2021-04,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2021-04,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",320
+2021-04,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2021-05,CHC 325,"Albendazole 400mg, Tab",43
+2021-05,CHC 325,"Folic Acid 5mg, Tab",622
+2021-05,CHC 325,"Methyldopa 250mg, Tab",20
+2021-05,CHC 325,"Oral Rehydration Salts (ORS), Sachet",113
+2021-05,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",610
+2021-05,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",2400
+2021-05,CHC 352,"Albendazole 400mg, Tab",93
+2021-05,CHC 352,"Folic Acid 5mg, Tab",716
+2021-05,CHC 352,"Methyldopa 250mg, Tab",100
+2021-05,CHC 352,"Oral Rehydration Salts (ORS), Sachet",120
+2021-05,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1320
+2021-05,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",80
+2021-05,CHC 412,"Albendazole 400mg, Tab",114
+2021-05,CHC 412,"Folic Acid 5mg, Tab",0
+2021-05,CHC 412,"Methyldopa 250mg, Tab",30
+2021-05,CHC 412,"Oral Rehydration Salts (ORS), Sachet",131
+2021-05,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",814
+2021-05,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2021-05,CHC 419,"Albendazole 400mg, Tab",10
+2021-05,CHC 419,"Folic Acid 5mg, Tab",1000
+2021-05,CHC 419,"Methyldopa 250mg, Tab",200
+2021-05,CHC 419,"Oral Rehydration Salts (ORS), Sachet",500
+2021-05,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2021-05,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",700
+2021-05,CHC 432,"Albendazole 400mg, Tab",100
+2021-05,CHC 432,"Folic Acid 5mg, Tab",500
+2021-05,CHC 432,"Methyldopa 250mg, Tab",200
+2021-05,CHC 432,"Oral Rehydration Salts (ORS), Sachet",150
+2021-05,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",900
+2021-05,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2021-05,CHP 371,"Albendazole 400mg, Tab",32
+2021-05,CHP 371,"Folic Acid 5mg, Tab",600
+2021-05,CHP 371,"Methyldopa 250mg, Tab",141
+2021-05,CHP 371,"Oral Rehydration Salts (ORS), Sachet",63
+2021-05,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",387
+2021-05,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",955
+2021-05,CHP 395,"Albendazole 400mg, Tab",97
+2021-05,CHP 395,"Folic Acid 5mg, Tab",462
+2021-05,CHP 395,"Methyldopa 250mg, Tab",80
+2021-05,CHP 395,"Oral Rehydration Salts (ORS), Sachet",590
+2021-05,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",780
+2021-05,MCHP 364,"Albendazole 400mg, Tab",45
+2021-05,MCHP 364,"Folic Acid 5mg, Tab",250
+2021-05,MCHP 364,"Methyldopa 250mg, Tab",120
+2021-05,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",158
+2021-05,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",700
+2021-05,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2021-05,MCHP 389,"Albendazole 400mg, Tab",51
+2021-05,MCHP 389,"Folic Acid 5mg, Tab",100
+2021-05,MCHP 389,"Methyldopa 250mg, Tab",50
+2021-05,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",62
+2021-05,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",300
+2021-05,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-06,CHC 325,"Albendazole 400mg, Tab",124
+2021-06,CHC 325,"Folic Acid 5mg, Tab",1000
+2021-06,CHC 325,"Methyldopa 250mg, Tab",40
+2021-06,CHC 325,"Oral Rehydration Salts (ORS), Sachet",121
+2021-06,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",1200
+2021-06,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",220
+2021-06,CHC 352,"Albendazole 400mg, Tab",79
+2021-06,CHC 352,"Folic Acid 5mg, Tab",588
+2021-06,CHC 352,"Methyldopa 250mg, Tab",130
+2021-06,CHC 352,"Oral Rehydration Salts (ORS), Sachet",105
+2021-06,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",280
+2021-06,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2021-06,CHC 399,"Albendazole 400mg, Tab",30
+2021-06,CHC 399,"Folic Acid 5mg, Tab",320
+2021-06,CHC 399,"Methyldopa 250mg, Tab",140
+2021-06,CHC 399,"Oral Rehydration Salts (ORS), Sachet",155
+2021-06,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",516
+2021-06,CHC 412,"Albendazole 400mg, Tab",78
+2021-06,CHC 412,"Folic Acid 5mg, Tab",112
+2021-06,CHC 412,"Methyldopa 250mg, Tab",0
+2021-06,CHC 412,"Oral Rehydration Salts (ORS), Sachet",84
+2021-06,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",828
+2021-06,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",270
+2021-06,CHC 419,"Albendazole 400mg, Tab",40
+2021-06,CHC 419,"Methyldopa 250mg, Tab",200
+2021-06,CHC 419,"Oral Rehydration Salts (ORS), Sachet",150
+2021-06,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",1000
+2021-06,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",600
+2021-06,CHC 432,"Albendazole 400mg, Tab",150
+2021-06,CHC 432,"Folic Acid 5mg, Tab",900
+2021-06,CHC 432,"Methyldopa 250mg, Tab",100
+2021-06,CHC 432,"Oral Rehydration Salts (ORS), Sachet",150
+2021-06,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",1000
+2021-06,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",800
+2021-06,CHP 371,"Albendazole 400mg, Tab",21
+2021-06,CHP 371,"Folic Acid 5mg, Tab",400
+2021-06,CHP 371,"Methyldopa 250mg, Tab",10
+2021-06,CHP 371,"Oral Rehydration Salts (ORS), Sachet",201
+2021-06,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",530
+2021-06,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",80
+2021-06,CHP 395,"Albendazole 400mg, Tab",73
+2021-06,CHP 395,"Folic Acid 5mg, Tab",258
+2021-06,CHP 395,"Methyldopa 250mg, Tab",85
+2021-06,CHP 395,"Oral Rehydration Salts (ORS), Sachet",89
+2021-06,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",380
+2021-06,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",195
+2021-06,MCHP 364,"Albendazole 400mg, Tab",15
+2021-06,MCHP 364,"Folic Acid 5mg, Tab",158
+2021-06,MCHP 364,"Methyldopa 250mg, Tab",40
+2021-06,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",108
+2021-06,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",450
+2021-06,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2021-06,MCHP 389,"Albendazole 400mg, Tab",21
+2021-06,MCHP 389,"Folic Acid 5mg, Tab",240
+2021-06,MCHP 389,"Methyldopa 250mg, Tab",100
+2021-06,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2021-06,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",320
+2021-07,CHC 325,"Albendazole 400mg, Tab",58
+2021-07,CHC 325,"Folic Acid 5mg, Tab",760
+2021-07,CHC 325,"Methyldopa 250mg, Tab",90
+2021-07,CHC 325,"Oral Rehydration Salts (ORS), Sachet",170
+2021-07,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",620
+2021-07,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",278
+2021-07,CHC 352,"Albendazole 400mg, Tab",77
+2021-07,CHC 352,"Folic Acid 5mg, Tab",798
+2021-07,CHC 352,"Methyldopa 250mg, Tab",60
+2021-07,CHC 352,"Oral Rehydration Salts (ORS), Sachet",111
+2021-07,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",570
+2021-07,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2021-07,CHC 399,"Albendazole 400mg, Tab",75
+2021-07,CHC 399,"Folic Acid 5mg, Tab",520
+2021-07,CHC 399,"Methyldopa 250mg, Tab",120
+2021-07,CHC 399,"Oral Rehydration Salts (ORS), Sachet",225
+2021-07,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",814
+2021-07,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",160
+2021-07,CHC 412,"Albendazole 400mg, Tab",58
+2021-07,CHC 412,"Folic Acid 5mg, Tab",152
+2021-07,CHC 412,"Methyldopa 250mg, Tab",0
+2021-07,CHC 412,"Oral Rehydration Salts (ORS), Sachet",128
+2021-07,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",959
+2021-07,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2021-07,CHC 419,"Albendazole 400mg, Tab",100
+2021-07,CHC 419,"Folic Acid 5mg, Tab",1000
+2021-07,CHC 419,"Methyldopa 250mg, Tab",200
+2021-07,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2021-07,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",1000
+2021-07,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2021-07,CHC 432,"Albendazole 400mg, Tab",200
+2021-07,CHC 432,"Folic Acid 5mg, Tab",900
+2021-07,CHC 432,"Methyldopa 250mg, Tab",100
+2021-07,CHC 432,"Oral Rehydration Salts (ORS), Sachet",200
+2021-07,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",800
+2021-07,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",400
+2021-07,CHP 371,"Albendazole 400mg, Tab",11
+2021-07,CHP 371,"Folic Acid 5mg, Tab",150
+2021-07,CHP 371,"Methyldopa 250mg, Tab",50
+2021-07,CHP 371,"Oral Rehydration Salts (ORS), Sachet",279
+2021-07,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",336
+2021-07,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",20
+2021-07,CHP 395,"Albendazole 400mg, Tab",81
+2021-07,CHP 395,"Folic Acid 5mg, Tab",190
+2021-07,CHP 395,"Methyldopa 250mg, Tab",15
+2021-07,CHP 395,"Oral Rehydration Salts (ORS), Sachet",105
+2021-07,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",130
+2021-07,MCHP 364,"Albendazole 400mg, Tab",10
+2021-07,MCHP 364,"Folic Acid 5mg, Tab",130
+2021-07,MCHP 364,"Methyldopa 250mg, Tab",20
+2021-07,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",72
+2021-07,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",590
+2021-07,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",40
+2021-07,MCHP 389,"Albendazole 400mg, Tab",21
+2021-07,MCHP 389,"Folic Acid 5mg, Tab",360
+2021-07,MCHP 389,"Methyldopa 250mg, Tab",30
+2021-07,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",38
+2021-07,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",150
+2021-07,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-08,CHC 325,"Albendazole 400mg, Tab",54
+2021-08,CHC 325,"Folic Acid 5mg, Tab",590
+2021-08,CHC 325,"Methyldopa 250mg, Tab",0
+2021-08,CHC 325,"Oral Rehydration Salts (ORS), Sachet",167
+2021-08,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",654
+2021-08,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",330
+2021-08,CHC 352,"Albendazole 400mg, Tab",67
+2021-08,CHC 352,"Folic Acid 5mg, Tab",941
+2021-08,CHC 352,"Methyldopa 250mg, Tab",160
+2021-08,CHC 352,"Oral Rehydration Salts (ORS), Sachet",145
+2021-08,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1060
+2021-08,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",90
+2021-08,CHC 412,"Albendazole 400mg, Tab",47
+2021-08,CHC 412,"Folic Acid 5mg, Tab",136
+2021-08,CHC 412,"Methyldopa 250mg, Tab",120
+2021-08,CHC 412,"Oral Rehydration Salts (ORS), Sachet",72
+2021-08,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",299
+2021-08,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",330
+2021-08,CHC 432,"Albendazole 400mg, Tab",200
+2021-08,CHC 432,"Folic Acid 5mg, Tab",500
+2021-08,CHC 432,"Methyldopa 250mg, Tab",150
+2021-08,CHC 432,"Oral Rehydration Salts (ORS), Sachet",140
+2021-08,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",800
+2021-08,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2021-08,CHP 395,"Albendazole 400mg, Tab",95
+2021-08,CHP 395,"Methyldopa 250mg, Tab",0
+2021-08,CHP 395,"Oral Rehydration Salts (ORS), Sachet",93
+2021-08,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",1130
+2021-08,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2021-08,MCHP 364,"Albendazole 400mg, Tab",20
+2021-08,MCHP 364,"Folic Acid 5mg, Tab",240
+2021-08,MCHP 364,"Methyldopa 250mg, Tab",20
+2021-08,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",86
+2021-08,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",570
+2021-08,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",250
+2021-09,CHC 325,"Albendazole 400mg, Tab",83
+2021-09,CHC 325,"Folic Acid 5mg, Tab",1869
+2021-09,CHC 325,"Methyldopa 250mg, Tab",0
+2021-09,CHC 325,"Oral Rehydration Salts (ORS), Sachet",101
+2021-09,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",906
+2021-09,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",280
+2021-09,CHC 399,"Albendazole 400mg, Tab",35
+2021-09,CHC 399,"Folic Acid 5mg, Tab",1010
+2021-09,CHC 399,"Methyldopa 250mg, Tab",200
+2021-09,CHC 399,"Oral Rehydration Salts (ORS), Sachet",172
+2021-09,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",278
+2021-09,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",180
+2021-09,CHC 412,"Albendazole 400mg, Tab",21
+2021-09,CHC 412,"Folic Acid 5mg, Tab",28
+2021-09,CHC 412,"Methyldopa 250mg, Tab",170
+2021-09,CHC 412,"Oral Rehydration Salts (ORS), Sachet",183
+2021-09,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",970
+2021-09,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-09,CHC 419,"Albendazole 400mg, Tab",100
+2021-09,CHC 419,"Folic Acid 5mg, Tab",1000
+2021-09,CHC 419,"Methyldopa 250mg, Tab",300
+2021-09,CHC 419,"Oral Rehydration Salts (ORS), Sachet",300
+2021-09,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",600
+2021-09,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2021-09,CHC 432,"Albendazole 400mg, Tab",105
+2021-09,CHC 432,"Folic Acid 5mg, Tab",800
+2021-09,CHC 432,"Methyldopa 250mg, Tab",150
+2021-09,CHC 432,"Oral Rehydration Salts (ORS), Sachet",101
+2021-09,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",900
+2021-09,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",1200
+2021-09,CHP 371,"Albendazole 400mg, Tab",20
+2021-09,CHP 371,"Folic Acid 5mg, Tab",150
+2021-09,CHP 371,"Methyldopa 250mg, Tab",100
+2021-09,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",336
+2021-09,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",15
+2021-09,CHP 395,"Albendazole 400mg, Tab",68
+2021-09,CHP 395,"Folic Acid 5mg, Tab",562
+2021-09,CHP 395,"Methyldopa 250mg, Tab",22
+2021-09,CHP 395,"Oral Rehydration Salts (ORS), Sachet",49
+2021-09,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",700
+2021-09,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2021-09,MCHP 364,"Albendazole 400mg, Tab",35
+2021-09,MCHP 364,"Folic Acid 5mg, Tab",25
+2021-09,MCHP 364,"Methyldopa 250mg, Tab",60
+2021-09,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",40
+2021-09,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",370
+2021-09,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",74
+2021-09,MCHP 389,"Albendazole 400mg, Tab",38
+2021-09,MCHP 389,"Folic Acid 5mg, Tab",250
+2021-09,MCHP 389,"Methyldopa 250mg, Tab",60
+2021-09,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2021-09,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",520
+2021-09,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-10,CHC 325,"Albendazole 400mg, Tab",83
+2021-10,CHC 325,"Folic Acid 5mg, Tab",594
+2021-10,CHC 325,"Methyldopa 250mg, Tab",20
+2021-10,CHC 325,"Oral Rehydration Salts (ORS), Sachet",10
+2021-10,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",722
+2021-10,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",146
+2021-10,CHC 352,"Albendazole 400mg, Tab",75
+2021-10,CHC 352,"Folic Acid 5mg, Tab",958
+2021-10,CHC 352,"Methyldopa 250mg, Tab",80
+2021-10,CHC 352,"Oral Rehydration Salts (ORS), Sachet",110
+2021-10,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",810
+2021-10,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",40
+2021-10,CHC 399,"Albendazole 400mg, Tab",53
+2021-10,CHC 399,"Methyldopa 250mg, Tab",200
+2021-10,CHC 399,"Oral Rehydration Salts (ORS), Sachet",247
+2021-10,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",250
+2021-10,CHC 412,"Albendazole 400mg, Tab",47
+2021-10,CHC 412,"Folic Acid 5mg, Tab",56
+2021-10,CHC 412,"Methyldopa 250mg, Tab",170
+2021-10,CHC 412,"Oral Rehydration Salts (ORS), Sachet",159
+2021-10,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",630
+2021-10,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",15
+2021-10,CHC 419,"Albendazole 400mg, Tab",100
+2021-10,CHC 419,"Folic Acid 5mg, Tab",30
+2021-10,CHC 419,"Methyldopa 250mg, Tab",100
+2021-10,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2021-10,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",700
+2021-10,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2021-10,CHC 432,"Albendazole 400mg, Tab",160
+2021-10,CHC 432,"Folic Acid 5mg, Tab",900
+2021-10,CHC 432,"Methyldopa 250mg, Tab",160
+2021-10,CHC 432,"Oral Rehydration Salts (ORS), Sachet",109
+2021-10,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",700
+2021-10,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",400
+2021-10,CHP 371,"Albendazole 400mg, Tab",15
+2021-10,CHP 371,"Folic Acid 5mg, Tab",400
+2021-10,CHP 371,"Methyldopa 250mg, Tab",30
+2021-10,CHP 371,"Oral Rehydration Salts (ORS), Sachet",167
+2021-10,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",370
+2021-10,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",65
+2021-10,CHP 395,"Albendazole 400mg, Tab",113
+2021-10,CHP 395,"Folic Acid 5mg, Tab",5188
+2021-10,CHP 395,"Methyldopa 250mg, Tab",15
+2021-10,CHP 395,"Oral Rehydration Salts (ORS), Sachet",0
+2021-10,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",680
+2021-10,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",340
+2021-10,MCHP 389,"Albendazole 400mg, Tab",55
+2021-10,MCHP 389,"Folic Acid 5mg, Tab",230
+2021-10,MCHP 389,"Methyldopa 250mg, Tab",40
+2021-10,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2021-10,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",180
+2021-10,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-11,CHC 325,"Albendazole 400mg, Tab",108
+2021-11,CHC 325,"Folic Acid 5mg, Tab",660
+2021-11,CHC 325,"Methyldopa 250mg, Tab",60
+2021-11,CHC 325,"Oral Rehydration Salts (ORS), Sachet",90
+2021-11,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",990
+2021-11,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2021-11,CHC 352,"Albendazole 400mg, Tab",85
+2021-11,CHC 352,"Folic Acid 5mg, Tab",1058
+2021-11,CHC 352,"Methyldopa 250mg, Tab",120
+2021-11,CHC 352,"Oral Rehydration Salts (ORS), Sachet",125
+2021-11,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",190
+2021-11,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",80
+2021-11,CHC 399,"Albendazole 400mg, Tab",54
+2021-11,CHC 399,"Methyldopa 250mg, Tab",40
+2021-11,CHC 399,"Oral Rehydration Salts (ORS), Sachet",161
+2021-11,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",140
+2021-11,CHC 412,"Albendazole 400mg, Tab",15
+2021-11,CHC 412,"Folic Acid 5mg, Tab",140
+2021-11,CHC 412,"Methyldopa 250mg, Tab",240
+2021-11,CHC 412,"Oral Rehydration Salts (ORS), Sachet",192
+2021-11,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",245
+2021-11,CHC 419,"Albendazole 400mg, Tab",60
+2021-11,CHC 419,"Folic Acid 5mg, Tab",1000
+2021-11,CHC 419,"Methyldopa 250mg, Tab",100
+2021-11,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2021-11,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",600
+2021-11,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2021-11,CHC 432,"Albendazole 400mg, Tab",50
+2021-11,CHC 432,"Folic Acid 5mg, Tab",500
+2021-11,CHC 432,"Methyldopa 250mg, Tab",140
+2021-11,CHC 432,"Oral Rehydration Salts (ORS), Sachet",100
+2021-11,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",300
+2021-11,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",350
+2021-11,CHP 371,"Albendazole 400mg, Tab",53
+2021-11,CHP 371,"Folic Acid 5mg, Tab",1000
+2021-11,CHP 371,"Methyldopa 250mg, Tab",0
+2021-11,CHP 371,"Oral Rehydration Salts (ORS), Sachet",56
+2021-11,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",230
+2021-11,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",225
+2021-11,CHP 395,"Albendazole 400mg, Tab",95
+2021-11,CHP 395,"Folic Acid 5mg, Tab",670
+2021-11,CHP 395,"Methyldopa 250mg, Tab",15
+2021-11,CHP 395,"Oral Rehydration Salts (ORS), Sachet",0
+2021-11,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",320
+2021-11,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2021-11,MCHP 364,"Albendazole 400mg, Tab",85
+2021-11,MCHP 364,"Folic Acid 5mg, Tab",100
+2021-11,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",61
+2021-11,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",318
+2021-11,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-11,MCHP 389,"Albendazole 400mg, Tab",50
+2021-11,MCHP 389,"Folic Acid 5mg, Tab",360
+2021-11,MCHP 389,"Methyldopa 250mg, Tab",100
+2021-11,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2021-11,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2021-12,CHC 325,"Albendazole 400mg, Tab",66
+2021-12,CHC 325,"Folic Acid 5mg, Tab",228
+2021-12,CHC 325,"Methyldopa 250mg, Tab",30
+2021-12,CHC 325,"Oral Rehydration Salts (ORS), Sachet",53
+2021-12,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",707
+2021-12,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",126
+2021-12,CHC 352,"Albendazole 400mg, Tab",75
+2021-12,CHC 352,"Folic Acid 5mg, Tab",1332
+2021-12,CHC 352,"Methyldopa 250mg, Tab",100
+2021-12,CHC 352,"Oral Rehydration Salts (ORS), Sachet",156
+2021-12,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2021-12,CHC 399,"Albendazole 400mg, Tab",55
+2021-12,CHC 399,"Folic Acid 5mg, Tab",651
+2021-12,CHC 399,"Methyldopa 250mg, Tab",100
+2021-12,CHC 399,"Oral Rehydration Salts (ORS), Sachet",165
+2021-12,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",260
+2021-12,CHC 412,"Albendazole 400mg, Tab",26
+2021-12,CHC 412,"Folic Acid 5mg, Tab",546
+2021-12,CHC 412,"Methyldopa 250mg, Tab",270
+2021-12,CHC 412,"Oral Rehydration Salts (ORS), Sachet",265
+2021-12,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",185
+2021-12,CHC 419,"Albendazole 400mg, Tab",100
+2021-12,CHC 419,"Folic Acid 5mg, Tab",500
+2021-12,CHC 419,"Methyldopa 250mg, Tab",200
+2021-12,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2021-12,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",400
+2021-12,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2021-12,CHC 432,"Albendazole 400mg, Tab",130
+2021-12,CHC 432,"Folic Acid 5mg, Tab",500
+2021-12,CHC 432,"Methyldopa 250mg, Tab",100
+2021-12,CHC 432,"Oral Rehydration Salts (ORS), Sachet",180
+2021-12,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",650
+2021-12,CHP 371,"Albendazole 400mg, Tab",29
+2021-12,CHP 371,"Methyldopa 250mg, Tab",186
+2021-12,CHP 371,"Oral Rehydration Salts (ORS), Sachet",100
+2021-12,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",300
+2021-12,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",140
+2021-12,CHP 395,"Albendazole 400mg, Tab",73
+2021-12,CHP 395,"Folic Acid 5mg, Tab",246
+2021-12,CHP 395,"Methyldopa 250mg, Tab",20
+2021-12,CHP 395,"Oral Rehydration Salts (ORS), Sachet",47
+2021-12,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",72
+2021-12,MCHP 364,"Albendazole 400mg, Tab",15
+2021-12,MCHP 364,"Folic Acid 5mg, Tab",50
+2021-12,MCHP 364,"Methyldopa 250mg, Tab",0
+2021-12,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",56
+2021-12,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",188
+2021-12,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2021-12,MCHP 389,"Albendazole 400mg, Tab",24
+2021-12,MCHP 389,"Folic Acid 5mg, Tab",160
+2021-12,MCHP 389,"Methyldopa 250mg, Tab",60
+2021-12,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2021-12,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-01,CHC 325,"Albendazole 400mg, Tab",70
+2022-01,CHC 325,"Folic Acid 5mg, Tab",680
+2022-01,CHC 325,"Methyldopa 250mg, Tab",100
+2022-01,CHC 325,"Oral Rehydration Salts (ORS), Sachet",96
+2022-01,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",632
+2022-01,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",349
+2022-01,CHC 352,"Albendazole 400mg, Tab",0
+2022-01,CHC 352,"Folic Acid 5mg, Tab",297
+2022-01,CHC 352,"Methyldopa 250mg, Tab",0
+2022-01,CHC 352,"Oral Rehydration Salts (ORS), Sachet",164
+2022-01,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",340
+2022-01,CHC 399,"Albendazole 400mg, Tab",54
+2022-01,CHC 399,"Folic Acid 5mg, Tab",810
+2022-01,CHC 399,"Methyldopa 250mg, Tab",30
+2022-01,CHC 399,"Oral Rehydration Salts (ORS), Sachet",162
+2022-01,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",260
+2022-01,CHC 412,"Albendazole 400mg, Tab",17
+2022-01,CHC 412,"Folic Acid 5mg, Tab",560
+2022-01,CHC 412,"Oral Rehydration Salts (ORS), Sachet",258
+2022-01,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",240
+2022-01,CHC 419,"Albendazole 400mg, Tab",200
+2022-01,CHC 419,"Folic Acid 5mg, Tab",800
+2022-01,CHC 419,"Methyldopa 250mg, Tab",30
+2022-01,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2022-01,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2022-01,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2022-01,CHC 432,"Albendazole 400mg, Tab",220
+2022-01,CHC 432,"Folic Acid 5mg, Tab",500
+2022-01,CHC 432,"Methyldopa 250mg, Tab",110
+2022-01,CHC 432,"Oral Rehydration Salts (ORS), Sachet",170
+2022-01,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",400
+2022-01,CHP 371,"Albendazole 400mg, Tab",42
+2022-01,CHP 371,"Methyldopa 250mg, Tab",94
+2022-01,CHP 371,"Oral Rehydration Salts (ORS), Sachet",150
+2022-01,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",400
+2022-01,CHP 395,"Albendazole 400mg, Tab",75
+2022-01,CHP 395,"Folic Acid 5mg, Tab",892
+2022-01,CHP 395,"Methyldopa 250mg, Tab",30
+2022-01,CHP 395,"Oral Rehydration Salts (ORS), Sachet",41
+2022-01,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-01,MCHP 364,"Albendazole 400mg, Tab",33
+2022-01,MCHP 364,"Folic Acid 5mg, Tab",110
+2022-01,MCHP 364,"Methyldopa 250mg, Tab",100
+2022-01,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",70
+2022-01,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-01,MCHP 389,"Albendazole 400mg, Tab",35
+2022-01,MCHP 389,"Folic Acid 5mg, Tab",140
+2022-01,MCHP 389,"Methyldopa 250mg, Tab",40
+2022-01,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",68
+2022-01,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-02,CHC 325,"Albendazole 400mg, Tab",80
+2022-02,CHC 325,"Folic Acid 5mg, Tab",530
+2022-02,CHC 325,"Methyldopa 250mg, Tab",60
+2022-02,CHC 325,"Oral Rehydration Salts (ORS), Sachet",180
+2022-02,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",1016
+2022-02,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",280
+2022-02,CHC 352,"Albendazole 400mg, Tab",138
+2022-02,CHC 352,"Folic Acid 5mg, Tab",520
+2022-02,CHC 352,"Methyldopa 250mg, Tab",40
+2022-02,CHC 352,"Oral Rehydration Salts (ORS), Sachet",168
+2022-02,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",375
+2022-02,CHC 399,"Albendazole 400mg, Tab",41
+2022-02,CHC 399,"Folic Acid 5mg, Tab",121
+2022-02,CHC 399,"Methyldopa 250mg, Tab",10
+2022-02,CHC 399,"Oral Rehydration Salts (ORS), Sachet",151
+2022-02,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",230
+2022-02,CHC 412,"Albendazole 400mg, Tab",3
+2022-02,CHC 412,"Folic Acid 5mg, Tab",800
+2022-02,CHC 412,"Oral Rehydration Salts (ORS), Sachet",200
+2022-02,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",400
+2022-02,CHC 419,"Albendazole 400mg, Tab",200
+2022-02,CHC 419,"Folic Acid 5mg, Tab",300
+2022-02,CHC 419,"Methyldopa 250mg, Tab",100
+2022-02,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2022-02,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",300
+2022-02,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",400
+2022-02,CHC 432,"Albendazole 400mg, Tab",200
+2022-02,CHC 432,"Folic Acid 5mg, Tab",500
+2022-02,CHC 432,"Methyldopa 250mg, Tab",100
+2022-02,CHC 432,"Oral Rehydration Salts (ORS), Sachet",100
+2022-02,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-02,CHP 371,"Albendazole 400mg, Tab",26
+2022-02,CHP 371,"Methyldopa 250mg, Tab",214
+2022-02,CHP 371,"Oral Rehydration Salts (ORS), Sachet",109
+2022-02,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",310
+2022-02,CHP 395,"Albendazole 400mg, Tab",70
+2022-02,CHP 395,"Folic Acid 5mg, Tab",540
+2022-02,CHP 395,"Methyldopa 250mg, Tab",120
+2022-02,CHP 395,"Oral Rehydration Salts (ORS), Sachet",145
+2022-02,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",121
+2022-02,MCHP 364,"Albendazole 400mg, Tab",43
+2022-02,MCHP 364,"Folic Acid 5mg, Tab",40
+2022-02,MCHP 364,"Methyldopa 250mg, Tab",40
+2022-02,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",45
+2022-02,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-02,MCHP 389,"Albendazole 400mg, Tab",32
+2022-02,MCHP 389,"Folic Acid 5mg, Tab",100
+2022-02,MCHP 389,"Methyldopa 250mg, Tab",100
+2022-02,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",102
+2022-02,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2022-03,CHC 325,"Albendazole 400mg, Tab",91
+2022-03,CHC 325,"Folic Acid 5mg, Tab",174
+2022-03,CHC 325,"Methyldopa 250mg, Tab",180
+2022-03,CHC 325,"Oral Rehydration Salts (ORS), Sachet",50
+2022-03,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",970
+2022-03,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",144
+2022-03,CHC 352,"Albendazole 400mg, Tab",68
+2022-03,CHC 352,"Folic Acid 5mg, Tab",480
+2022-03,CHC 352,"Methyldopa 250mg, Tab",50
+2022-03,CHC 352,"Oral Rehydration Salts (ORS), Sachet",267
+2022-03,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",310
+2022-03,CHC 399,"Albendazole 400mg, Tab",63
+2022-03,CHC 399,"Oral Rehydration Salts (ORS), Sachet",150
+2022-03,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",310
+2022-03,CHC 412,"Albendazole 400mg, Tab",30
+2022-03,CHC 412,"Folic Acid 5mg, Tab",470
+2022-03,CHC 412,"Oral Rehydration Salts (ORS), Sachet",248
+2022-03,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",415
+2022-03,CHC 419,"Albendazole 400mg, Tab",200
+2022-03,CHC 419,"Folic Acid 5mg, Tab",300
+2022-03,CHC 419,"Methyldopa 250mg, Tab",100
+2022-03,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2022-03,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2022-03,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2022-03,CHC 432,"Albendazole 400mg, Tab",145
+2022-03,CHC 432,"Folic Acid 5mg, Tab",328
+2022-03,CHC 432,"Methyldopa 250mg, Tab",90
+2022-03,CHC 432,"Oral Rehydration Salts (ORS), Sachet",100
+2022-03,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",170
+2022-03,CHP 371,"Albendazole 400mg, Tab",0
+2022-03,CHP 371,"Methyldopa 250mg, Tab",140
+2022-03,CHP 371,"Oral Rehydration Salts (ORS), Sachet",297
+2022-03,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",430
+2022-03,CHP 395,"Albendazole 400mg, Tab",49
+2022-03,CHP 395,"Folic Acid 5mg, Tab",272
+2022-03,CHP 395,"Methyldopa 250mg, Tab",30
+2022-03,CHP 395,"Oral Rehydration Salts (ORS), Sachet",42
+2022-03,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",133
+2022-03,MCHP 364,"Albendazole 400mg, Tab",67
+2022-03,MCHP 364,"Folic Acid 5mg, Tab",110
+2022-03,MCHP 364,"Methyldopa 250mg, Tab",100
+2022-03,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",100
+2022-03,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",148
+2022-03,MCHP 389,"Albendazole 400mg, Tab",45
+2022-03,MCHP 389,"Folic Acid 5mg, Tab",100
+2022-03,MCHP 389,"Methyldopa 250mg, Tab",40
+2022-03,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",130
+2022-03,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2022-05,CHC 325,"Albendazole 400mg, Tab",84
+2022-05,CHC 325,"Folic Acid 5mg, Tab",222
+2022-05,CHC 325,"Methyldopa 250mg, Tab",60
+2022-05,CHC 325,"Oral Rehydration Salts (ORS), Sachet",89
+2022-05,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",1250
+2022-05,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",433
+2022-05,CHC 352,"Albendazole 400mg, Tab",142
+2022-05,CHC 352,"Folic Acid 5mg, Tab",1658
+2022-05,CHC 352,"Methyldopa 250mg, Tab",100
+2022-05,CHC 352,"Oral Rehydration Salts (ORS), Sachet",295
+2022-05,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",800
+2022-05,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",285
+2022-05,CHC 399,"Albendazole 400mg, Tab",89
+2022-05,CHC 399,"Folic Acid 5mg, Tab",1010
+2022-05,CHC 399,"Methyldopa 250mg, Tab",100
+2022-05,CHC 399,"Oral Rehydration Salts (ORS), Sachet",159
+2022-05,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",486
+2022-05,CHC 412,"Albendazole 400mg, Tab",12
+2022-05,CHC 412,"Folic Acid 5mg, Tab",500
+2022-05,CHC 412,"Methyldopa 250mg, Tab",0
+2022-05,CHC 412,"Oral Rehydration Salts (ORS), Sachet",160
+2022-05,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",250
+2022-05,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2022-05,CHC 419,"Folic Acid 5mg, Tab",1000
+2022-05,CHC 419,"Methyldopa 250mg, Tab",200
+2022-05,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2022-05,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2022-05,CHC 432,"Albendazole 400mg, Tab",480
+2022-05,CHC 432,"Folic Acid 5mg, Tab",1200
+2022-05,CHC 432,"Methyldopa 250mg, Tab",95
+2022-05,CHC 432,"Oral Rehydration Salts (ORS), Sachet",15
+2022-05,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",450
+2022-05,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2022-05,CHP 371,"Albendazole 400mg, Tab",73
+2022-05,CHP 371,"Folic Acid 5mg, Tab",657
+2022-05,CHP 371,"Methyldopa 250mg, Tab",0
+2022-05,CHP 371,"Oral Rehydration Salts (ORS), Sachet",90
+2022-05,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2022-05,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2022-05,CHP 395,"Albendazole 400mg, Tab",64
+2022-05,CHP 395,"Folic Acid 5mg, Tab",224
+2022-05,CHP 395,"Methyldopa 250mg, Tab",65
+2022-05,CHP 395,"Oral Rehydration Salts (ORS), Sachet",132
+2022-05,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",310
+2022-05,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",159
+2022-05,MCHP 364,"Albendazole 400mg, Tab",70
+2022-05,MCHP 364,"Folic Acid 5mg, Tab",90
+2022-05,MCHP 364,"Methyldopa 250mg, Tab",0
+2022-05,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",66
+2022-05,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2022-05,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-05,MCHP 389,"Albendazole 400mg, Tab",41
+2022-05,MCHP 389,"Folic Acid 5mg, Tab",100
+2022-05,MCHP 389,"Methyldopa 250mg, Tab",100
+2022-05,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2022-05,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",690
+2022-05,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",130
+2022-06,CHC 325,"Folic Acid 5mg, Tab",156
+2022-06,CHC 325,"Methyldopa 250mg, Tab",100
+2022-06,CHC 325,"Oral Rehydration Salts (ORS), Sachet",154
+2022-06,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",663
+2022-06,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",438
+2022-06,CHC 352,"Albendazole 400mg, Tab",72
+2022-06,CHC 352,"Methyldopa 250mg, Tab",0
+2022-06,CHC 352,"Oral Rehydration Salts (ORS), Sachet",182
+2022-06,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",1060
+2022-06,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",180
+2022-06,CHC 399,"Albendazole 400mg, Tab",89
+2022-06,CHC 412,"Albendazole 400mg, Tab",21
+2022-06,CHC 412,"Folic Acid 5mg, Tab",1300
+2022-06,CHC 412,"Methyldopa 250mg, Tab",400
+2022-06,CHC 412,"Oral Rehydration Salts (ORS), Sachet",90
+2022-06,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2022-06,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-06,CHC 419,"Albendazole 400mg, Tab",200
+2022-06,CHC 419,"Folic Acid 5mg, Tab",1000
+2022-06,CHC 419,"Methyldopa 250mg, Tab",400
+2022-06,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2022-06,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2022-06,CHC 432,"Albendazole 400mg, Tab",156
+2022-06,CHC 432,"Folic Acid 5mg, Tab",622
+2022-06,CHC 432,"Methyldopa 250mg, Tab",105
+2022-06,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2022-06,CHP 371,"Albendazole 400mg, Tab",480
+2022-06,CHP 371,"Folic Acid 5mg, Tab",1033
+2022-06,CHP 371,"Methyldopa 250mg, Tab",500
+2022-06,CHP 371,"Oral Rehydration Salts (ORS), Sachet",173
+2022-06,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",207
+2022-06,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",282
+2022-06,CHP 395,"Albendazole 400mg, Tab",208
+2022-06,CHP 395,"Folic Acid 5mg, Tab",630
+2022-06,CHP 395,"Methyldopa 250mg, Tab",75
+2022-06,CHP 395,"Oral Rehydration Salts (ORS), Sachet",92
+2022-06,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",690
+2022-06,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",118
+2022-06,MCHP 364,"Albendazole 400mg, Tab",100
+2022-06,MCHP 364,"Folic Acid 5mg, Tab",500
+2022-06,MCHP 364,"Methyldopa 250mg, Tab",50
+2022-06,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",56
+2022-06,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",386
+2022-06,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2022-06,MCHP 389,"Albendazole 400mg, Tab",43
+2022-06,MCHP 389,"Folic Acid 5mg, Tab",48
+2022-06,MCHP 389,"Methyldopa 250mg, Tab",100
+2022-06,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2022-06,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",170
+2022-07,CHC 325,"Albendazole 400mg, Tab",146
+2022-07,CHC 325,"Folic Acid 5mg, Tab",1000
+2022-07,CHC 325,"Methyldopa 250mg, Tab",110
+2022-07,CHC 325,"Oral Rehydration Salts (ORS), Sachet",100
+2022-07,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2022-07,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2022-07,CHC 352,"Folic Acid 5mg, Tab",1290
+2022-07,CHC 352,"Methyldopa 250mg, Tab",140
+2022-07,CHC 352,"Oral Rehydration Salts (ORS), Sachet",225
+2022-07,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",240
+2022-07,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-07,CHC 399,"Albendazole 400mg, Tab",16
+2022-07,CHC 399,"Oral Rehydration Salts (ORS), Sachet",63
+2022-07,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",190
+2022-07,CHC 412,"Albendazole 400mg, Tab",14
+2022-07,CHC 412,"Folic Acid 5mg, Tab",700
+2022-07,CHC 412,"Methyldopa 250mg, Tab",0
+2022-07,CHC 412,"Oral Rehydration Salts (ORS), Sachet",0
+2022-07,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",0
+2022-07,CHC 419,"Albendazole 400mg, Tab",100
+2022-07,CHC 419,"Folic Acid 5mg, Tab",1000
+2022-07,CHC 419,"Methyldopa 250mg, Tab",100
+2022-07,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2022-07,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2022-07,CHC 432,"Albendazole 400mg, Tab",64
+2022-07,CHC 432,"Folic Acid 5mg, Tab",1150
+2022-07,CHC 432,"Oral Rehydration Salts (ORS), Sachet",120
+2022-07,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",40
+2022-07,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",140
+2022-07,CHP 371,"Albendazole 400mg, Tab",41
+2022-07,CHP 371,"Folic Acid 5mg, Tab",500
+2022-07,CHP 371,"Methyldopa 250mg, Tab",100
+2022-07,CHP 371,"Oral Rehydration Salts (ORS), Sachet",0
+2022-07,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",123
+2022-07,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",65
+2022-07,CHP 395,"Albendazole 400mg, Tab",93
+2022-07,CHP 395,"Folic Acid 5mg, Tab",426
+2022-07,CHP 395,"Oral Rehydration Salts (ORS), Sachet",56
+2022-07,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",73
+2022-07,MCHP 364,"Albendazole 400mg, Tab",73
+2022-07,MCHP 364,"Folic Acid 5mg, Tab",100
+2022-07,MCHP 364,"Methyldopa 250mg, Tab",0
+2022-07,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",120
+2022-07,MCHP 364,"Paracetamol (Acetaminophen) 500mg, Tab",364
+2022-07,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2022-07,MCHP 389,"Albendazole 400mg, Tab",100
+2022-07,MCHP 389,"Folic Acid 5mg, Tab",52
+2022-07,MCHP 389,"Methyldopa 250mg, Tab",100
+2022-07,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2022-07,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-08,CHC 325,"Albendazole 400mg, Tab",116
+2022-08,CHC 325,"Folic Acid 5mg, Tab",260
+2022-08,CHC 325,"Methyldopa 250mg, Tab",130
+2022-08,CHC 325,"Oral Rehydration Salts (ORS), Sachet",50
+2022-08,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2022-08,CHC 412,"Albendazole 400mg, Tab",35
+2022-08,CHC 412,"Folic Acid 5mg, Tab",0
+2022-08,CHC 412,"Methyldopa 250mg, Tab",0
+2022-08,CHC 412,"Oral Rehydration Salts (ORS), Sachet",0
+2022-08,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",800
+2022-08,CHC 419,"Albendazole 400mg, Tab",100
+2022-08,CHC 419,"Folic Acid 5mg, Tab",500
+2022-08,CHC 419,"Methyldopa 250mg, Tab",100
+2022-08,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2022-08,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2022-08,CHC 432,"Albendazole 400mg, Tab",86
+2022-08,CHC 432,"Folic Acid 5mg, Tab",400
+2022-08,CHC 432,"Oral Rehydration Salts (ORS), Sachet",219
+2022-08,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2022-08,CHP 371,"Albendazole 400mg, Tab",61
+2022-08,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2022-08,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",45
+2022-08,MCHP 364,"Albendazole 400mg, Tab",64
+2022-08,MCHP 364,"Folic Acid 5mg, Tab",50
+2022-08,MCHP 364,"Methyldopa 250mg, Tab",60
+2022-08,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",60
+2022-08,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",130
+2022-08,MCHP 389,"Albendazole 400mg, Tab",60
+2022-08,MCHP 389,"Folic Acid 5mg, Tab",218
+2022-08,MCHP 389,"Methyldopa 250mg, Tab",100
+2022-08,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",80
+2022-08,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2022-09,CHC 325,"Albendazole 400mg, Tab",96
+2022-09,CHC 325,"Folic Acid 5mg, Tab",200
+2022-09,CHC 325,"Methyldopa 250mg, Tab",100
+2022-09,CHC 325,"Oral Rehydration Salts (ORS), Sachet",560
+2022-09,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",90
+2022-09,CHC 352,"Albendazole 400mg, Tab",139
+2022-09,CHC 352,"Folic Acid 5mg, Tab",756
+2022-09,CHC 352,"Methyldopa 250mg, Tab",120
+2022-09,CHC 352,"Oral Rehydration Salts (ORS), Sachet",227
+2022-09,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2022-09,CHC 399,"Albendazole 400mg, Tab",40
+2022-09,CHC 399,"Folic Acid 5mg, Tab",100
+2022-09,CHC 399,"Methyldopa 250mg, Tab",200
+2022-09,CHC 399,"Oral Rehydration Salts (ORS), Sachet",100
+2022-09,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",0
+2022-09,CHC 412,"Albendazole 400mg, Tab",52
+2022-09,CHC 412,"Folic Acid 5mg, Tab",360
+2022-09,CHC 412,"Methyldopa 250mg, Tab",0
+2022-09,CHC 412,"Oral Rehydration Salts (ORS), Sachet",0
+2022-09,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",0
+2022-09,CHC 419,"Albendazole 400mg, Tab",200
+2022-09,CHC 419,"Folic Acid 5mg, Tab",1000
+2022-09,CHC 419,"Methyldopa 250mg, Tab",200
+2022-09,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2022-09,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2022-09,CHC 432,"Albendazole 400mg, Tab",104
+2022-09,CHC 432,"Folic Acid 5mg, Tab",350
+2022-09,CHC 432,"Methyldopa 250mg, Tab",100
+2022-09,CHC 432,"Oral Rehydration Salts (ORS), Sachet",100
+2022-09,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2022-09,CHP 371,"Albendazole 400mg, Tab",150
+2022-09,CHP 371,"Folic Acid 5mg, Tab",583
+2022-09,CHP 371,"Methyldopa 250mg, Tab",141
+2022-09,CHP 371,"Oral Rehydration Salts (ORS), Sachet",16
+2022-09,CHP 371,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2022-09,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",165
+2022-09,CHP 395,"Albendazole 400mg, Tab",122
+2022-09,CHP 395,"Folic Acid 5mg, Tab",112
+2022-09,CHP 395,"Methyldopa 250mg, Tab",0
+2022-09,CHP 395,"Oral Rehydration Salts (ORS), Sachet",0
+2022-09,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2022-09,MCHP 364,"Albendazole 400mg, Tab",65
+2022-09,MCHP 364,"Folic Acid 5mg, Tab",150
+2022-09,MCHP 364,"Methyldopa 250mg, Tab",100
+2022-09,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",43
+2022-09,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2022-09,MCHP 389,"Albendazole 400mg, Tab",100
+2022-09,MCHP 389,"Folic Acid 5mg, Tab",82
+2022-09,MCHP 389,"Methyldopa 250mg, Tab",60
+2022-09,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2022-09,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-10,CHC 325,"Albendazole 400mg, Tab",102
+2022-10,CHC 325,"Folic Acid 5mg, Tab",180
+2022-10,CHC 325,"Methyldopa 250mg, Tab",120
+2022-10,CHC 325,"Oral Rehydration Salts (ORS), Sachet",30
+2022-10,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2022-10,CHC 352,"Albendazole 400mg, Tab",164
+2022-10,CHC 352,"Folic Acid 5mg, Tab",630
+2022-10,CHC 352,"Methyldopa 250mg, Tab",190
+2022-10,CHC 352,"Oral Rehydration Salts (ORS), Sachet",169
+2022-10,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",63
+2022-10,CHC 399,"Albendazole 400mg, Tab",100
+2022-10,CHC 399,"Folic Acid 5mg, Tab",300
+2022-10,CHC 399,"Methyldopa 250mg, Tab",0
+2022-10,CHC 399,"Oral Rehydration Salts (ORS), Sachet",50
+2022-10,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-10,CHC 412,"Albendazole 400mg, Tab",3
+2022-10,CHC 412,"Folic Acid 5mg, Tab",640
+2022-10,CHC 412,"Methyldopa 250mg, Tab",0
+2022-10,CHC 412,"Oral Rehydration Salts (ORS), Sachet",0
+2022-10,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",0
+2022-10,CHC 419,"Albendazole 400mg, Tab",43
+2022-10,CHC 419,"Folic Acid 5mg, Tab",500
+2022-10,CHC 419,"Methyldopa 250mg, Tab",100
+2022-10,CHC 419,"Oral Rehydration Salts (ORS), Sachet",50
+2022-10,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-10,CHC 432,"Albendazole 400mg, Tab",80
+2022-10,CHC 432,"Folic Acid 5mg, Tab",320
+2022-10,CHC 432,"Methyldopa 250mg, Tab",100
+2022-10,CHC 432,"Oral Rehydration Salts (ORS), Sachet",110
+2022-10,CHP 371,"Albendazole 400mg, Tab",122
+2022-10,CHP 371,"Folic Acid 5mg, Tab",55
+2022-10,CHP 371,"Methyldopa 250mg, Tab",99
+2022-10,CHP 371,"Oral Rehydration Salts (ORS), Sachet",272
+2022-10,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",90
+2022-10,CHP 395,"Albendazole 400mg, Tab",56
+2022-10,CHP 395,"Folic Acid 5mg, Tab",154
+2022-10,CHP 395,"Methyldopa 250mg, Tab",20
+2022-10,CHP 395,"Oral Rehydration Salts (ORS), Sachet",39
+2022-10,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",74
+2022-10,MCHP 364,"Albendazole 400mg, Tab",50
+2022-10,MCHP 364,"Folic Acid 5mg, Tab",230
+2022-10,MCHP 364,"Methyldopa 250mg, Tab",100
+2022-10,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2022-10,MCHP 389,"Albendazole 400mg, Tab",53
+2022-10,MCHP 389,"Methyldopa 250mg, Tab",140
+2022-10,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-11,CHC 325,"Albendazole 400mg, Tab",102
+2022-11,CHC 325,"Folic Acid 5mg, Tab",174
+2022-11,CHC 325,"Methyldopa 250mg, Tab",0
+2022-11,CHC 325,"Oral Rehydration Salts (ORS), Sachet",81
+2022-11,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",681
+2022-11,CHC 352,"Albendazole 400mg, Tab",138
+2022-11,CHC 352,"Folic Acid 5mg, Tab",485
+2022-11,CHC 352,"Methyldopa 250mg, Tab",100
+2022-11,CHC 352,"Oral Rehydration Salts (ORS), Sachet",19
+2022-11,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",250
+2022-11,CHC 399,"Albendazole 400mg, Tab",100
+2022-11,CHC 399,"Folic Acid 5mg, Tab",500
+2022-11,CHC 399,"Methyldopa 250mg, Tab",60
+2022-11,CHC 399,"Oral Rehydration Salts (ORS), Sachet",39
+2022-11,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",30
+2022-11,CHC 412,"Albendazole 400mg, Tab",0
+2022-11,CHC 412,"Folic Acid 5mg, Tab",1000
+2022-11,CHC 412,"Methyldopa 250mg, Tab",100
+2022-11,CHC 412,"Oral Rehydration Salts (ORS), Sachet",8
+2022-11,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",40
+2022-11,CHC 419,"Albendazole 400mg, Tab",12
+2022-11,CHC 419,"Folic Acid 5mg, Tab",0
+2022-11,CHC 419,"Methyldopa 250mg, Tab",24
+2022-11,CHC 419,"Oral Rehydration Salts (ORS), Sachet",35
+2022-11,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",70
+2022-11,CHC 432,"Albendazole 400mg, Tab",12
+2022-11,CHC 432,"Folic Acid 5mg, Tab",200
+2022-11,CHC 432,"Methyldopa 250mg, Tab",10
+2022-11,CHC 432,"Oral Rehydration Salts (ORS), Sachet",20
+2022-11,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2022-11,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",10
+2022-11,CHP 371,"Albendazole 400mg, Tab",36
+2022-11,CHP 371,"Folic Acid 5mg, Tab",116
+2022-11,CHP 371,"Methyldopa 250mg, Tab",90
+2022-11,CHP 371,"Oral Rehydration Salts (ORS), Sachet",30
+2022-11,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",10
+2022-11,CHP 395,"Albendazole 400mg, Tab",69
+2022-11,CHP 395,"Methyldopa 250mg, Tab",120
+2022-11,CHP 395,"Oral Rehydration Salts (ORS), Sachet",57
+2022-11,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",80
+2022-11,MCHP 364,"Albendazole 400mg, Tab",100
+2022-11,MCHP 364,"Folic Acid 5mg, Tab",170
+2022-11,MCHP 364,"Methyldopa 250mg, Tab",600
+2022-11,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",54
+2022-11,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",110
+2022-11,MCHP 389,"Albendazole 400mg, Tab",28
+2022-11,MCHP 389,"Folic Acid 5mg, Tab",450
+2022-11,MCHP 389,"Methyldopa 250mg, Tab",30
+2022-11,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",0
+2022-11,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",70
+2022-12,CHC 325,"Albendazole 400mg, Tab",344
+2022-12,CHC 325,"Folic Acid 5mg, Tab",4380
+2022-12,CHC 325,"Methyldopa 250mg, Tab",1040
+2022-12,CHC 325,"Oral Rehydration Salts (ORS), Sachet",100
+2022-12,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2022-12,CHC 352,"Albendazole 400mg, Tab",163
+2022-12,CHC 352,"Folic Acid 5mg, Tab",1120
+2022-12,CHC 352,"Methyldopa 250mg, Tab",170
+2022-12,CHC 352,"Oral Rehydration Salts (ORS), Sachet",168
+2022-12,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2022-12,CHC 399,"Albendazole 400mg, Tab",200
+2022-12,CHC 399,"Folic Acid 5mg, Tab",400
+2022-12,CHC 399,"Methyldopa 250mg, Tab",20
+2022-12,CHC 399,"Oral Rehydration Salts (ORS), Sachet",20
+2022-12,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",400
+2022-12,CHC 412,"Albendazole 400mg, Tab",132
+2022-12,CHC 412,"Folic Acid 5mg, Tab",1000
+2022-12,CHC 412,"Methyldopa 250mg, Tab",100
+2022-12,CHC 412,"Oral Rehydration Salts (ORS), Sachet",72
+2022-12,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2022-12,CHC 419,"Albendazole 400mg, Tab",60
+2022-12,CHC 419,"Folic Acid 5mg, Tab",1000
+2022-12,CHC 419,"Methyldopa 250mg, Tab",100
+2022-12,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2022-12,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2022-12,CHC 432,"Albendazole 400mg, Tab",12
+2022-12,CHC 432,"Folic Acid 5mg, Tab",1380
+2022-12,CHC 432,"Methyldopa 250mg, Tab",190
+2022-12,CHC 432,"Oral Rehydration Salts (ORS), Sachet",70
+2022-12,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2022-12,CHP 371,"Albendazole 400mg, Tab",38
+2022-12,CHP 371,"Folic Acid 5mg, Tab",412
+2022-12,CHP 371,"Methyldopa 250mg, Tab",60
+2022-12,CHP 371,"Oral Rehydration Salts (ORS), Sachet",170
+2022-12,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2022-12,CHP 395,"Albendazole 400mg, Tab",75
+2022-12,CHP 395,"Folic Acid 5mg, Tab",534
+2022-12,CHP 395,"Methyldopa 250mg, Tab",50
+2022-12,CHP 395,"Oral Rehydration Salts (ORS), Sachet",72
+2022-12,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",92
+2022-12,MCHP 364,"Albendazole 400mg, Tab",90
+2022-12,MCHP 364,"Folic Acid 5mg, Tab",100
+2022-12,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",50
+2022-12,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2022-12,MCHP 389,"Albendazole 400mg, Tab",34
+2022-12,MCHP 389,"Folic Acid 5mg, Tab",350
+2022-12,MCHP 389,"Methyldopa 250mg, Tab",60
+2022-12,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",112
+2022-12,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-01,CHC 325,"Albendazole 400mg, Tab",157
+2023-01,CHC 325,"Folic Acid 5mg, Tab",332
+2023-01,CHC 325,"Methyldopa 250mg, Tab",100
+2023-01,CHC 325,"Oral Rehydration Salts (ORS), Sachet",40
+2023-01,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",152
+2023-01,CHC 352,"Albendazole 400mg, Tab",184
+2023-01,CHC 352,"Folic Acid 5mg, Tab",520
+2023-01,CHC 352,"Methyldopa 250mg, Tab",70
+2023-01,CHC 352,"Oral Rehydration Salts (ORS), Sachet",182
+2023-01,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2023-01,CHC 399,"Albendazole 400mg, Tab",100
+2023-01,CHC 399,"Folic Acid 5mg, Tab",20
+2023-01,CHC 399,"Methyldopa 250mg, Tab",50
+2023-01,CHC 399,"Oral Rehydration Salts (ORS), Sachet",80
+2023-01,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",260
+2023-01,CHC 412,"Albendazole 400mg, Tab",80
+2023-01,CHC 412,"Folic Acid 5mg, Tab",1000
+2023-01,CHC 412,"Methyldopa 250mg, Tab",100
+2023-01,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2023-01,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",190
+2023-01,CHC 419,"Albendazole 400mg, Tab",100
+2023-01,CHC 419,"Folic Acid 5mg, Tab",1000
+2023-01,CHC 419,"Methyldopa 250mg, Tab",100
+2023-01,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2023-01,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2023-01,CHC 432,"Albendazole 400mg, Tab",150
+2023-01,CHC 432,"Folic Acid 5mg, Tab",0
+2023-01,CHC 432,"Methyldopa 250mg, Tab",0
+2023-01,CHC 432,"Oral Rehydration Salts (ORS), Sachet",0
+2023-01,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",615
+2023-01,CHP 371,"Albendazole 400mg, Tab",43
+2023-01,CHP 371,"Folic Acid 5mg, Tab",649
+2023-01,CHP 371,"Methyldopa 250mg, Tab",130
+2023-01,CHP 371,"Oral Rehydration Salts (ORS), Sachet",82
+2023-01,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",215
+2023-01,CHP 395,"Albendazole 400mg, Tab",119
+2023-01,CHP 395,"Folic Acid 5mg, Tab",678
+2023-01,CHP 395,"Methyldopa 250mg, Tab",48
+2023-01,CHP 395,"Oral Rehydration Salts (ORS), Sachet",69
+2023-01,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",122
+2023-01,MCHP 364,"Albendazole 400mg, Tab",85
+2023-01,MCHP 364,"Folic Acid 5mg, Tab",200
+2023-01,MCHP 364,"Methyldopa 250mg, Tab",140
+2023-01,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",100
+2023-01,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",230
+2023-01,MCHP 389,"Albendazole 400mg, Tab",67
+2023-01,MCHP 389,"Folic Acid 5mg, Tab",150
+2023-01,MCHP 389,"Methyldopa 250mg, Tab",50
+2023-01,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",120
+2023-01,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-02,CHC 325,"Albendazole 400mg, Tab",103
+2023-02,CHC 325,"Folic Acid 5mg, Tab",140
+2023-02,CHC 325,"Methyldopa 250mg, Tab",100
+2023-02,CHC 325,"Oral Rehydration Salts (ORS), Sachet",60
+2023-02,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",350
+2023-02,CHC 352,"Albendazole 400mg, Tab",98
+2023-02,CHC 352,"Folic Acid 5mg, Tab",262
+2023-02,CHC 352,"Methyldopa 250mg, Tab",158
+2023-02,CHC 352,"Oral Rehydration Salts (ORS), Sachet",218
+2023-02,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2023-02,CHC 399,"Albendazole 400mg, Tab",90
+2023-02,CHC 399,"Folic Acid 5mg, Tab",100
+2023-02,CHC 399,"Methyldopa 250mg, Tab",20
+2023-02,CHC 399,"Oral Rehydration Salts (ORS), Sachet",55
+2023-02,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-02,CHC 412,"Albendazole 400mg, Tab",100
+2023-02,CHC 412,"Folic Acid 5mg, Tab",300
+2023-02,CHC 412,"Methyldopa 250mg, Tab",50
+2023-02,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2023-02,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2023-02,CHC 419,"Albendazole 400mg, Tab",100
+2023-02,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2023-02,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-02,CHC 432,"Albendazole 400mg, Tab",400
+2023-02,CHC 432,"Folic Acid 5mg, Tab",1000
+2023-02,CHC 432,"Methyldopa 250mg, Tab",0
+2023-02,CHC 432,"Oral Rehydration Salts (ORS), Sachet",130
+2023-02,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",600
+2023-02,CHP 371,"Albendazole 400mg, Tab",80
+2023-02,CHP 371,"Folic Acid 5mg, Tab",414
+2023-02,CHP 371,"Methyldopa 250mg, Tab",110
+2023-02,CHP 371,"Oral Rehydration Salts (ORS), Sachet",63
+2023-02,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",109
+2023-02,CHP 395,"Albendazole 400mg, Tab",75
+2023-02,CHP 395,"Folic Acid 5mg, Tab",838
+2023-02,CHP 395,"Methyldopa 250mg, Tab",55
+2023-02,CHP 395,"Oral Rehydration Salts (ORS), Sachet",61
+2023-02,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",180
+2023-02,MCHP 364,"Albendazole 400mg, Tab",136
+2023-02,MCHP 364,"Folic Acid 5mg, Tab",320
+2023-02,MCHP 364,"Methyldopa 250mg, Tab",150
+2023-02,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",104
+2023-02,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-02,MCHP 389,"Albendazole 400mg, Tab",54
+2023-02,MCHP 389,"Folic Acid 5mg, Tab",280
+2023-02,MCHP 389,"Methyldopa 250mg, Tab",30
+2023-02,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",108
+2023-02,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",30
+2023-03,CHC 325,"Folic Acid 5mg, Tab",230
+2023-03,CHC 325,"Methyldopa 250mg, Tab",60
+2023-03,CHC 325,"Oral Rehydration Salts (ORS), Sachet",60
+2023-03,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-03,CHC 352,"Albendazole 400mg, Tab",185
+2023-03,CHC 352,"Folic Acid 5mg, Tab",862
+2023-03,CHC 352,"Methyldopa 250mg, Tab",80
+2023-03,CHC 352,"Oral Rehydration Salts (ORS), Sachet",170
+2023-03,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",230
+2023-03,CHC 399,"Albendazole 400mg, Tab",100
+2023-03,CHC 399,"Folic Acid 5mg, Tab",2600
+2023-03,CHC 399,"Methyldopa 250mg, Tab",130
+2023-03,CHC 399,"Oral Rehydration Salts (ORS), Sachet",265
+2023-03,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",1780
+2023-03,CHC 412,"Albendazole 400mg, Tab",100
+2023-03,CHC 412,"Folic Acid 5mg, Tab",1000
+2023-03,CHC 412,"Methyldopa 250mg, Tab",150
+2023-03,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2023-03,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-03,CHC 419,"Albendazole 400mg, Tab",200
+2023-03,CHC 419,"Folic Acid 5mg, Tab",100
+2023-03,CHC 419,"Methyldopa 250mg, Tab",100
+2023-03,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2023-03,CHC 432,"Albendazole 400mg, Tab",200
+2023-03,CHC 432,"Folic Acid 5mg, Tab",1000
+2023-03,CHC 432,"Methyldopa 250mg, Tab",100
+2023-03,CHC 432,"Oral Rehydration Salts (ORS), Sachet",120
+2023-03,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",1000
+2023-03,CHP 371,"Albendazole 400mg, Tab",52
+2023-03,CHP 371,"Folic Acid 5mg, Tab",408
+2023-03,CHP 371,"Methyldopa 250mg, Tab",80
+2023-03,CHP 371,"Oral Rehydration Salts (ORS), Sachet",40
+2023-03,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",25
+2023-03,CHP 395,"Albendazole 400mg, Tab",85
+2023-03,CHP 395,"Methyldopa 250mg, Tab",30
+2023-03,CHP 395,"Oral Rehydration Salts (ORS), Sachet",33
+2023-03,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-03,MCHP 364,"Albendazole 400mg, Tab",95
+2023-03,MCHP 364,"Folic Acid 5mg, Tab",400
+2023-03,MCHP 364,"Methyldopa 250mg, Tab",100
+2023-03,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",100
+2023-03,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-03,MCHP 389,"Albendazole 400mg, Tab",40
+2023-03,MCHP 389,"Folic Acid 5mg, Tab",546
+2023-03,MCHP 389,"Methyldopa 250mg, Tab",100
+2023-03,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",86
+2023-03,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2023-04,CHC 325,"Albendazole 400mg, Tab",48
+2023-04,CHC 325,"Folic Acid 5mg, Tab",385
+2023-04,CHC 325,"Methyldopa 250mg, Tab",60
+2023-04,CHC 325,"Oral Rehydration Salts (ORS), Sachet",174
+2023-04,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-04,CHC 352,"Albendazole 400mg, Tab",180
+2023-04,CHC 352,"Folic Acid 5mg, Tab",1182
+2023-04,CHC 352,"Methyldopa 250mg, Tab",20
+2023-04,CHC 352,"Oral Rehydration Salts (ORS), Sachet",100
+2023-04,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",220
+2023-04,CHC 399,"Albendazole 400mg, Tab",150
+2023-04,CHC 399,"Folic Acid 5mg, Tab",500
+2023-04,CHC 399,"Methyldopa 250mg, Tab",40
+2023-04,CHC 399,"Oral Rehydration Salts (ORS), Sachet",0
+2023-04,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",189
+2023-04,CHC 412,"Albendazole 400mg, Tab",100
+2023-04,CHC 412,"Folic Acid 5mg, Tab",700
+2023-04,CHC 412,"Methyldopa 250mg, Tab",100
+2023-04,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2023-04,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",90
+2023-04,CHC 419,"Albendazole 400mg, Tab",250
+2023-04,CHC 419,"Folic Acid 5mg, Tab",50
+2023-04,CHC 419,"Methyldopa 250mg, Tab",100
+2023-04,CHC 419,"Oral Rehydration Salts (ORS), Sachet",200
+2023-04,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2023-04,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-04,CHC 432,"Albendazole 400mg, Tab",300
+2023-04,CHC 432,"Folic Acid 5mg, Tab",1000
+2023-04,CHC 432,"Methyldopa 250mg, Tab",100
+2023-04,CHC 432,"Oral Rehydration Salts (ORS), Sachet",50
+2023-04,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-04,CHP 371,"Albendazole 400mg, Tab",38
+2023-04,CHP 371,"Folic Acid 5mg, Tab",185
+2023-04,CHP 371,"Methyldopa 250mg, Tab",30
+2023-04,CHP 371,"Oral Rehydration Salts (ORS), Sachet",67
+2023-04,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",25
+2023-04,CHP 395,"Albendazole 400mg, Tab",75
+2023-04,CHP 395,"Folic Acid 5mg, Tab",336
+2023-04,CHP 395,"Methyldopa 250mg, Tab",15
+2023-04,CHP 395,"Oral Rehydration Salts (ORS), Sachet",42
+2023-04,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",109
+2023-04,MCHP 364,"Albendazole 400mg, Tab",55
+2023-04,MCHP 364,"Folic Acid 5mg, Tab",300
+2023-04,MCHP 364,"Methyldopa 250mg, Tab",50
+2023-04,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",60
+2023-04,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",140
+2023-04,MCHP 389,"Albendazole 400mg, Tab",46
+2023-04,MCHP 389,"Folic Acid 5mg, Tab",552
+2023-04,MCHP 389,"Methyldopa 250mg, Tab",30
+2023-04,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",10
+2023-04,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",30
+2023-05,CHC 325,"Albendazole 400mg, Tab",30
+2023-05,CHC 325,"Folic Acid 5mg, Tab",1000
+2023-05,CHC 325,"Methyldopa 250mg, Tab",60
+2023-05,CHC 325,"Oral Rehydration Salts (ORS), Sachet",11
+2023-05,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",70
+2023-05,CHC 352,"Albendazole 400mg, Tab",190
+2023-05,CHC 352,"Folic Acid 5mg, Tab",952
+2023-05,CHC 352,"Methyldopa 250mg, Tab",80
+2023-05,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",380
+2023-05,CHC 399,"Albendazole 400mg, Tab",50
+2023-05,CHC 399,"Folic Acid 5mg, Tab",200
+2023-05,CHC 399,"Methyldopa 250mg, Tab",60
+2023-05,CHC 399,"Oral Rehydration Salts (ORS), Sachet",50
+2023-05,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2023-05,CHC 412,"Albendazole 400mg, Tab",50
+2023-05,CHC 412,"Folic Acid 5mg, Tab",1000
+2023-05,CHC 412,"Methyldopa 250mg, Tab",100
+2023-05,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2023-05,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",250
+2023-05,CHC 419,"Albendazole 400mg, Tab",400
+2023-05,CHC 419,"Folic Acid 5mg, Tab",1000
+2023-05,CHC 419,"Methyldopa 250mg, Tab",200
+2023-05,CHC 419,"Oral Rehydration Salts (ORS), Sachet",5
+2023-05,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2023-05,CHC 432,"Albendazole 400mg, Tab",100
+2023-05,CHC 432,"Folic Acid 5mg, Tab",1000
+2023-05,CHC 432,"Methyldopa 250mg, Tab",70
+2023-05,CHC 432,"Oral Rehydration Salts (ORS), Sachet",20
+2023-05,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",2000
+2023-05,CHP 371,"Albendazole 400mg, Tab",109
+2023-05,CHP 371,"Folic Acid 5mg, Tab",500
+2023-05,CHP 371,"Methyldopa 250mg, Tab",140
+2023-05,CHP 371,"Oral Rehydration Salts (ORS), Sachet",50
+2023-05,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",160
+2023-05,CHP 395,"Albendazole 400mg, Tab",132
+2023-05,CHP 395,"Folic Acid 5mg, Tab",688
+2023-05,CHP 395,"Methyldopa 250mg, Tab",50
+2023-05,CHP 395,"Oral Rehydration Salts (ORS), Sachet",97
+2023-05,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",224
+2023-05,MCHP 364,"Albendazole 400mg, Tab",59
+2023-05,MCHP 364,"Folic Acid 5mg, Tab",280
+2023-05,MCHP 364,"Methyldopa 250mg, Tab",80
+2023-05,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",79
+2023-05,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-05,MCHP 389,"Albendazole 400mg, Tab",60
+2023-05,MCHP 389,"Folic Acid 5mg, Tab",448
+2023-05,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",74
+2023-05,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",50
+2023-06,CHC 325,"Albendazole 400mg, Tab",95
+2023-06,CHC 325,"Folic Acid 5mg, Tab",520
+2023-06,CHC 325,"Methyldopa 250mg, Tab",130
+2023-06,CHC 325,"Oral Rehydration Salts (ORS), Sachet",90
+2023-06,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",178
+2023-06,CHC 352,"Albendazole 400mg, Tab",300
+2023-06,CHC 352,"Folic Acid 5mg, Tab",1298
+2023-06,CHC 352,"Methyldopa 250mg, Tab",250
+2023-06,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",370
+2023-06,CHC 399,"Albendazole 400mg, Tab",80
+2023-06,CHC 399,"Folic Acid 5mg, Tab",250
+2023-06,CHC 399,"Methyldopa 250mg, Tab",100
+2023-06,CHC 399,"Oral Rehydration Salts (ORS), Sachet",50
+2023-06,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-06,CHC 412,"Albendazole 400mg, Tab",80
+2023-06,CHC 412,"Folic Acid 5mg, Tab",0
+2023-06,CHC 412,"Methyldopa 250mg, Tab",100
+2023-06,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2023-06,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",90
+2023-06,CHC 419,"Albendazole 400mg, Tab",200
+2023-06,CHC 419,"Folic Acid 5mg, Tab",500
+2023-06,CHC 419,"Methyldopa 250mg, Tab",100
+2023-06,CHC 419,"Oral Rehydration Salts (ORS), Sachet",8
+2023-06,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2023-06,CHC 432,"Albendazole 400mg, Tab",70
+2023-06,CHC 432,"Folic Acid 5mg, Tab",1500
+2023-06,CHC 432,"Methyldopa 250mg, Tab",150
+2023-06,CHC 432,"Oral Rehydration Salts (ORS), Sachet",30
+2023-06,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-06,CHP 371,"Albendazole 400mg, Tab",282
+2023-06,CHP 371,"Folic Acid 5mg, Tab",533
+2023-06,CHP 371,"Methyldopa 250mg, Tab",70
+2023-06,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",140
+2023-06,CHP 395,"Albendazole 400mg, Tab",90
+2023-06,CHP 395,"Folic Acid 5mg, Tab",374
+2023-06,CHP 395,"Methyldopa 250mg, Tab",20
+2023-06,CHP 395,"Oral Rehydration Salts (ORS), Sachet",0
+2023-06,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",190
+2023-06,MCHP 364,"Albendazole 400mg, Tab",170
+2023-06,MCHP 364,"Folic Acid 5mg, Tab",714
+2023-06,MCHP 364,"Methyldopa 250mg, Tab",100
+2023-06,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",101
+2023-06,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",160
+2023-06,MCHP 389,"Albendazole 400mg, Tab",152
+2023-06,MCHP 389,"Folic Acid 5mg, Tab",140
+2023-06,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",62
+2023-06,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2023-07,CHC 325,"Albendazole 400mg, Tab",108
+2023-07,CHC 325,"Folic Acid 5mg, Tab",1405
+2023-07,CHC 325,"Methyldopa 250mg, Tab",48
+2023-07,CHC 325,"Oral Rehydration Salts (ORS), Sachet",182
+2023-07,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",1000
+2023-07,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",285
+2023-07,CHC 352,"Albendazole 400mg, Tab",160
+2023-07,CHC 352,"Folic Acid 5mg, Tab",1129
+2023-07,CHC 352,"Methyldopa 250mg, Tab",120
+2023-07,CHC 352,"Oral Rehydration Salts (ORS), Sachet",110
+2023-07,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2023-07,CHC 399,"Albendazole 400mg, Tab",795
+2023-07,CHC 399,"Folic Acid 5mg, Tab",800
+2023-07,CHC 399,"Methyldopa 250mg, Tab",200
+2023-07,CHC 399,"Oral Rehydration Salts (ORS), Sachet",30
+2023-07,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",300
+2023-07,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",500
+2023-07,CHC 412,"Albendazole 400mg, Tab",90
+2023-07,CHC 412,"Folic Acid 5mg, Tab",500
+2023-07,CHC 412,"Methyldopa 250mg, Tab",50
+2023-07,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2023-07,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2023-07,CHC 419,"Albendazole 400mg, Tab",200
+2023-07,CHC 419,"Folic Acid 5mg, Tab",500
+2023-07,CHC 419,"Methyldopa 250mg, Tab",200
+2023-07,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2023-07,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2023-07,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-07,CHC 432,"Albendazole 400mg, Tab",20
+2023-07,CHC 432,"Folic Acid 5mg, Tab",500
+2023-07,CHC 432,"Methyldopa 250mg, Tab",40
+2023-07,CHC 432,"Oral Rehydration Salts (ORS), Sachet",30
+2023-07,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2023-07,CHP 371,"Albendazole 400mg, Tab",54
+2023-07,CHP 371,"Folic Acid 5mg, Tab",384
+2023-07,CHP 371,"Methyldopa 250mg, Tab",70
+2023-07,CHP 371,"Oral Rehydration Salts (ORS), Sachet",27
+2023-07,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",365
+2023-07,CHP 395,"Albendazole 400mg, Tab",105
+2023-07,CHP 395,"Folic Acid 5mg, Tab",1478
+2023-07,CHP 395,"Methyldopa 250mg, Tab",60
+2023-07,CHP 395,"Oral Rehydration Salts (ORS), Sachet",0
+2023-07,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",0
+2023-07,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",160
+2023-07,MCHP 364,"Albendazole 400mg, Tab",52
+2023-07,MCHP 364,"Folic Acid 5mg, Tab",300
+2023-07,MCHP 364,"Methyldopa 250mg, Tab",100
+2023-07,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",66
+2023-07,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-07,MCHP 389,"Albendazole 400mg, Tab",50
+2023-07,MCHP 389,"Folic Acid 5mg, Tab",610
+2023-07,MCHP 389,"Methyldopa 250mg, Tab",90
+2023-07,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",82
+2023-07,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",150
+2023-07,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",70
+2023-08,CHC 325,"Albendazole 400mg, Tab",250
+2023-08,CHC 325,"Folic Acid 5mg, Tab",420
+2023-08,CHC 325,"Methyldopa 250mg, Tab",90
+2023-08,CHC 325,"Oral Rehydration Salts (ORS), Sachet",183
+2023-08,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",0
+2023-08,CHC 352,"Albendazole 400mg, Tab",185
+2023-08,CHC 352,"Folic Acid 5mg, Tab",1280
+2023-08,CHC 352,"Methyldopa 250mg, Tab",250
+2023-08,CHC 352,"Oral Rehydration Salts (ORS), Sachet",90
+2023-08,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",230
+2023-08,CHC 399,"Albendazole 400mg, Tab",320
+2023-08,CHC 399,"Folic Acid 5mg, Tab",250
+2023-08,CHC 399,"Methyldopa 250mg, Tab",80
+2023-08,CHC 399,"Oral Rehydration Salts (ORS), Sachet",80
+2023-08,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",220
+2023-08,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",400
+2023-08,CHC 412,"Albendazole 400mg, Tab",91
+2023-08,CHC 412,"Folic Acid 5mg, Tab",500
+2023-08,CHC 412,"Methyldopa 250mg, Tab",50
+2023-08,CHC 412,"Oral Rehydration Salts (ORS), Sachet",50
+2023-08,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-08,CHC 419,"Albendazole 400mg, Tab",130
+2023-08,CHC 419,"Folic Acid 5mg, Tab",1000
+2023-08,CHC 419,"Methyldopa 250mg, Tab",100
+2023-08,CHC 419,"Oral Rehydration Salts (ORS), Sachet",60
+2023-08,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2023-08,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-08,CHC 432,"Albendazole 400mg, Tab",118
+2023-08,CHC 432,"Folic Acid 5mg, Tab",400
+2023-08,CHC 432,"Methyldopa 250mg, Tab",80
+2023-08,CHC 432,"Oral Rehydration Salts (ORS), Sachet",30
+2023-08,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2023-08,CHP 371,"Albendazole 400mg, Tab",70
+2023-08,CHP 371,"Folic Acid 5mg, Tab",624
+2023-08,CHP 371,"Methyldopa 250mg, Tab",50
+2023-08,CHP 371,"Oral Rehydration Salts (ORS), Sachet",66
+2023-08,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",245
+2023-08,CHP 395,"Albendazole 400mg, Tab",105
+2023-08,CHP 395,"Folic Acid 5mg, Tab",1888
+2023-08,CHP 395,"Methyldopa 250mg, Tab",110
+2023-08,CHP 395,"Oral Rehydration Salts (ORS), Sachet",13
+2023-08,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",380
+2023-08,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",135
+2023-08,MCHP 364,"Albendazole 400mg, Tab",86
+2023-08,MCHP 364,"Folic Acid 5mg, Tab",200
+2023-08,MCHP 364,"Methyldopa 250mg, Tab",30
+2023-08,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",50
+2023-08,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2023-08,MCHP 389,"Albendazole 400mg, Tab",42
+2023-08,MCHP 389,"Folic Acid 5mg, Tab",1050
+2023-08,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",76
+2023-08,MCHP 389,"Paracetamol (Acetaminophen) 500mg, Tab",150
+2023-08,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",20
+2023-09,CHC 325,"Albendazole 400mg, Tab",63
+2023-09,CHC 325,"Folic Acid 5mg, Tab",392
+2023-09,CHC 325,"Methyldopa 250mg, Tab",60
+2023-09,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",40
+2023-09,CHC 352,"Albendazole 400mg, Tab",130
+2023-09,CHC 352,"Folic Acid 5mg, Tab",721
+2023-09,CHC 352,"Methyldopa 250mg, Tab",0
+2023-09,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2023-09,CHC 399,"Albendazole 400mg, Tab",65
+2023-09,CHC 399,"Folic Acid 5mg, Tab",570
+2023-09,CHC 399,"Methyldopa 250mg, Tab",130
+2023-09,CHC 399,"Oral Rehydration Salts (ORS), Sachet",50
+2023-09,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",180
+2023-09,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2023-09,CHC 412,"Albendazole 400mg, Tab",100
+2023-09,CHC 412,"Folic Acid 5mg, Tab",400
+2023-09,CHC 412,"Methyldopa 250mg, Tab",50
+2023-09,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2023-09,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",30
+2023-09,CHC 419,"Albendazole 400mg, Tab",95
+2023-09,CHC 419,"Folic Acid 5mg, Tab",1500
+2023-09,CHC 419,"Methyldopa 250mg, Tab",100
+2023-09,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2023-09,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-09,CHC 432,"Albendazole 400mg, Tab",100
+2023-09,CHC 432,"Folic Acid 5mg, Tab",600
+2023-09,CHC 432,"Methyldopa 250mg, Tab",150
+2023-09,CHC 432,"Oral Rehydration Salts (ORS), Sachet",40
+2023-09,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-09,CHP 371,"Albendazole 400mg, Tab",40
+2023-09,CHP 371,"Folic Acid 5mg, Tab",875
+2023-09,CHP 371,"Methyldopa 250mg, Tab",40
+2023-09,CHP 371,"Oral Rehydration Salts (ORS), Sachet",100
+2023-09,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",350
+2023-09,CHP 395,"Albendazole 400mg, Tab",128
+2023-09,CHP 395,"Folic Acid 5mg, Tab",1200
+2023-09,CHP 395,"Methyldopa 250mg, Tab",60
+2023-09,CHP 395,"Oral Rehydration Salts (ORS), Sachet",44
+2023-09,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",100
+2023-09,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",130
+2023-09,MCHP 364,"Albendazole 400mg, Tab",101
+2023-09,MCHP 364,"Folic Acid 5mg, Tab",312
+2023-09,MCHP 364,"Methyldopa 250mg, Tab",40
+2023-09,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",140
+2023-09,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2023-09,MCHP 389,"Albendazole 400mg, Tab",30
+2023-09,MCHP 389,"Folic Acid 5mg, Tab",795
+2023-09,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",75
+2023-09,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",0
+2023-10,CHC 325,"Albendazole 400mg, Tab",500
+2023-10,CHC 325,"Folic Acid 5mg, Tab",2000
+2023-10,CHC 325,"Methyldopa 250mg, Tab",100
+2023-10,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",60
+2023-10,CHC 352,"Albendazole 400mg, Tab",225
+2023-10,CHC 352,"Folic Acid 5mg, Tab",576
+2023-10,CHC 352,"Methyldopa 250mg, Tab",120
+2023-10,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",180
+2023-10,CHC 399,"Albendazole 400mg, Tab",127
+2023-10,CHC 399,"Folic Acid 5mg, Tab",860
+2023-10,CHC 399,"Methyldopa 250mg, Tab",90
+2023-10,CHC 399,"Oral Rehydration Salts (ORS), Sachet",40
+2023-10,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2023-10,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",250
+2023-10,CHC 412,"Albendazole 400mg, Tab",170
+2023-10,CHC 412,"Folic Acid 5mg, Tab",1200
+2023-10,CHC 412,"Methyldopa 250mg, Tab",100
+2023-10,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2023-10,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",80
+2023-10,CHC 419,"Albendazole 400mg, Tab",300
+2023-10,CHC 419,"Methyldopa 250mg, Tab",200
+2023-10,CHC 419,"Oral Rehydration Salts (ORS), Sachet",200
+2023-10,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2023-10,CHC 432,"Albendazole 400mg, Tab",100
+2023-10,CHC 432,"Methyldopa 250mg, Tab",50
+2023-10,CHC 432,"Oral Rehydration Salts (ORS), Sachet",20
+2023-10,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-10,CHP 371,"Albendazole 400mg, Tab",54
+2023-10,CHP 371,"Folic Acid 5mg, Tab",218
+2023-10,CHP 371,"Oral Rehydration Salts (ORS), Sachet",35
+2023-10,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",346
+2023-10,CHP 395,"Albendazole 400mg, Tab",142
+2023-10,CHP 395,"Folic Acid 5mg, Tab",344
+2023-10,CHP 395,"Methyldopa 250mg, Tab",50
+2023-10,CHP 395,"Oral Rehydration Salts (ORS), Sachet",55
+2023-10,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",50
+2023-10,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-10,MCHP 364,"Albendazole 400mg, Tab",139
+2023-10,MCHP 364,"Folic Acid 5mg, Tab",322
+2023-10,MCHP 364,"Methyldopa 250mg, Tab",100
+2023-10,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",100
+2023-10,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-10,MCHP 389,"Albendazole 400mg, Tab",1229
+2023-10,MCHP 389,"Folic Acid 5mg, Tab",370
+2023-10,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",100
+2023-10,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",30
+2023-11,CHC 325,"Albendazole 400mg, Tab",270
+2023-11,CHC 325,"Folic Acid 5mg, Tab",1500
+2023-11,CHC 325,"Methyldopa 250mg, Tab",30
+2023-11,CHC 325,"Oral Rehydration Salts (ORS), Sachet",30
+2023-11,CHC 325,"Paracetamol (Acetaminophen) 500mg, Tab",150
+2023-11,CHC 325,"Zinc Sulphate 20mg, Dispersible, Tab",1307
+2023-11,CHC 352,"Albendazole 400mg, Tab",160
+2023-11,CHC 352,"Folic Acid 5mg, Tab",382
+2023-11,CHC 352,"Methyldopa 250mg, Tab",50
+2023-11,CHC 352,"Oral Rehydration Salts (ORS), Sachet",81
+2023-11,CHC 352,"Paracetamol (Acetaminophen) 500mg, Tab",535
+2023-11,CHC 352,"Zinc Sulphate 20mg, Dispersible, Tab",95
+2023-11,CHC 399,"Albendazole 400mg, Tab",200
+2023-11,CHC 399,"Folic Acid 5mg, Tab",140
+2023-11,CHC 399,"Methyldopa 250mg, Tab",100
+2023-11,CHC 399,"Oral Rehydration Salts (ORS), Sachet",50
+2023-11,CHC 399,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2023-11,CHC 399,"Zinc Sulphate 20mg, Dispersible, Tab",150
+2023-11,CHC 412,"Albendazole 400mg, Tab",100
+2023-11,CHC 412,"Folic Acid 5mg, Tab",100
+2023-11,CHC 412,"Methyldopa 250mg, Tab",100
+2023-11,CHC 412,"Oral Rehydration Salts (ORS), Sachet",100
+2023-11,CHC 412,"Paracetamol (Acetaminophen) 500mg, Tab",400
+2023-11,CHC 412,"Zinc Sulphate 20mg, Dispersible, Tab",120
+2023-11,CHC 419,"Albendazole 400mg, Tab",100
+2023-11,CHC 419,"Folic Acid 5mg, Tab",200
+2023-11,CHC 419,"Methyldopa 250mg, Tab",40
+2023-11,CHC 419,"Oral Rehydration Salts (ORS), Sachet",100
+2023-11,CHC 419,"Paracetamol (Acetaminophen) 500mg, Tab",500
+2023-11,CHC 419,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-11,CHC 432,"Albendazole 400mg, Tab",100
+2023-11,CHC 432,"Folic Acid 5mg, Tab",200
+2023-11,CHC 432,"Methyldopa 250mg, Tab",100
+2023-11,CHC 432,"Oral Rehydration Salts (ORS), Sachet",10
+2023-11,CHC 432,"Paracetamol (Acetaminophen) 500mg, Tab",200
+2023-11,CHC 432,"Zinc Sulphate 20mg, Dispersible, Tab",100
+2023-11,CHP 371,"Albendazole 400mg, Tab",61
+2023-11,CHP 371,"Folic Acid 5mg, Tab",233
+2023-11,CHP 371,"Methyldopa 250mg, Tab",50
+2023-11,CHP 371,"Oral Rehydration Salts (ORS), Sachet",25
+2023-11,CHP 371,"Zinc Sulphate 20mg, Dispersible, Tab",35
+2023-11,CHP 395,"Albendazole 400mg, Tab",191
+2023-11,CHP 395,"Folic Acid 5mg, Tab",534
+2023-11,CHP 395,"Methyldopa 250mg, Tab",20
+2023-11,CHP 395,"Oral Rehydration Salts (ORS), Sachet",52
+2023-11,CHP 395,"Paracetamol (Acetaminophen) 500mg, Tab",120
+2023-11,CHP 395,"Zinc Sulphate 20mg, Dispersible, Tab",200
+2023-11,MCHP 364,"Albendazole 400mg, Tab",76
+2023-11,MCHP 364,"Folic Acid 5mg, Tab",240
+2023-11,MCHP 364,"Methyldopa 250mg, Tab",50
+2023-11,MCHP 364,"Oral Rehydration Salts (ORS), Sachet",70
+2023-11,MCHP 364,"Zinc Sulphate 20mg, Dispersible, Tab",300
+2023-11,MCHP 389,"Albendazole 400mg, Tab",30
+2023-11,MCHP 389,"Folic Acid 5mg, Tab",340
+2023-11,MCHP 389,"Methyldopa 250mg, Tab",20
+2023-11,MCHP 389,"Oral Rehydration Salts (ORS), Sachet",40
+2023-11,MCHP 389,"Zinc Sulphate 20mg, Dispersible, Tab",30
