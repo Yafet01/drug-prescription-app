@@ -48,6 +48,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
 .sub { color: var(--text-2); margin-top: 4px; }
+.intro { color: var(--text-2); margin-bottom: 16px; max-width: 64ch; }
 .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
@@ -278,7 +279,7 @@ td.rough { color: var(--danger); }
   .topbar { flex-wrap: wrap; height: auto; gap: 0 16px; padding: 8px 16px 0; }
   .brand { height: 40px; }
   .account { margin-left: auto; }
-  .topbar nav { order: 1; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 8px; }
+  .topbar nav { order: 1; flex: 1 0 100%; flex-wrap: wrap; padding-bottom: 8px; }
   .topbar nav a { white-space: nowrap; }
   /* medicines in one sideways row, so the forecast is on the first screen */
   .med-list ul { display: flex; overflow-x: auto; padding-bottom: 4px; }

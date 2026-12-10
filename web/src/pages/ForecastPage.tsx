@@ -77,6 +77,7 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
       </aside>
 
       <section className="main">
+        <p className="intro">Monthly demand for each medicine at a pharmacy, from past dispensing records, with a forecast of how many packets to stock</p>
         <header className="page-head">
           <div>
             <h1>{selected || "Forecast"}</h1>
