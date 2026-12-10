@@ -1,5 +1,7 @@
 # Medicine demand forecast
 
+[![ci](https://github.com/Yafet01/drug-prescription-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Yafet01/drug-prescription-app/actions/workflows/ci.yml)
+
 A web app for a clinic pharmacy that forecasts how many packets of each medicine it will dispense over the coming months, so stock can be ordered ahead of demand. Staff keep dispensing records in the app, and those records feed the next forecast.
 
 **Live demo:** [medicine-demand-forecast.onrender.com](https://medicine-demand-forecast.onrender.com). It runs on Render's free plan, so the first visit after a quiet spell takes about a minute to wake up.
@@ -127,7 +129,7 @@ No method here sees a sudden change coming. If two months running land far from 
 
 ## Run it
 
-You need Go 1.25+, Node 22.18+ and, to retrain, Python 3.12+.
+You need Go 1.26+, Node 22.18+ and, to retrain, Python 3.12+.
 
 ```bash
 # frontend
