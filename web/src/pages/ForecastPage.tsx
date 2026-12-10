@@ -125,6 +125,7 @@ export function ForecastPage({ model, source, result }: { model: ModelInfo | nul
                 <span><i className="key dashed" /> Forecast</span>
                 {seasons && <span><i className="key wet" /> Wet season</span>}
               </div>
+              {!source.own && <p className="hint">The sample records rise and fall in a two-month cycle, so the forecast does too. <a href="#/model">Why</a></p>}
             </div>
 
             <div className="panel">
